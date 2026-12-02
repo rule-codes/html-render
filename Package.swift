@@ -27,19 +27,13 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/optic", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-wai-aria", branch: "main"),
-        .package(url: "https://github.com/rule-codes/async-channel", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer-document", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Coder", "Parser", "Serializer"]),
         .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/dictionary",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/dictionary-ordered",
             branch: "main"
         ),
         .package(
@@ -64,7 +58,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/async",
-            branch: "main"
+            branch: "main", traits: ["Deque"]
         ),
         .package(url: "https://github.com/rule-codes/buffer", branch: "main"),
         .package(url: "https://github.com/rule-codes/buffer-ring", branch: "main"),
@@ -85,21 +79,21 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Renderer", package: "renderer"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
                 .product(name: "HTML Standard", package: "html-standard"),
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(
                     name: "Dictionary Ordered",
-                    package: "dictionary-ordered"
+                    package: "dictionary"
                 ),
                 .product(name: "Ownership Shared Primitive", package: "ownership-shared"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
                 .product(name: "Hash Table Primitive", package: "hash-table"),
                 .product(name: "Buffer Linear Primitive", package: "buffer-linear"),
                 .product(name: "Ownership", package: "ownership"),
-                .product(name: "Async Channel", package: "async-channel"),
+                .product(name: "Async Channel", package: "async"),
                 .product(name: "Async Primitive", package: "async"),
                 .product(name: "Buffer", package: "buffer"),
                 .product(name: "Buffer Linear Bounded Primitive", package: "buffer-linear"),
