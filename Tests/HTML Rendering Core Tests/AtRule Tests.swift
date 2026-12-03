@@ -1,4 +1,5 @@
 import Testing
+import W3C_CSS_MediaQueries
 
 @testable import HTML_Rendering_Core
 
@@ -146,5 +147,30 @@ extension `HTML.AtRule Tests`.Test.Integration {
 
         #expect(styles.first(where: { $0.key == print })?.value == "display: none")
         #expect(styles.first(where: { $0.key == screen })?.value == "display: block")
+    }
+}
+
+extension `HTML.AtRule Tests`.Test.Unit {
+
+    @Test
+    func `a media rule inside another holds where both hold, the media type first`() {
+        let outer = HTML.AtRule(.print)
+        let inner = HTML.AtRule(.prefersColorScheme(.dark))
+        #expect(outer.joined(with: inner).rawValue == "@media print and (prefers-color-scheme: dark)")
+        #expect(inner.joined(with: outer).rawValue == "@media print and (prefers-color-scheme: dark)")
+    }
+
+    @Test
+    func `nested modifiers join their media queries`() {
+        let outer = HTML.Style.Rule.Context(atRule: HTML.AtRule(.screen))
+        let merged = outer.merging(with: .init(atRule: HTML.AtRule(.hover)))
+        #expect(merged.atRule?.rawValue == "@media screen and (hover: hover)")
+    }
+
+    @Test
+    func `an at-rule kept as text gives way to the inner one`() {
+        let outer = HTML.AtRule(rawValue: "@supports (display: grid)")
+        #expect(outer.joined(with: HTML.AtRule(.print)).rawValue == "@media print")
+        #expect(outer.joined(with: nil) == outer)
     }
 }

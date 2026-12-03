@@ -49,9 +49,12 @@ extension HTML.Style.Rule.Context {
 
 extension HTML.Style.Rule.Context {
 
+    /// The context of a modifier applied inside this one: the at-rules joined (see
+    /// `HTML.AtRule.joined(with:)`), the inner selector in place of the outer, the pseudo-classes
+    /// one after the other.
     public func merging(with other: Self) -> Self {
         Self(
-            atRule: other.atRule ?? self.atRule,
+            atRule: self.atRule.map { $0.joined(with: other.atRule) } ?? other.atRule,
             selector: other.selector ?? self.selector,
             pseudo: combinePseudo(self.pseudo, other.pseudo)
         )
