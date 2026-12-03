@@ -1,2 +1,2 @@
 import HTML_Attributes_Rendering
-import HTML_Standard_Elements
+import WHATWG_HTML_Elements

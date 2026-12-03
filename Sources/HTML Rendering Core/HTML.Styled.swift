@@ -3,7 +3,7 @@ import Renderer_Document
 public import W3C_CSS_Shared
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
     public struct Styled<Content, P: W3C_CSS_Shared::Property> {
 
@@ -11,25 +11,25 @@ extension HTML {
 
         public let property: P?
 
-        public let style: HTML.Style.Rule?
+        public let style: WHATWG.HTML.Style.Rule?
 
-        public let atRule: HTML.AtRule?
+        public let atRule: WHATWG.HTML.AtRule?
 
-        public let selector: HTML.Selector?
+        public let selector: WHATWG.HTML.Selector?
 
-        public let pseudo: HTML.Pseudo?
+        public let pseudo: WHATWG.HTML.Pseudo?
 
         public init(
             _ content: Content,
             _ property: P?,
-            atRule: HTML.AtRule? = nil,
-            selector: HTML.Selector? = nil,
-            pseudo: HTML.Pseudo? = nil
+            atRule: WHATWG.HTML.AtRule? = nil,
+            selector: WHATWG.HTML.Selector? = nil,
+            pseudo: WHATWG.HTML.Pseudo? = nil
         ) {
             self.content = Renderer.Document.Indirect(content)
             self.property = property
             self.style = property.map {
-                HTML.Style.Rule($0, atRule: atRule, selector: selector, pseudo: pseudo)
+                WHATWG.HTML.Style.Rule($0, atRule: atRule, selector: selector, pseudo: pseudo)
             }
             self.atRule = atRule
             self.selector = selector
@@ -38,7 +38,7 @@ extension HTML {
     }
 }
 
-extension HTML.Styled: Renderer.Document.View where Content: HTML.View {
+extension WHATWG.HTML.Styled: Renderer.Document.View where Content: WHATWG.HTML.View {
     public typealias Body = Never
     public var body: Never { Self.unrendered }
 
@@ -65,17 +65,17 @@ extension HTML.Styled: Renderer.Document.View where Content: HTML.View {
     }
 }
 
-extension HTML.Styled: HTML.View where Content: HTML.View {}
+extension WHATWG.HTML.Styled: WHATWG.HTML.View where Content: WHATWG.HTML.View {}
 
-extension HTML.Styled: Sendable where Content: Sendable, P: Sendable {}
+extension WHATWG.HTML.Styled: Sendable where Content: Sendable, P: Sendable {}
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     public func inlineStyle<P: W3C_CSS_Shared::Property>(
         _ property: P?
-    ) -> HTML.Styled<Self, P> {
-        let ctx = HTML.Style.Rule.Context.current
-        return HTML.Styled(
+    ) -> WHATWG.HTML.Styled<Self, P> {
+        let ctx = WHATWG.HTML.Style.Rule.Context.current
+        return WHATWG.HTML.Styled(
             self,
             property,
             atRule: ctx.atRule,

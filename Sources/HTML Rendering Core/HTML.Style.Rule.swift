@@ -2,23 +2,23 @@ import Renderer
 public import W3C_CSS_Shared
 public import WHATWG_HTML_Shared
 
-extension HTML.Style {
+extension WHATWG.HTML.Style {
 
     public struct Rule: Hashable, Sendable {
 
         public let declaration: String
 
-        public let atRule: HTML.AtRule?
+        public let atRule: WHATWG.HTML.AtRule?
 
-        public let selector: HTML.Selector?
+        public let selector: WHATWG.HTML.Selector?
 
-        public let pseudo: HTML.Pseudo?
+        public let pseudo: WHATWG.HTML.Pseudo?
 
         public init<P: W3C_CSS_Shared::Property>(
             _ property: P,
-            atRule: HTML.AtRule? = nil,
-            selector: HTML.Selector? = nil,
-            pseudo: HTML.Pseudo? = nil
+            atRule: WHATWG.HTML.AtRule? = nil,
+            selector: WHATWG.HTML.Selector? = nil,
+            pseudo: WHATWG.HTML.Pseudo? = nil
         ) {
             self.declaration = property.declaration.description
             self.atRule = atRule
@@ -28,9 +28,9 @@ extension HTML.Style {
 
         public init(
             declaration: String,
-            atRule: HTML.AtRule? = nil,
-            selector: HTML.Selector? = nil,
-            pseudo: HTML.Pseudo? = nil
+            atRule: WHATWG.HTML.AtRule? = nil,
+            selector: WHATWG.HTML.Selector? = nil,
+            pseudo: WHATWG.HTML.Pseudo? = nil
         ) {
             self.declaration = declaration
             self.atRule = atRule
@@ -40,7 +40,7 @@ extension HTML.Style {
     }
 }
 
-extension HTML.Style.Rule {
+extension WHATWG.HTML.Style.Rule {
 
     public var propertyName: String {
         if let colonIndex = declaration.firstIndex(of: ":") {
@@ -50,14 +50,14 @@ extension HTML.Style.Rule {
     }
 }
 
-extension HTML.Style.Rule: Swift.Equatable {
+extension WHATWG.HTML.Style.Rule: Swift.Equatable {
     public static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool {
         (lhs.declaration, lhs.atRule, lhs.selector, lhs.pseudo)
             == (rhs.declaration, rhs.atRule, rhs.selector, rhs.pseudo)
     }
 }
 
-extension HTML.Style.Rule {
+extension WHATWG.HTML.Style.Rule {
     public borrowing func hash(into hasher: inout Hasher) {
         hasher.combine(declaration)
         hasher.combine(atRule)

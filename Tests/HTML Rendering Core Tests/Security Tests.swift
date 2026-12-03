@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -16,7 +16,7 @@ extension `Security Tests`.Unit {
     @Test
     func `script tags in text are escaped`() throws {
         let malicious = "<script>alert('XSS')</script>"
-        let html = tag("p") { HTML.Text(malicious) }
+        let html = tag("p") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(!rendered.contains("<script>"))
@@ -26,7 +26,7 @@ extension `Security Tests`.Unit {
     @Test
     func `script tags with attributes are escaped`() throws {
         let malicious = "<script src=\"evil.js\"></script>"
-        let html = tag("div") { HTML.Text(malicious) }
+        let html = tag("div") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(!rendered.contains("<script"))
@@ -36,7 +36,7 @@ extension `Security Tests`.Unit {
     @Test
     func `event handlers in text are escaped`() throws {
         let malicious = "<img src=x onerror=\"alert('XSS')\">"
-        let html = tag("div") { HTML.Text(malicious) }
+        let html = tag("div") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;img"))
@@ -47,7 +47,7 @@ extension `Security Tests`.Unit {
     @Test
     func `JavaScript URLs in text are escaped`() throws {
         let malicious = "<a href=\"javascript:alert('XSS')\">Click</a>"
-        let html = tag("div") { HTML.Text(malicious) }
+        let html = tag("div") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;a"))
@@ -86,7 +86,7 @@ extension `Security Tests`.Unit {
     @Test
     func `HTML entities in text do not execute`() throws {
         let malicious = "&#60;script&#62;alert('XSS')&#60;/script&#62;"
-        let html = tag("p") { HTML.Text(malicious) }
+        let html = tag("p") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(!rendered.contains("<script>"))
@@ -95,7 +95,7 @@ extension `Security Tests`.Unit {
     @Test
     func `hex encoded entities do not execute`() throws {
         let malicious = "&#x3C;script&#x3E;alert('XSS')&#x3C;/script&#x3E;"
-        let html = tag("p") { HTML.Text(malicious) }
+        let html = tag("p") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(!rendered.contains("<script>"))
@@ -104,8 +104,8 @@ extension `Security Tests`.Unit {
     @Test
     func `HTML.Raw is not escaped`() throws {
         let dangerous = "<script>alert('This executes')</script>"
-        let html = HTML.Raw(dangerous)
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Raw(dangerous)
+        let rendered = try String(WHATWG.HTML.Group { html })
 
         #expect(rendered.contains("<script>"))
     }
@@ -113,8 +113,8 @@ extension `Security Tests`.Unit {
     @Test
     func `HTML.Raw with trusted content`() throws {
         let trusted = "<strong>Bold text</strong>"
-        let html = HTML.Raw(trusted)
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Raw(trusted)
+        let rendered = try String(WHATWG.HTML.Group { html })
 
         #expect(rendered.contains("<strong>"))
     }
@@ -125,9 +125,9 @@ extension `Security Tests`.`Edge Case` {
     @Test
     func `style expression injection`() throws {
         let malicious = "expression(alert('XSS'))"
-        let html = tag("div") { HTML.Text("Content") }
+        let html = tag("div") { WHATWG.HTML.Text("Content") }
             .inlineStyle("color", malicious)
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
 
         #expect(rendered.contains("expression"))
     }
@@ -135,9 +135,9 @@ extension `Security Tests`.`Edge Case` {
     @Test
     func `URL function in style`() throws {
         let malicious = "url(javascript:alert('XSS'))"
-        let html = tag("div") { HTML.Text("Content") }
+        let html = tag("div") { WHATWG.HTML.Text("Content") }
             .inlineStyle("background", malicious)
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
 
         #expect(rendered.contains("background:"))
     }
@@ -145,7 +145,7 @@ extension `Security Tests`.`Edge Case` {
     @Test
     func `Unicode escape sequences do not bypass escaping`() throws {
         let malicious = "\\u003cscript\\u003ealert('XSS')\\u003c/script\\u003e"
-        let html = tag("p") { HTML.Text(malicious) }
+        let html = tag("p") { WHATWG.HTML.Text(malicious) }
         let rendered = try String(html)
 
         #expect(rendered.contains("\\u003c"))
@@ -154,7 +154,7 @@ extension `Security Tests`.`Edge Case` {
     @Test
     func `zero-width characters in text`() throws {
         let sneaky = "scr\u{200B}ipt"
-        let html = tag("p") { HTML.Text("<\(sneaky)>alert('XSS')</\(sneaky)>") }
+        let html = tag("p") { WHATWG.HTML.Text("<\(sneaky)>alert('XSS')</\(sneaky)>") }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;"))
@@ -182,7 +182,7 @@ extension `Security Tests`.`Edge Case` {
     @Test
     func `nested script tags`() throws {
         let payload = "<<script>script>alert('XSS')<</script>/script>"
-        let html = tag("p") { HTML.Text(payload) }
+        let html = tag("p") { WHATWG.HTML.Text(payload) }
         let rendered = try String(html)
 
         #expect(!rendered.contains("<script>"))
@@ -191,7 +191,7 @@ extension `Security Tests`.`Edge Case` {
     @Test
     func `mixed case script tag`() throws {
         let payload = "<ScRiPt>alert('XSS')</ScRiPt>"
-        let html = tag("p") { HTML.Text(payload) }
+        let html = tag("p") { WHATWG.HTML.Text(payload) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;ScRiPt&gt;"))
@@ -203,7 +203,7 @@ extension `Security Tests`.Integration {
     @Test
     func `IMG onerror payload`() throws {
         let payload = "<IMG SRC=x onerror=\"alert('XSS')\">"
-        let html = tag("div") { HTML.Text(payload) }
+        let html = tag("div") { WHATWG.HTML.Text(payload) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;IMG"))
@@ -213,7 +213,7 @@ extension `Security Tests`.Integration {
     @Test
     func `SVG onload payload`() throws {
         let payload = "<svg onload=\"alert('XSS')\">"
-        let html = tag("div") { HTML.Text(payload) }
+        let html = tag("div") { WHATWG.HTML.Text(payload) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;svg"))
@@ -222,7 +222,7 @@ extension `Security Tests`.Integration {
     @Test
     func `body onload payload`() throws {
         let payload = "<body onload=\"alert('XSS')\">"
-        let html = tag("div") { HTML.Text(payload) }
+        let html = tag("div") { WHATWG.HTML.Text(payload) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;body"))
@@ -231,7 +231,7 @@ extension `Security Tests`.Integration {
     @Test
     func `iframe payload`() throws {
         let payload = "<iframe src=\"javascript:alert('XSS')\">"
-        let html = tag("div") { HTML.Text(payload) }
+        let html = tag("div") { WHATWG.HTML.Text(payload) }
         let rendered = try String(html)
 
         #expect(rendered.contains("&lt;iframe"))
@@ -239,8 +239,8 @@ extension `Security Tests`.Integration {
 
     @Test
     func `HTML document sets proper structure`() throws {
-        let document = HTML.Document {
-            tag("p") { HTML.Text("Content") }
+        let document = WHATWG.HTML.Document {
+            tag("p") { WHATWG.HTML.Text("Content") }
         }
         let rendered = try String(document)
 

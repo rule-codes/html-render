@@ -29,7 +29,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/w3c-wai-aria", branch: "main"),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Coder", "Parser", "Serializer"]),
-        .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(
@@ -83,7 +83,8 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
                 .product(name: "W3C CSS MediaQueries", package: "w3c-css"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(
                     name: "Dictionary Ordered",
@@ -114,9 +115,11 @@ let package = Package(
         .target(
             name: "HTML Attributes Rendering",
             dependencies: [
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Rendering Core"),
-                .product(name: "HTML Standard Attributes", package: "html-standard"),
+                .product(name: "WHATWG HTML Attributes", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Metadata", package: "whatwg-html"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
@@ -124,9 +127,10 @@ let package = Package(
         .target(
             name: "HTML Elements Rendering",
             dependencies: [
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Attributes Rendering"),
-                .product(name: "HTML Standard Elements", package: "html-standard"),
+                .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),
@@ -134,7 +138,8 @@ let package = Package(
         .target(
             name: "HTML Rendering",
             dependencies: [
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Attributes Rendering"),
                 .target(name: "HTML Elements Rendering"),
             ]

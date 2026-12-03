@@ -13,17 +13,17 @@ import Renderer_Document
 import Storage
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
-    public protocol __DocumentProtocol: HTML.View {
-        associatedtype Head: HTML.View
+    public protocol __DocumentProtocol: WHATWG.HTML.View {
+        associatedtype Head: WHATWG.HTML.View
 
-        @HTML.Builder
+        @WHATWG.HTML.Builder
         var head: Head { get }
     }
 }
 
-extension HTML.__DocumentProtocol {
+extension WHATWG.HTML.__DocumentProtocol {
 
     public static func _render(
         _ html: borrowing Self,
@@ -35,12 +35,12 @@ extension HTML.__DocumentProtocol {
 
     public static func _renderHTMLDocument(
         _ html: borrowing Self,
-        context: inout HTML.Context
+        context: inout WHATWG.HTML.Context
     ) {
         let configuration = context.configuration
         let indent = configuration.indentation
 
-        let bodyState = Ownership.Mutable(HTML.Context(configuration))
+        let bodyState = Ownership.Mutable(WHATWG.HTML.Context(configuration))
         bodyState.value.currentIndentation = indent + indent
         var bodyRenderCtx = Renderer.Document.Context.html(state: bodyState)
         bodyRenderCtx.render(html.body)
@@ -108,18 +108,18 @@ extension HTML.__DocumentProtocol {
     }
 }
 
-extension HTML.__DocumentProtocol {
+extension WHATWG.HTML.__DocumentProtocol {
 
     @inlinable
     public func asyncDocumentBytes(
-        configuration: HTML.Context.Configuration? = nil
+        configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async -> [Byte] {
         await [Byte](self, configuration: configuration)
     }
 
     @inlinable
     public func asyncDocumentString(
-        configuration: HTML.Context.Configuration? = nil
+        configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async -> String {
         await String(self, configuration: configuration)
     }

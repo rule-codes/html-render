@@ -2,21 +2,21 @@ public import Renderer
 public import Renderer_Document
 public import WHATWG_HTML_Shared
 
-extension HTML {
-    public struct _Attributes<Content: HTML.View>: HTML.View {
+extension WHATWG.HTML {
+    public struct _Attributes<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
         public let content: Renderer.Document.Indirect<Content>
 
-        public var attributes: HTML.Context.Attributes
+        public var attributes: WHATWG.HTML.Context.Attributes
 
-        public init(content: Content, attributes: HTML.Context.Attributes) {
+        public init(content: Content, attributes: WHATWG.HTML.Context.Attributes) {
             self.content = Renderer.Document.Indirect(content)
             self.attributes = attributes
         }
     }
 }
 
-extension HTML._Attributes {
-    public func attribute(_ name: String, _ value: String? = "") -> HTML._Attributes<Content> {
+extension WHATWG.HTML._Attributes {
+    public func attribute(_ name: String, _ value: String? = "") -> WHATWG.HTML._Attributes<Content> {
         var copy = self
         copy.attributes[name] = value
         return copy
@@ -37,4 +37,4 @@ extension HTML._Attributes {
     }
 }
 
-extension HTML._Attributes: Sendable where Content: Sendable {}
+extension WHATWG.HTML._Attributes: Sendable where Content: Sendable {}

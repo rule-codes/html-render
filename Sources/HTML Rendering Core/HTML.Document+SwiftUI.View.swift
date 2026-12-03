@@ -6,7 +6,7 @@
     public import WebKit
     public import WHATWG_HTML_Shared
 
-    extension HTML.Document {
+    extension WHATWG.HTML.Document {
         @MainActor
         fileprivate func makeWebView() -> WKWebView {
             let configuration = WKWebViewConfiguration()
@@ -20,7 +20,7 @@
         @MainActor
         fileprivate func loadHTML(into webView: WKWebView) {
             let html: String
-            do throws(HTML.Context.Configuration.Error) {
+            do throws(WHATWG.HTML.Context.Configuration.Error) {
                 html = try String(self)
             } catch {
                 html = """
@@ -37,9 +37,9 @@
     }
 
     #if os(macOS)
-        extension HTML.Document: SwiftUI.View {}
+        extension WHATWG.HTML.Document: SwiftUI.View {}
 
-        extension HTML.Document: SwiftUI.NSViewRepresentable {
+        extension WHATWG.HTML.Document: SwiftUI.NSViewRepresentable {
             public typealias NSViewType = WKWebView
 
             public func makeNSView(context: NSViewRepresentableContext<Self>) -> WKWebView {
@@ -55,9 +55,9 @@
         }
 
     #elseif os(iOS)
-        extension HTML.Document: SwiftUI.View {}
+        extension WHATWG.HTML.Document: SwiftUI.View {}
 
-        extension HTML.Document: SwiftUI.UIViewRepresentable {
+        extension WHATWG.HTML.Document: SwiftUI.UIViewRepresentable {
             public typealias UIViewType = WKWebView
 
             public func makeUIView(context: UIViewRepresentableContext<Self>) -> WKWebView {

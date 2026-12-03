@@ -8,14 +8,14 @@ struct `HTML.Raw Tests` {
 
     @Test
     func `HTML.Raw with plain text`() throws {
-        let raw = HTML.Raw("plain text")
+        let raw = WHATWG.HTML.Raw("plain text")
         let rendered = try String(raw)
         #expect(rendered == "plain text")
     }
 
     @Test
     func `HTML.Raw with HTML tags`() throws {
-        let raw = HTML.Raw("<strong>bold text</strong>")
+        let raw = WHATWG.HTML.Raw("<strong>bold text</strong>")
         let rendered = try String(raw)
         #expect(rendered == "<strong>bold text</strong>")
         #expect(rendered.contains("<strong>"))
@@ -24,8 +24,8 @@ struct `HTML.Raw Tests` {
 
     @Test
     func `HTML.Raw does not escape HTML`() throws {
-        let raw = HTML.Raw("<div class='test'>content</div>")
-        let rendered = try String(HTML.Document { raw })
+        let raw = WHATWG.HTML.Raw("<div class='test'>content</div>")
+        let rendered = try String(WHATWG.HTML.Document { raw })
         #expect(rendered.contains("<div class='test'>"))
         #expect(!rendered.contains("&lt;"))
         #expect(!rendered.contains("&gt;"))
@@ -33,8 +33,8 @@ struct `HTML.Raw Tests` {
 
     @Test
     func `HTML.Raw with special characters`() throws {
-        let raw = HTML.Raw("© 2025 & company <script>alert('test')</script>")
-        let rendered = try String(HTML.Document { raw })
+        let raw = WHATWG.HTML.Raw("© 2025 & company <script>alert('test')</script>")
+        let rendered = try String(WHATWG.HTML.Document { raw })
         #expect(rendered.contains("© 2025 & company"))
         #expect(rendered.contains("<script>"))
         #expect(!rendered.contains("&copy;"))
@@ -44,12 +44,12 @@ struct `HTML.Raw Tests` {
     @Test
     func `HTML.Raw in composition`() throws {
         let element = tag("div") {
-            HTML.Text("Safe text: ")
-            HTML.Raw("<em>raw emphasis</em>")
-            HTML.Text(" & more safe text")
+            WHATWG.HTML.Text("Safe text: ")
+            WHATWG.HTML.Raw("<em>raw emphasis</em>")
+            WHATWG.HTML.Text(" & more safe text")
         }
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("Safe text: "))
         #expect(rendered.contains("<em>raw emphasis</em>"))
         #expect(rendered.contains("&amp; more safe text"))
@@ -57,7 +57,7 @@ struct `HTML.Raw Tests` {
 
     @Test
     func `Empty HTML.Raw`() throws {
-        let raw = HTML.Raw("")
+        let raw = WHATWG.HTML.Raw("")
         let rendered = try String(raw)
         #expect(rendered.isEmpty)
     }
@@ -70,7 +70,7 @@ struct `HTML.Raw Tests` {
                 <p>Paragraph</p>
             </div>
             """
-        let raw = HTML.Raw(content)
+        let raw = WHATWG.HTML.Raw(content)
         let rendered = try String(raw)
         #expect(rendered == content)
         #expect(rendered.contains("<h1>Title</h1>"))
@@ -84,14 +84,14 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Raw embedded content snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("h1") {
-                            HTML.Text("Blog Post")
+                            WHATWG.HTML.Text("Blog Post")
                         }
 
                         tag("div") {
-                            HTML.Raw(
+                            WHATWG.HTML.Raw(
                                 """
                                 <p>This content includes <strong>pre-formatted HTML</strong> that should render as-is.</p>
                                 <blockquote cite="https://example.com">
@@ -103,7 +103,7 @@ extension `Snapshot Tests` {
                         .attribute("class", "raw-content")
 
                         tag("p") {
-                            HTML.Text("This is regular text that will be escaped.")
+                            WHATWG.HTML.Text("This is regular text that will be escaped.")
                         }
                     }
                     .attribute("class", "blog-post")
@@ -135,13 +135,13 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Raw with scripts and styles snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("h2") {
-                            HTML.Text("Interactive Content")
+                            WHATWG.HTML.Text("Interactive Content")
                         }
 
-                        HTML.Raw(
+                        WHATWG.HTML.Raw(
                             """
                             <div id="interactive-widget">
                                 <p>Click the button below:</p>
@@ -165,7 +165,7 @@ extension `Snapshot Tests` {
                         )
 
                         tag("p") {
-                            HTML.Text("The above widget was inserted as raw HTML.")
+                            WHATWG.HTML.Text("The above widget was inserted as raw HTML.")
                         }
                     }
                 }

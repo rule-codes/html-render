@@ -5,9 +5,9 @@ public import W3C_WAI_ARIA
 public import WHATWG_DOM
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
-    public struct Listening<Content: HTML.View>: HTML.View {
+    public struct Listening<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
 
         public let content: Renderer.Document.Indirect<Content>
 
@@ -20,7 +20,7 @@ extension HTML {
     }
 }
 
-extension HTML.Listening {
+extension WHATWG.HTML.Listening {
 
     public typealias Body = Never
     public var body: Never { Self.unrendered }
@@ -35,27 +35,27 @@ extension HTML.Listening {
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    public func on(_ event: WHATWG.DOM.Event, _ action: @escaping () -> Void) -> HTML.Listening<Self> {
-        HTML.Listening(content: self, listener: Renderer.Document.Listener(event.type) { _ in action() })
+    public func on(_ event: WHATWG.DOM.Event, _ action: @escaping () -> Void) -> WHATWG.HTML.Listening<Self> {
+        WHATWG.HTML.Listening(content: self, listener: Renderer.Document.Listener(event.type) { _ in action() })
     }
 
-    public func value(_ lens: Optic<Void, Void, String, String>.Lens) -> HTML.Listening<HTML._Attributes<Self>> {
-        HTML.Listening(
+    public func value(_ lens: Optic<Void, Void, String, String>.Lens) -> WHATWG.HTML.Listening<WHATWG.HTML._Attributes<Self>> {
+        WHATWG.HTML.Listening(
             content: self.attribute("value", lens.get(())),
             listener: Renderer.Document.Listener(WHATWG.DOM.Event.input.type) { lens.set((), $0.value) }
         )
     }
 
-    public func checked(_ lens: Optic<Void, Void, Bool, Bool>.Lens) -> HTML.Listening<HTML._Attributes<Self>> {
-        HTML.Listening(
+    public func checked(_ lens: Optic<Void, Void, Bool, Bool>.Lens) -> WHATWG.HTML.Listening<WHATWG.HTML._Attributes<Self>> {
+        WHATWG.HTML.Listening(
             content: self.attribute("checked", lens.get(()) ? "" : nil),
             listener: Renderer.Document.Listener(WHATWG.DOM.Event.change.type) { lens.set((), $0.checked) }
         )
     }
 
-    public func pressed(_ state: W3C.WAI_ARIA.Tristate) -> HTML._Attributes<Self> {
+    public func pressed(_ state: W3C.WAI_ARIA.Tristate) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(W3C.WAI_ARIA.Pressed.name, String(state))
     }
 }

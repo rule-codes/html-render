@@ -2,7 +2,7 @@ import Renderer
 public import W3C_CSS_MediaQueries
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
     /// The at-rule a style rule is written under, such as `@media print`.
     ///
@@ -36,20 +36,20 @@ extension HTML {
     }
 }
 
-extension HTML.AtRule {
-    public typealias Media = HTML.AtRule
+extension WHATWG.HTML.AtRule {
+    public typealias Media = WHATWG.HTML.AtRule
 }
 
-extension HTML.AtRule {
+extension WHATWG.HTML.AtRule {
 
     /// The at-rule for a rule written under `inner` inside a rule written under `self`.
     ///
     /// Two `@media` rules made from query lists give one `@media` rule where both hold: each query
     /// of the one joined with each query of the other, a media type leading its query (Media
     /// Queries Level 4, section 2). An at-rule kept as text cannot be joined, so `inner` is used.
-    public func joined(with inner: HTML.AtRule?) -> HTML.AtRule {
+    public func joined(with inner: WHATWG.HTML.AtRule?) -> WHATWG.HTML.AtRule {
         guard let inner else { return self }
         guard let outer = media, let nested = inner.media else { return inner }
-        return HTML.AtRule(outer.and(nested))
+        return WHATWG.HTML.AtRule(outer.and(nested))
     }
 }

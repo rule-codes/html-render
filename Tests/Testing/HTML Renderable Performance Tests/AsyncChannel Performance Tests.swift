@@ -11,14 +11,14 @@ extension `Performance Tests` {
         func `large content streaming`() async throws {
             let itemCount = 1_000_0000
 
-            struct ListHTML: HTML.View, Sendable {
+            struct ListHTML: WHATWG.HTML.View, Sendable {
                 let items: [String]
 
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     tag("ul") {
                         for item in items {
                             tag("li") {
-                                HTML.Text(item)
+                                WHATWG.HTML.Text(item)
                             }
                         }
                     }

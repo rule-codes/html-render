@@ -8,7 +8,7 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context default initialization`() {
-        let context = HTML.Context()
+        let context = WHATWG.HTML.Context()
         #expect(context.attributes.isEmpty)
         #expect(context.styles.isEmpty)
         #expect(context.currentIndentation.isEmpty)
@@ -16,15 +16,15 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context with custom configuration`() {
-        let config = HTML.Context.Configuration.pretty
-        let context = HTML.Context(config)
+        let config = WHATWG.HTML.Context.Configuration.pretty
+        let context = WHATWG.HTML.Context(config)
         #expect(context.configuration.indentation == config.indentation)
         #expect(context.configuration.newline == config.newline)
     }
 
     @Test
     func `HTML.Context empty stylesheet`() {
-        let context = HTML.Context()
+        let context = WHATWG.HTML.Context()
         let stylesheet = context.stylesheet
 
         #expect(stylesheet.isEmpty)
@@ -32,8 +32,8 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context stylesheet with styles`() {
-        var context = HTML.Context()
-        let style = HTML.Style.Rule(declaration: "color:red")
+        var context = WHATWG.HTML.Context()
+        let style = WHATWG.HTML.Style.Rule(declaration: "color:red")
         _ = context.pushStyle(style)
 
         let stylesheet = context.stylesheet
@@ -42,9 +42,9 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context stylesheet with media query`() {
-        var context = HTML.Context()
-        let atRule = HTML.AtRule(rawValue: "@media (max-width: 768px)")
-        let style = HTML.Style.Rule(declaration: "display:none", atRule: atRule)
+        var context = WHATWG.HTML.Context()
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (max-width: 768px)")
+        let style = WHATWG.HTML.Style.Rule(declaration: "display:none", atRule: atRule)
         _ = context.pushStyle(style)
 
         let stylesheet = context.stylesheet
@@ -54,15 +54,15 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context stylesheet with forceImportant`() {
-        var config = HTML.Context.Configuration.default
-        config = HTML.Context.Configuration(
+        var config = WHATWG.HTML.Context.Configuration.default
+        config = WHATWG.HTML.Context.Configuration(
             forceImportant: true,
             indentation: config.indentation,
             newline: config.newline,
             reservedCapacity: config.reservedCapacity
         )
-        var context = HTML.Context(config)
-        let style = HTML.Style.Rule(declaration: "color:blue")
+        var context = WHATWG.HTML.Context(config)
+        let style = WHATWG.HTML.Style.Rule(declaration: "color:blue")
         _ = context.pushStyle(style)
 
         let stylesheet = context.stylesheet
@@ -71,7 +71,7 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context attribute storage`() {
-        var context = HTML.Context()
+        var context = WHATWG.HTML.Context()
         context.attributes["class"] = "test-class"
         context.attributes["id"] = "test-id"
 
@@ -82,7 +82,7 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context attributes preserve order`() {
-        var context = HTML.Context()
+        var context = WHATWG.HTML.Context()
         context.attributes["a"] = "first"
         context.attributes["b"] = "second"
         context.attributes["c"] = "third"
@@ -94,7 +94,7 @@ struct `HTML.Context Tests` {
 
     @Test
     func `HTML.Context indentation tracking`() {
-        var context = HTML.Context(.pretty)
+        var context = WHATWG.HTML.Context(.pretty)
         #expect(context.currentIndentation.isEmpty)
 
         context.currentIndentation.append(contentsOf: context.configuration.indentation)
@@ -109,9 +109,9 @@ extension `Snapshot Tests` {
         func `HTML.Context stylesheet rendering snapshot`() {
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
-                        HTML.Text("Styled content")
+                        WHATWG.HTML.Text("Styled content")
                     }
                     .inlineStyle("color", "red")
                     .inlineStyle("padding", "10px")

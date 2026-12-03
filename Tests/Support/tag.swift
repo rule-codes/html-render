@@ -1,7 +1,7 @@
 @inlinable
-public func tag<T: HTML.View>(
+public func tag<T: WHATWG.HTML.View>(
     _ tagName: String,
-    @HTML.Builder _ content: () -> T = { HTML.Empty() }
-) -> HTML.Tag.Element<T> {
-    HTML.Tag.Element(tag: tagName, content: content)
+    @WHATWG.HTML.Builder _ content: () -> T = { WHATWG.HTML.Empty() }
+) -> WHATWG.HTML.Tag.Element<T> {
+    WHATWG.HTML.Tag.Element(tag: tagName, content: content)
 }

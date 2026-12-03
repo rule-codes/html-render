@@ -1,8 +1,8 @@
 import HTML_Attributes_Rendering
-import HTML_Standard_Elements
+import WHATWG_HTML_Elements
 
-extension HTML.ThematicBreak.Element: HTML.View, @retroactive Renderer.Document.View {
-    public var body: HTML.Tag.Element<HTML.Empty> {
-        HTML.Tag.Element(for: Self.self) { HTML.Empty() }
+extension WHATWG.HTML.ThematicBreak.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {
+    public var body: WHATWG.HTML.Tag.Element<WHATWG.HTML.Empty> {
+        WHATWG.HTML.Tag.Element(for: Self.self) { WHATWG.HTML.Empty() }
     }
 }

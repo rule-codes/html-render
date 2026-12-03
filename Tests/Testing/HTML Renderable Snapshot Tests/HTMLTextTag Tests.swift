@@ -81,7 +81,7 @@ struct `HTML.Tag.Text Tests` {
             .attribute("value", "1")
             .attribute("selected", "")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("value=\"1\""))
         #expect(rendered.contains("selected"))
         #expect(rendered.contains("First"))
@@ -89,8 +89,8 @@ struct `HTML.Tag.Text Tests` {
 
     @Test
     func `HTML.Tag.Text in head`() throws {
-        let document = HTML.Document {
-            HTML.Empty()
+        let document = WHATWG.HTML.Document {
+            WHATWG.HTML.Empty()
         } head: {
             tag("title") { "Document Title" }
             tag("meta")
@@ -110,7 +110,7 @@ struct `HTML.Tag.Text Tests` {
             option { "Option 3" }.attribute("value", "3")
         }
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<select>"))
         #expect(rendered.contains("<option value=\"1\">Option 1</option>"))
         #expect(rendered.contains("<option value=\"2\">Option 2</option>"))
@@ -127,7 +127,7 @@ extension `Snapshot Tests` {
             let label = tag("label")
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("form") {
                         tag("div") {
                             label { "Country:" }

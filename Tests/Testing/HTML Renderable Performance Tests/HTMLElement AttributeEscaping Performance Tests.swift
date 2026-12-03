@@ -12,7 +12,7 @@ extension `Performance Tests` {
         func `fast path - simple attributes 10K renders`() throws {
             for _ in 0..<10_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .attribute("id", "simple-id")
                             .attribute("class", "container")
@@ -26,7 +26,7 @@ extension `Performance Tests` {
         func `fast path - many simple attributes 1K renders`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("input")
                             .attribute("type", "text")
                             .attribute("name", "username")
@@ -43,7 +43,7 @@ extension `Performance Tests` {
         func `fast path - large document simple attributes`() throws {
             for _ in 0..<100 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             (0..<100).forEach { i in
                                 tag("div")
@@ -61,7 +61,7 @@ extension `Performance Tests` {
         func `slow path - attributes with quotes 10K renders`() throws {
             for _ in 0..<10_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .attribute("data-message", "He said \"Hello\"")
                             .attribute("data-alt", "It's working")
@@ -74,7 +74,7 @@ extension `Performance Tests` {
         func `slow path - attributes with HTML entities 10K renders`() throws {
             for _ in 0..<10_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("a")
                             .attribute("href", "/search?q=foo&bar=baz")
                             .attribute("title", "x < 10 && y > 5")
@@ -87,7 +87,7 @@ extension `Performance Tests` {
         func `slow path - complex escaping 5K renders`() throws {
             for _ in 0..<5_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .attribute("data-complex", "<tag attr=\"value\" & 'quotes'>")
                             .attribute("data-json", "{\"key\": \"value & more\"}")
@@ -102,7 +102,7 @@ extension `Performance Tests` {
                 if i % 5 < 4 {
 
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div")
                                 .attribute("id", "simple-id")
                                 .attribute("class", "container")
@@ -111,7 +111,7 @@ extension `Performance Tests` {
                 } else {
 
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div")
                                 .attribute("data-message", "He said \"Hello\"")
                         }
@@ -124,7 +124,7 @@ extension `Performance Tests` {
         func `baseline - element without attributes 10K renders`() throws {
             for _ in 0..<10_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             tag("p") { "Hello World" }
                         }
@@ -137,7 +137,7 @@ extension `Performance Tests` {
         func `baseline - empty element with single attribute 10K renders`() throws {
             for _ in 0..<10_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div").attribute("id", "test")
                     }
                 )
@@ -148,7 +148,7 @@ extension `Performance Tests` {
         func `real-world - form with mixed attributes 1K renders`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("form") {
                             tag("input")
                                 .attribute("type", "text")
@@ -174,7 +174,7 @@ extension `Performance Tests` {
         func `real-world - data table with URLs 500 renders`() throws {
             for _ in 0..<500 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("table") {
                             (0..<50).forEach { i in
                                 tag("tr") {

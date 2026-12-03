@@ -8,9 +8,9 @@ struct `Integration Tests` {
 
     @Test
     func `Complete page with head and body`() throws {
-        let document = HTML.Document(
+        let document = WHATWG.HTML.Document(
             head: {
-                tag("title") { HTML.Text("My Page") }
+                tag("title") { WHATWG.HTML.Text("My Page") }
                 tag("meta").attribute("charset", "utf-8")
                 tag("meta")
                     .attribute("name", "viewport")
@@ -19,16 +19,16 @@ struct `Integration Tests` {
             body: {
                 tag("header") {
                     tag("nav") {
-                        tag("a") { HTML.Text("Home") }.attribute("href", "/")
-                        tag("a") { HTML.Text("About") }.attribute("href", "/about")
+                        tag("a") { WHATWG.HTML.Text("Home") }.attribute("href", "/")
+                        tag("a") { WHATWG.HTML.Text("About") }.attribute("href", "/about")
                     }
                 }
                 tag("main") {
-                    tag("h1") { HTML.Text("Welcome") }
-                    tag("p") { HTML.Text("This is the main content.") }
+                    tag("h1") { WHATWG.HTML.Text("Welcome") }
+                    tag("p") { WHATWG.HTML.Text("This is the main content.") }
                 }
                 tag("footer") {
-                    tag("p") { HTML.Text("© 2025") }
+                    tag("p") { WHATWG.HTML.Text("© 2025") }
                 }
             }
         )
@@ -45,37 +45,37 @@ struct `Integration Tests` {
 
     @Test
     func `Custom components compose correctly`() throws {
-        struct Button: HTML.View {
+        struct Button: WHATWG.HTML.View {
             let label: String
             let action: String
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("button") {
-                    HTML.Text(label)
+                    WHATWG.HTML.Text(label)
                 }
                 .attribute("onclick", action)
                 .attribute("class", "btn")
             }
         }
 
-        struct Card: HTML.View {
+        struct Card: WHATWG.HTML.View {
             let title: String
             let content: String
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("article") {
-                    tag("h2") { HTML.Text(title) }
-                    tag("p") { HTML.Text(content) }
+                    tag("h2") { WHATWG.HTML.Text(title) }
+                    tag("p") { WHATWG.HTML.Text(content) }
                     Button(label: "Learn More", action: "handleClick()")
                 }
                 .attribute("class", "card")
             }
         }
 
-        struct CardList: HTML.View {
+        struct CardList: WHATWG.HTML.View {
             let cards: [(title: String, content: String)]
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("section") {
                     for card in cards {
                         Card(title: card.title, content: card.content)
@@ -103,7 +103,7 @@ struct `Integration Tests` {
     @Test
     func `Responsive styles integration`() throws {
         let html = tag("div") {
-            tag("p") { HTML.Text("Responsive text") }
+            tag("p") { WHATWG.HTML.Text("Responsive text") }
         }
         .inlineStyle("width", "100%")
         .inlineStyle(
@@ -121,7 +121,7 @@ struct `Integration Tests` {
             pseudo: nil
         )
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
 
         #expect(rendered.contains("width:100%"))
         #expect(rendered.contains("@media (min-width: 768px)"))
@@ -131,14 +131,14 @@ struct `Integration Tests` {
     @Test
     func `Pseudo-class styles integration`() throws {
         let html = tag("a") {
-            HTML.Text("Hover me")
+            WHATWG.HTML.Text("Hover me")
         }
         .attribute("href", "#")
         .inlineStyle("color", "blue")
         .inlineStyle("color", "red", pseudo: .hover)
         .inlineStyle("text-decoration", "underline", pseudo: .hover)
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
 
         #expect(rendered.contains("color:blue"))
         #expect(rendered.contains(":hover"))
@@ -148,7 +148,7 @@ struct `Integration Tests` {
     func `Complete form rendering`() throws {
         let html = tag("form") {
             tag("div") {
-                tag("label") { HTML.Text("Name") }.attribute("for", "name")
+                tag("label") { WHATWG.HTML.Text("Name") }.attribute("for", "name")
                 tag("input")
                     .attribute("type", "text")
                     .attribute("id", "name")
@@ -156,20 +156,20 @@ struct `Integration Tests` {
                     .attribute("required", "required")
             }
             tag("div") {
-                tag("label") { HTML.Text("Email") }.attribute("for", "email")
+                tag("label") { WHATWG.HTML.Text("Email") }.attribute("for", "email")
                 tag("input")
                     .attribute("type", "email")
                     .attribute("id", "email")
                     .attribute("name", "email")
             }
             tag("div") {
-                tag("label") { HTML.Text("Message") }.attribute("for", "message")
+                tag("label") { WHATWG.HTML.Text("Message") }.attribute("for", "message")
                 tag("textarea")
                     .attribute("id", "message")
                     .attribute("name", "message")
                     .attribute("rows", "5")
             }
-            tag("button") { HTML.Text("Submit") }
+            tag("button") { WHATWG.HTML.Text("Submit") }
                 .attribute("type", "submit")
         }
         .attribute("method", "post")
@@ -202,15 +202,15 @@ struct `Integration Tests` {
         let html = tag("table") {
             tag("thead") {
                 tag("tr") {
-                    tag("th") { HTML.Text("Name") }
-                    tag("th") { HTML.Text("Value") }
+                    tag("th") { WHATWG.HTML.Text("Name") }
+                    tag("th") { WHATWG.HTML.Text("Value") }
                 }
             }
             tag("tbody") {
                 for row in data {
                     tag("tr") {
-                        tag("td") { HTML.Text(row.name) }
-                        tag("td") { HTML.Text(String(row.value)) }
+                        tag("td") { WHATWG.HTML.Text(row.name) }
+                        tag("td") { WHATWG.HTML.Text(String(row.value)) }
                     }
                 }
             }
@@ -228,19 +228,19 @@ struct `Integration Tests` {
 
     @Test
     func `Conditional components`() throws {
-        struct UserProfile: HTML.View {
+        struct UserProfile: WHATWG.HTML.View {
             let user: (name: String, isAdmin: Bool)?
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
                     if let user {
-                        tag("h1") { HTML.Text("Welcome, \(user.name)") }
+                        tag("h1") { WHATWG.HTML.Text("Welcome, \(user.name)") }
                         if user.isAdmin {
-                            tag("span") { HTML.Text("Admin") }
+                            tag("span") { WHATWG.HTML.Text("Admin") }
                                 .attribute("class", "badge")
                         }
                     } else {
-                        tag("p") { HTML.Text("Please log in") }
+                        tag("p") { WHATWG.HTML.Text("Please log in") }
                     }
                 }
             }
@@ -258,10 +258,10 @@ struct `Integration Tests` {
     @Test
     func `Raw HTML within structured content`() throws {
         let html = tag("div") {
-            tag("h1") { HTML.Text("Title") }
-            HTML.Raw("<hr>")
-            tag("p") { HTML.Text("Content after raw") }
-            HTML.Raw("<!-- This is a comment -->")
+            tag("h1") { WHATWG.HTML.Text("Title") }
+            WHATWG.HTML.Raw("<hr>")
+            tag("p") { WHATWG.HTML.Text("Content after raw") }
+            WHATWG.HTML.Raw("<!-- This is a comment -->")
         }
 
         let rendered = try String(html)
@@ -273,12 +273,12 @@ struct `Integration Tests` {
 
     @Test
     func `AnyHTML in heterogeneous collection`() throws {
-        let components: [HTML.AnyView] = [
-            HTML.AnyView(tag("h1") { HTML.Text("Header") }),
-            HTML.AnyView(tag("p") { HTML.Text("Paragraph") }),
-            HTML.AnyView(
+        let components: [WHATWG.HTML.AnyView] = [
+            WHATWG.HTML.AnyView(tag("h1") { WHATWG.HTML.Text("Header") }),
+            WHATWG.HTML.AnyView(tag("p") { WHATWG.HTML.Text("Paragraph") }),
+            WHATWG.HTML.AnyView(
                 tag("ul") {
-                    tag("li") { HTML.Text("Item") }
+                    tag("li") { WHATWG.HTML.Text("Item") }
                 }
             ),
         ]
@@ -298,15 +298,15 @@ struct `Integration Tests` {
 
     @Test
     func `Email configuration applies to full document`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                tag("p") { HTML.Text("Email content") }
+                tag("p") { WHATWG.HTML.Text("Email content") }
                     .inlineStyle("color", "black")
             }
             .inlineStyle("max-width", "600px")
         }
 
-        let rendered: String = try HTML.Context.Configuration.$current.withValue(.email) {
+        let rendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.email) {
             try String(document)
         }
 
@@ -315,13 +315,13 @@ struct `Integration Tests` {
 
     @Test
     func `Pretty configuration produces formatted output`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                tag("p") { HTML.Text("Pretty printed") }
+                tag("p") { WHATWG.HTML.Text("Pretty printed") }
             }
         }
 
-        let rendered: String = try HTML.Context.Configuration.$current.withValue(.pretty) {
+        let rendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.pretty) {
             try String(document)
         }
 
@@ -343,7 +343,7 @@ struct `Integration Tests` {
 
         let html = tag("ul") {
             items.map { item in
-                tag("li") { HTML.Text(item.name) }
+                tag("li") { WHATWG.HTML.Text(item.name) }
                     .attribute("data-id", String(item.id))
             }
         }
@@ -359,12 +359,12 @@ struct `Integration Tests` {
     @Test
     func `Group flattens nested content`() throws {
         let html = tag("div") {
-            HTML.Group {
-                HTML.Group {
-                    tag("span") { HTML.Text("Deeply") }
+            WHATWG.HTML.Group {
+                WHATWG.HTML.Group {
+                    tag("span") { WHATWG.HTML.Text("Deeply") }
                 }
-                HTML.Group {
-                    tag("span") { HTML.Text("Nested") }
+                WHATWG.HTML.Group {
+                    tag("span") { WHATWG.HTML.Text("Nested") }
                 }
             }
         }
@@ -382,22 +382,22 @@ extension `Snapshot Tests` {
         @Test
         func `Full page integration snapshot`() {
             snapshot(as: .html) {
-                HTML.Document(
+                WHATWG.HTML.Document(
                     head: {
-                        tag("title") { HTML.Text("Integration Test") }
+                        tag("title") { WHATWG.HTML.Text("Integration Test") }
                     },
                     body: {
                         tag("header") {
-                            tag("h1") { HTML.Text("Welcome") }
+                            tag("h1") { WHATWG.HTML.Text("Welcome") }
                         }
                         tag("main") {
                             tag("article") {
-                                tag("h2") { HTML.Text("Article Title") }
-                                tag("p") { HTML.Text("Article content here.") }
+                                tag("h2") { WHATWG.HTML.Text("Article Title") }
+                                tag("p") { WHATWG.HTML.Text("Article content here.") }
                             }
                         }
                         tag("footer") {
-                            HTML.Text("Footer")
+                            WHATWG.HTML.Text("Footer")
                         }
                     }
                 )

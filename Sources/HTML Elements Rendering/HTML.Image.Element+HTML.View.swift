@@ -1,9 +1,9 @@
 import HTML_Attributes_Rendering
-import HTML_Standard_Elements
+import WHATWG_HTML_Elements
 
-extension HTML.Image.Element: HTML.View, @retroactive Renderer.Document.View {
-    public var body: some HTML.View {
-        HTML.Tag.Element(for: Self.self)
+extension WHATWG.HTML.Image.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Tag.Element(for: Self.self)
             .src(self.src)
             .alt(self.alt)
             .srcset(self.srcset)

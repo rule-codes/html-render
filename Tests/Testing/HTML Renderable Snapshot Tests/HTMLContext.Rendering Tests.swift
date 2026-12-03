@@ -9,7 +9,7 @@ struct `HTML.Context.Configuration Tests` {
 
     @Test
     func `Configuration.default properties`() {
-        let config = HTML.Context.Configuration.default
+        let config = WHATWG.HTML.Context.Configuration.default
         #expect(config.forceImportant == false)
         #expect(config.indentation.isEmpty)
         #expect(config.newline.isEmpty)
@@ -18,7 +18,7 @@ struct `HTML.Context.Configuration Tests` {
 
     @Test
     func `Configuration.pretty properties`() {
-        let config = HTML.Context.Configuration.pretty
+        let config = WHATWG.HTML.Context.Configuration.pretty
         #expect(config.forceImportant == false)
         #expect(config.indentation == [.ascii.space, .ascii.space])
         #expect(config.newline == [.ascii.lf])
@@ -27,7 +27,7 @@ struct `HTML.Context.Configuration Tests` {
 
     @Test
     func `Configuration.email properties`() {
-        let config = HTML.Context.Configuration.email
+        let config = WHATWG.HTML.Context.Configuration.email
         #expect(config.forceImportant == true)
         #expect(config.indentation == [.ascii.space])
         #expect(config.newline == [.ascii.lf])
@@ -36,7 +36,7 @@ struct `HTML.Context.Configuration Tests` {
 
     @Test
     func `Configuration.optimized properties`() {
-        let config = HTML.Context.Configuration.optimized
+        let config = WHATWG.HTML.Context.Configuration.optimized
         #expect(config.forceImportant == false)
         #expect(config.indentation.isEmpty)
         #expect(config.newline.isEmpty)
@@ -45,7 +45,7 @@ struct `HTML.Context.Configuration Tests` {
 
     @Test
     func `Configuration custom initialization`() {
-        let config = HTML.Context.Configuration(
+        let config = WHATWG.HTML.Context.Configuration(
             forceImportant: true,
             indentation: [.ascii.htab],
             newline: [.ascii.cr, .ascii.lf],
@@ -60,8 +60,8 @@ struct `HTML.Context.Configuration Tests` {
 
     @Test
     func `Configuration TaskLocal current defaults to default`() {
-        let current = HTML.Context.Configuration.current
-        let defaultConfig = HTML.Context.Configuration.default
+        let current = WHATWG.HTML.Context.Configuration.current
+        let defaultConfig = WHATWG.HTML.Context.Configuration.default
         #expect(current.forceImportant == defaultConfig.forceImportant)
         #expect(current.indentation == defaultConfig.indentation)
         #expect(current.newline == defaultConfig.newline)
@@ -71,36 +71,36 @@ struct `HTML.Context.Configuration Tests` {
     @Test
     func `Configuration TaskLocal withValue scoped`() throws {
 
-        #expect(HTML.Context.Configuration.current.forceImportant == false)
+        #expect(WHATWG.HTML.Context.Configuration.current.forceImportant == false)
 
-        HTML.Context.Configuration.$current.withValue(.email) {
+        WHATWG.HTML.Context.Configuration.$current.withValue(.email) {
 
-            #expect(HTML.Context.Configuration.current.forceImportant == true)
+            #expect(WHATWG.HTML.Context.Configuration.current.forceImportant == true)
         }
 
-        #expect(HTML.Context.Configuration.current.forceImportant == false)
+        #expect(WHATWG.HTML.Context.Configuration.current.forceImportant == false)
     }
 
     @Test
     func `Configuration TaskLocal affects rendering`() throws {
         let html = tag("div") {
-            HTML.Text("Content")
+            WHATWG.HTML.Text("Content")
         }
         .inlineStyle("color", "red")
 
-        let defaultRendered = try String(HTML.Document { html })
+        let defaultRendered = try String(WHATWG.HTML.Document { html })
         #expect(defaultRendered.contains("color:red}"))
         #expect(!defaultRendered.contains("!important"))
 
-        let emailRendered: String = try HTML.Context.Configuration.$current.withValue(.email) {
-            try String(HTML.Document { html })
+        let emailRendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.email) {
+            try String(WHATWG.HTML.Document { html })
         }
         #expect(emailRendered.contains("!important"))
     }
 
     @Test
     func `Configuration is Sendable`() async {
-        let config = HTML.Context.Configuration.pretty
+        let config = WHATWG.HTML.Context.Configuration.pretty
 
         let result = await Task {
             config.reservedCapacity
@@ -113,7 +113,7 @@ struct `HTML.Context.Configuration Tests` {
     func `Configuration.default produces minified output`() throws {
         let html = tag("div") {
             tag("p") {
-                HTML.Text("Hello")
+                WHATWG.HTML.Text("Hello")
             }
         }
 
@@ -126,11 +126,11 @@ struct `HTML.Context.Configuration Tests` {
     func `Configuration.pretty produces formatted output`() throws {
         let html = tag("div") {
             tag("p") {
-                HTML.Text("Hello")
+                WHATWG.HTML.Text("Hello")
             }
         }
 
-        let rendered: String = try HTML.Context.Configuration.$current.withValue(.pretty) {
+        let rendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.pretty) {
             try String(html)
         }
 
@@ -140,12 +140,12 @@ struct `HTML.Context.Configuration Tests` {
     @Test
     func `Configuration.email adds important to styles`() throws {
         let html = tag("div") {
-            HTML.Text("Content")
+            WHATWG.HTML.Text("Content")
         }
         .inlineStyle("color", "blue")
 
-        let rendered: String = try HTML.Context.Configuration.$current.withValue(.email) {
-            try String(HTML.Document { html })
+        let rendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.email) {
+            try String(WHATWG.HTML.Document { html })
         }
 
         #expect(rendered.contains("!important"))
@@ -157,12 +157,12 @@ extension `Snapshot Tests` {
     struct `HTMLContext Rendering Snapshot Tests` {
         @Test
         func `Configuration.pretty rendering snapshot`() {
-            HTML.Context.Configuration.$current.withValue(.pretty) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(.pretty) {
                 snapshot(as: .html) {
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("main") {
                             tag("h1") {
-                                HTML.Text("Pretty Printed")
+                                WHATWG.HTML.Text("Pretty Printed")
                             }
                         }
                     }

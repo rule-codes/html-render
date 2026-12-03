@@ -2,15 +2,15 @@ public import WHATWG_HTML_Shared
 
 @_spi(DynamicHTML)
 @inlinable
-public func tag<T: HTML.View>(
+public func tag<T: WHATWG.HTML.View>(
     _ tagName: String,
-    @HTML.Builder _ content: () -> T = { HTML.Empty() }
-) -> HTML.Tag.Element<T> {
-    HTML.Tag.Element(tag: tagName, content: content)
+    @WHATWG.HTML.Builder _ content: () -> T = { WHATWG.HTML.Empty() }
+) -> WHATWG.HTML.Tag.Element<T> {
+    WHATWG.HTML.Tag.Element(tag: tagName, content: content)
 }
 
 @_spi(DynamicHTML)
 @inlinable
-public func tag(_ tagName: String) -> HTML.Tag.Element<HTML.Empty> {
-    HTML.Tag.Element(tag: tagName) { HTML.Empty() }
+public func tag(_ tagName: String) -> WHATWG.HTML.Tag.Element<WHATWG.HTML.Empty> {
+    WHATWG.HTML.Tag.Element(tag: tagName) { WHATWG.HTML.Empty() }
 }

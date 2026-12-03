@@ -21,15 +21,15 @@ public struct TestProperty: W3C_CSS_Shared.Property, GlobalConvertible {
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     public func inlineStyle(
         _ property: String,
         _ value: String,
-        atRule: HTML.AtRule? = nil,
-        selector: HTML.Selector? = nil,
-        pseudo: HTML.Pseudo? = nil
-    ) -> HTML.Styled<Self, TestProperty> {
-        HTML.Styled(
+        atRule: WHATWG.HTML.AtRule? = nil,
+        selector: WHATWG.HTML.Selector? = nil,
+        pseudo: WHATWG.HTML.Pseudo? = nil
+    ) -> WHATWG.HTML.Styled<Self, TestProperty> {
+        WHATWG.HTML.Styled(
             self,
             TestProperty(property, value),
             atRule: atRule,

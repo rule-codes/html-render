@@ -8,9 +8,9 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document with body only`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
         }
 
@@ -25,13 +25,13 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document with head and body`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("main") {
-                HTML.Text("Main content")
+                WHATWG.HTML.Text("Main content")
             }
         } head: {
             tag("title") {
-                HTML.Text("Page Title")
+                WHATWG.HTML.Text("Page Title")
             }
         }
 
@@ -44,14 +44,14 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document with disfavored initializer - head first`() throws {
-        let document = HTML.Document(
+        let document = WHATWG.HTML.Document(
             head: {
                 tag("title") {
-                    HTML.Text("Title First")
+                    WHATWG.HTML.Text("Title First")
                 }
             },
             body: {
-                HTML.Text("Body content")
+                WHATWG.HTML.Text("Body content")
             }
         )
 
@@ -62,8 +62,8 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document with empty head`() throws {
-        let document = HTML.Document {
-            HTML.Text("Just body")
+        let document = WHATWG.HTML.Document {
+            WHATWG.HTML.Text("Just body")
         }
 
         let rendered = try String(document)
@@ -74,8 +74,8 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document includes doctype`() throws {
-        let document = HTML.Document {
-            HTML.Empty()
+        let document = WHATWG.HTML.Document {
+            WHATWG.HTML.Empty()
         }
 
         let rendered = try String(document)
@@ -84,9 +84,9 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document includes style element in head`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
             .inlineStyle("color", "red")
         }
@@ -99,9 +99,9 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document with meta tags`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("h1") {
-                HTML.Text("Hello")
+                WHATWG.HTML.Text("Hello")
             }
         } head: {
             tag("meta")
@@ -110,7 +110,7 @@ struct `HTML.Document Tests` {
                 .attribute("name", "viewport")
                 .attribute("content", "width=device-width, initial-scale=1")
             tag("title") {
-                HTML.Text("Test Page")
+                WHATWG.HTML.Text("Test Page")
             }
         }
 
@@ -122,15 +122,15 @@ struct `HTML.Document Tests` {
 
     @Test
     func `HTML.Document with multiple body elements`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("header") {
-                HTML.Text("Header")
+                WHATWG.HTML.Text("Header")
             }
             tag("main") {
-                HTML.Text("Main")
+                WHATWG.HTML.Text("Main")
             }
             tag("footer") {
-                HTML.Text("Footer")
+                WHATWG.HTML.Text("Footer")
             }
         }
 
@@ -147,31 +147,31 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Document complete structure snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("header") {
                         tag("nav") {
                             tag("a") {
-                                HTML.Text("Home")
+                                WHATWG.HTML.Text("Home")
                             }
                             .attribute("href", "/")
                         }
                     }
                     tag("main") {
                         tag("h1") {
-                            HTML.Text("Welcome")
+                            WHATWG.HTML.Text("Welcome")
                         }
                         tag("p") {
-                            HTML.Text("This is the main content.")
+                            WHATWG.HTML.Text("This is the main content.")
                         }
                     }
                     tag("footer") {
                         tag("p") {
-                            HTML.Text("© 2025")
+                            WHATWG.HTML.Text("© 2025")
                         }
                     }
                 } head: {
                     tag("title") {
-                        HTML.Text("My Page")
+                        WHATWG.HTML.Text("My Page")
                     }
                     tag("meta")
                         .attribute("charset", "utf-8")
@@ -209,8 +209,8 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Document minimal snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
-                    HTML.Text("Hello")
+                WHATWG.HTML.Document {
+                    WHATWG.HTML.Text("Hello")
                 }
             } matches: {
                 """

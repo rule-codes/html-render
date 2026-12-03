@@ -1,7 +1,7 @@
 import Async_Channel
 import Byte
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Renderer
 import Testing
 
@@ -18,10 +18,10 @@ extension `AsyncChannel Tests`.Unit {
 
     @Test
     func `streams HTML content`() async throws {
-        struct TestHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct TestHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("Hello, World!")
+                    WHATWG.HTML.Text("Hello, World!")
                 }
             }
         }
@@ -39,12 +39,12 @@ extension `AsyncChannel Tests`.Unit {
 
     @Test
     func `yields complete content`() async throws {
-        struct MultiParagraphHTML: HTML.View, Sendable {
-            var body: some HTML.View {
-                HTML.Group {
-                    tag("p") { HTML.Text("First") }
-                    tag("p") { HTML.Text("Second") }
-                    tag("p") { HTML.Text("Third") }
+        struct MultiParagraphHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Group {
+                    tag("p") { WHATWG.HTML.Text("First") }
+                    tag("p") { WHATWG.HTML.Text("Second") }
+                    tag("p") { WHATWG.HTML.Text("Third") }
                 }
             }
         }
@@ -63,10 +63,10 @@ extension `AsyncChannel Tests`.Unit {
 
     @Test
     func `respects chunk size`() async throws {
-        struct LongContentHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct LongContentHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text(String(repeating: "a", count: 1000))
+                    WHATWG.HTML.Text(String(repeating: "a", count: 1000))
                 }
             }
         }
@@ -83,10 +83,10 @@ extension `AsyncChannel Tests`.Unit {
 
     @Test
     func `default chunk size`() async throws {
-        struct SimpleHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct SimpleHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("Content")
+                    WHATWG.HTML.Text("Content")
                 }
             }
         }
@@ -102,10 +102,10 @@ extension `AsyncChannel Tests`.Unit {
 
     @Test
     func `custom configuration`() async throws {
-        struct StyledHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct StyledHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("Content")
+                    WHATWG.HTML.Text("Content")
                 }
                 .inlineStyle("color", "red")
             }
@@ -127,10 +127,10 @@ extension `AsyncChannel Tests`.Unit {
 
     @Test
     func `nil configuration uses default`() async throws {
-        struct SpanHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct SpanHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("span") {
-                    HTML.Text("Test")
+                    WHATWG.HTML.Text("Test")
                 }
             }
         }
@@ -150,9 +150,9 @@ extension `AsyncChannel Tests`.`Edge Case` {
 
     @Test
     func `empty content`() async throws {
-        struct EmptyHTML: HTML.View, Sendable {
-            var body: some HTML.View {
-                HTML.Empty()
+        struct EmptyHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Empty()
             }
         }
 
@@ -167,10 +167,10 @@ extension `AsyncChannel Tests`.`Edge Case` {
 
     @Test
     func `suspends producer when consumer is slow`() async throws {
-        struct StreamingHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct StreamingHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text(String(repeating: "x", count: 10_000))
+                    WHATWG.HTML.Text(String(repeating: "x", count: 10_000))
                 }
             }
         }
@@ -203,10 +203,10 @@ extension `AsyncChannel Tests`.`Edge Case` {
 
     @Test
     func `maintains bounded memory with large content`() async throws {
-        struct VeryLargeHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct VeryLargeHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text(String(repeating: "a", count: 1_000_000))
+                    WHATWG.HTML.Text(String(repeating: "a", count: 1_000_000))
                 }
             }
         }
@@ -240,12 +240,12 @@ extension `AsyncChannel Tests`.`Edge Case` {
 
     @Test
     func `chunks arrive progressively`() async throws {
-        struct ProgressiveHTML: HTML.View, Sendable {
-            var body: some HTML.View {
-                HTML.Group {
-                    tag("header") { HTML.Text(String(repeating: "h", count: 500)) }
-                    tag("main") { HTML.Text(String(repeating: "m", count: 500)) }
-                    tag("footer") { HTML.Text(String(repeating: "f", count: 500)) }
+        struct ProgressiveHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Group {
+                    tag("header") { WHATWG.HTML.Text(String(repeating: "h", count: 500)) }
+                    tag("main") { WHATWG.HTML.Text(String(repeating: "m", count: 500)) }
+                    tag("footer") { WHATWG.HTML.Text(String(repeating: "f", count: 500)) }
                 }
             }
         }
@@ -269,12 +269,12 @@ extension `AsyncChannel Tests`.Integration {
 
     @Test
     func `nested elements`() async throws {
-        struct NestedHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct NestedHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
                     tag("ul") {
-                        tag("li") { HTML.Text("Item 1") }
-                        tag("li") { HTML.Text("Item 2") }
+                        tag("li") { WHATWG.HTML.Text("Item 1") }
+                        tag("li") { WHATWG.HTML.Text("Item 2") }
                     }
                 }
             }
@@ -316,10 +316,10 @@ extension `AsyncChannel Tests`.Integration {
 
         let state = RenderingState()
 
-        struct LargeContentHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct LargeContentHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text(String(repeating: "x", count: 100_000))
+                    WHATWG.HTML.Text(String(repeating: "x", count: 100_000))
                 }
             }
         }
@@ -353,7 +353,7 @@ extension `AsyncChannel Tests`.Integration {
     @Test
     func `single byte chunks preserve raw content`() async throws {
         let input = (UInt8.min...UInt8.max).map(Byte.init(bitPattern:))
-        let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: 1) { HTML.Raw(input) }
+        let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: 1) { WHATWG.HTML.Raw(input) }
         var output: [Byte] = []
         for try await chunk in channel.receiver.elements {
             #expect(chunk.count == 1)

@@ -1,554 +1,554 @@
 import HTML_Rendering_Core
-import HTML_Standard_Attributes
+import WHATWG_HTML_Attributes
 public import RFC_5646
 private import WHATWG_HTML_FormAttributes
 private import WHATWG_HTML_ScriptAttributes
 import WHATWG_HTML_TableAttributes
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func abbr(
-        _ value: HTML.Abbr.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Abbr.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Abbr.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Abbr.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func accept(
-        _ value: HTML.Accept.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Accept.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Accept.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Accept.Attribute.attribute, value?.description)
     }
 
     @discardableResult
     package func accept(
-        _ fileTypes: HTML.Accept.Attribute.FileType?...
-    ) -> HTML._Attributes<Self> {
-        self.accept(HTML.Accept.Attribute(fileTypes.compactMap { $0 }))
+        _ fileTypes: WHATWG.HTML.Accept.Attribute.FileType?...
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.accept(WHATWG.HTML.Accept.Attribute(fileTypes.compactMap { $0 }))
     }
 
     @discardableResult
     package func accept(
-        _ fileTypes: [HTML.Accept.Attribute.FileType?]
-    ) -> HTML._Attributes<Self> {
-        self.accept(HTML.Accept.Attribute(fileTypes.compactMap { $0 }))
+        _ fileTypes: [WHATWG.HTML.Accept.Attribute.FileType?]
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.accept(WHATWG.HTML.Accept.Attribute(fileTypes.compactMap { $0 }))
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func acceptCharset(
-        _ value: HTML.AcceptCharset.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.AcceptCharset.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.AcceptCharset.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.AcceptCharset.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func action(
-        _ value: HTML.Action.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Action.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Action.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Action.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func allow(
-        _ value: HTML.Allow.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Allow.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute("allow", value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func allowfullscreen(
-        _ value: HTML.Allowfullscreen.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Allowfullscreen.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func alt(
-        _ value: HTML.Alt.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Alt.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Alt.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Alt.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func `as`(
-        _ value: HTML.As.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.As.Attribute.attribute, value?.rawValue)
+        _ value: WHATWG.HTML.As.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.As.Attribute.attribute, value?.rawValue)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func async(
         _ value: WHATWG.HTML.Async.Attribute?
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func attributionSrc(
-        _ value: HTML.AttributionSrc.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.AttributionSrc.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.AttributionSrc.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.AttributionSrc.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func autocomplete(
-        _ value: HTML.Autocomplete.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Autocomplete.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Autocomplete.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Autocomplete.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func autoplay(
-        _ value: HTML.Autoplay.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Autoplay.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func behavior(
-        _ value: HTML.Behavior.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Behavior.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Behavior.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Behavior.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func blocking(
-        _ value: HTML.Blocking.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Blocking.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Blocking.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Blocking.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func type(
-        _ value: HTML.Button.`Type`.Attribute?
-    ) -> HTML._Attributes<Self> {
-        typealias Value = HTML.Button.`Type`.Attribute
+        _ value: WHATWG.HTML.Button.`Type`.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        typealias Value = WHATWG.HTML.Button.`Type`.Attribute
         return self.attribute(Value.attribute, value?.rawValue)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func capture(
-        _ value: HTML.Capture.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Capture.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Capture.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Capture.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func charset(
-        _ value: HTML.CharSet.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.CharSet.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute("charset", value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var checked: HTML._Attributes<Self> {
-        self.attribute(HTML.Checked.Attribute.attribute)
+    package var checked: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Checked.Attribute.attribute)
     }
 
-    @HTML.Builder
-    package func checked(_ value: HTML.Checked.Attribute?) -> HTML._Attributes<Self> {
+    @WHATWG.HTML.Builder
+    package func checked(_ value: WHATWG.HTML.Checked.Attribute?) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func cite(
-        _ value: HTML.Cite.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Cite.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Cite.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Cite.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func colspan(
-        _ value: HTML.ColSpan.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ColSpan.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ColSpan.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ColSpan.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func color(
-        _ value: HTML.Color.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Color.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Color.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Color.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func cols(
-        _ value: HTML.Cols.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Cols.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Cols.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Cols.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func compact(
-        _ value: HTML.Compact.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Compact.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Compact.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Compact.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func content(
-        _ value: HTML.Content.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Content.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Content.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Content.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func controls(
-        _ value: HTML.Controls.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Controls.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func controlsList(
-        _ value: HTML.ControlsList.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ControlsList.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ControlsList.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ControlsList.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func crossorigin(
-        _ value: HTML.Crossorigin.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Crossorigin.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Crossorigin.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Crossorigin.Attribute.attribute, value?.description)
     }
 
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func dateTime(
-        _ value: HTML.DateTime.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.DateTime.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.DateTime.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.DateTime.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func `default`(
-        _ value: HTML.Default.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Default.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func `defer`(
-        _ value: HTML.Defer.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Defer.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func direction(
         _ value: WHATWG.HTML.Direction.Attribute?
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.Direction.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     @discardableResult
     package func dirname(
-        _ value: HTML.Dirname.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Dirname.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Dirname.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Dirname.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func disablePictureInPicture(
-        _ value: HTML.DisablePictureInPicture.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.DisablePictureInPicture.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.DisablePictureInPicture.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.DisablePictureInPicture.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func disableRemotePlayback(
-        _ value: HTML.DisableRemotePlayback.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.DisableRemotePlayback.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.DisableRemotePlayback.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.DisableRemotePlayback.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var disabled: HTML._Attributes<Self> {
-        self.attribute(HTML.Disabled.Attribute.attribute)
+    package var disabled: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Disabled.Attribute.attribute)
     }
 
-    @HTML.Builder
-    package func disabled(_ value: HTML.Disabled.Attribute?) -> HTML._Attributes<Self> {
+    @WHATWG.HTML.Builder
+    package func disabled(_ value: WHATWG.HTML.Disabled.Attribute?) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func download(
-        _ value: HTML.Download.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Download.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Download.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Download.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func elementtiming(
-        _ value: HTML.Elementtiming.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Elementtiming.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Elementtiming.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Elementtiming.Attribute.attribute, value?.description)
     }
 
     @discardableResult
     package func elementtiming(
-        category: HTML.Elementtiming.Attribute.Category,
+        category: WHATWG.HTML.Elementtiming.Attribute.Category,
         name: String,
         separator: String = "-"
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.elementtiming(
-            HTML.Elementtiming.Attribute(category: category, name: name, separator: separator)
+            WHATWG.HTML.Elementtiming.Attribute(category: category, name: name, separator: separator)
         )
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func EncType(
-        _ value: HTML.EncType.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.EncType.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.EncType.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func face(
-        _ value: HTML.Face.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Face.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Face.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Face.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func fetchPriority(
-        _ value: HTML.FetchPriority.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FetchPriority.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FetchPriority.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FetchPriority.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func size(
-        _ value: HTML.Font.Size.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Font.Size.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Font.Size.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Font.Size.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func `for`(
-        _ value: HTML.For.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.For.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.For.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.For.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func formAction(
-        _ value: HTML.FormAction.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FormAction.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FormAction.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FormAction.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func formEncType(
-        _ value: HTML.FormEncType.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FormEncType.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FormEncType.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FormEncType.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func formMethod(
-        _ value: HTML.FormMethod.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FormMethod.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FormMethod.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FormMethod.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func formNovalidate(
-        _ value: HTML.FormNovalidate.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.FormNovalidate.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func formTarget(
-        _ value: HTML.FormTarget.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FormTarget.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FormTarget.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FormTarget.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func frameBorder(
-        _ value: HTML.FrameBorder.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FrameBorder.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FrameBorder.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FrameBorder.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     @discardableResult
     public func autocapitalize(
-        _ value: HTML.Autocapitalize.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Autocapitalize.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Autocapitalize.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Autocapitalize.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     @discardableResult
     public func autocorrect(
-        _ value: HTML.Autocorrect.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Autocorrect.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Autocorrect.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Autocorrect.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
-    public var autofocus: HTML._Attributes<Self> {
-        self.attribute(HTML.Autofocus.Attribute.attribute)
+extension WHATWG.HTML.View {
+    public var autofocus: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Autofocus.Attribute.attribute)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     @discardableResult
     public func autofocus(
-        _ value: HTML.Autofocus.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Autofocus.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     /// Sets the class attribute from class names, so a view and the style sheet that styles it
     /// read one source. Names given in several calls join.
     ///
@@ -556,105 +556,105 @@ extension HTML.View {
     /// `.class(.row, .on)`.
     @discardableResult
     public func `class`(
-        _ names: HTML.Class.Name...
-    ) -> HTML._Attributes<Self> {
+        _ names: WHATWG.HTML.Class.Name...
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.class(names)
     }
 
     /// Sets the class attribute from a list of class names, for a list chosen at run time.
     @discardableResult
     public func `class`(
-        _ names: [HTML.Class.Name]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Class.Attribute.attribute, HTML.Class.Attribute(names).rawValue)
+        _ names: [WHATWG.HTML.Class.Name]
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Class.Attribute.attribute, WHATWG.HTML.Class.Attribute(names).rawValue)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     @discardableResult
     public func contenteditable(
-        _ value: HTML.Contenteditable.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Contenteditable.Attribute.attribute, value.description)
+        _ value: WHATWG.HTML.Contenteditable.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Contenteditable.Attribute.attribute, value.description)
     }
 
-    public var contenteditable: HTML._Attributes<Self> {
+    public var contenteditable: WHATWG.HTML._Attributes<Self> {
         self.contenteditable(.true)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     @discardableResult
     public func data(
         _ name: some CustomStringConvertible,
         _ value: some CustomStringConvertible
-    ) -> HTML._Attributes<Self> {
-        let attribute = HTML.Data.Attribute(name: name, value: value)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        let attribute = WHATWG.HTML.Data.Attribute(name: name, value: value)
         return self.attribute(attribute.attributeName, attribute.description)
     }
 
     @discardableResult
     public func data(
-        _ value: HTML.Data.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Data.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(value?.attributeName ?? "", value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func dir(
-        _ value: HTML.Dir.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Dir.Attribute.attribute, value.description)
+        _ value: WHATWG.HTML.Dir.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Dir.Attribute.attribute, value.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func draggable(
-        _ value: HTML.Draggable.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Draggable.Attribute.attribute, value.description)
+        _ value: WHATWG.HTML.Draggable.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Draggable.Attribute.attribute, value.description)
     }
 
-    public var draggable: HTML._Attributes<Self> {
+    public var draggable: WHATWG.HTML._Attributes<Self> {
         self.draggable(.true)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func enterkeyhint(
-        _ value: HTML.Enterkeyhint.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Enterkeyhint.Attribute.attribute, value.description)
+        _ value: WHATWG.HTML.Enterkeyhint.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Enterkeyhint.Attribute.attribute, value.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func exportparts(
         _ parts: [String]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Exportparts.Attribute.attribute, parts.joined(separator: ", "))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Exportparts.Attribute.attribute, parts.joined(separator: ", "))
     }
 
     @discardableResult
     public func exportparts(
         _ parts: String...
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.exportparts(parts)
     }
 
     @discardableResult
     public func exportparts(
-        _ mappings: [HTML.Exportparts.Attribute.PartMapping]
-    ) -> HTML._Attributes<Self> {
+        _ mappings: [WHATWG.HTML.Exportparts.Attribute.PartMapping]
+    ) -> WHATWG.HTML._Attributes<Self> {
         let value = mappings.map { mapping in
             guard mapping.originalName == mapping.exposedName else {
                 return "\(mapping.originalName):\(mapping.exposedName)"
@@ -662,1259 +662,1259 @@ extension HTML.View {
             return mapping.originalName
         }.joined(separator: ", ")
 
-        return self.attribute(HTML.Exportparts.Attribute.attribute, value)
+        return self.attribute(WHATWG.HTML.Exportparts.Attribute.attribute, value)
     }
 
     @discardableResult
     public func exportparts(
-        _ attribute: HTML.Exportparts.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Exportparts.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Exportparts.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Exportparts.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func hidden(
-        _ hidden: HTML.Hidden.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Hidden.Attribute.attribute)
+        _ hidden: WHATWG.HTML.Hidden.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Hidden.Attribute.attribute)
     }
 
     @discardableResult
-    public func hidden() -> HTML._Attributes<Self> {
-        self.attribute(HTML.Hidden.Attribute.attribute)
+    public func hidden() -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Hidden.Attribute.attribute)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func id(
         _ id: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Id.Attribute.attribute, id)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Id.Attribute.attribute, id)
     }
 
     @discardableResult
     public func id(
-        _ id: HTML.Id.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Id.Attribute.attribute, id?.description)
+        _ id: WHATWG.HTML.Id.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Id.Attribute.attribute, id?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    public var inert: HTML._Attributes<Self> {
-        self.attribute(HTML.Inert.Attribute.attribute)
+    public var inert: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Inert.Attribute.attribute)
     }
 
-    @HTML.Builder
-    package func inert(_ value: HTML.Inert.Attribute?) -> HTML._Attributes<Self> {
+    @WHATWG.HTML.Builder
+    package func inert(_ value: WHATWG.HTML.Inert.Attribute?) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func inputmode(
-        _ mode: HTML.Inputmode.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Inputmode.Attribute.attribute, mode?.description)
+        _ mode: WHATWG.HTML.Inputmode.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Inputmode.Attribute.attribute, mode?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func `is`(
         _ value: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Is.Attribute.attribute, HTML.Is.Attribute(value).description)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Is.Attribute.attribute, WHATWG.HTML.Is.Attribute(value).description)
     }
 
     @discardableResult
     public func `is`(
-        _ value: HTML.Is.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Is.Attribute.attribute, value.description)
+        _ value: WHATWG.HTML.Is.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Is.Attribute.attribute, value.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func itemid(
         _ identifier: String
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(
-            HTML.Itemid.Attribute.attribute,
-            HTML.Itemid.Attribute(identifier).description
+            WHATWG.HTML.Itemid.Attribute.attribute,
+            WHATWG.HTML.Itemid.Attribute(identifier).description
         )
     }
 
     @discardableResult
     public func itemid(
-        _ value: HTML.Itemid.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemid.Attribute.attribute, value.description)
+        _ value: WHATWG.HTML.Itemid.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemid.Attribute.attribute, value.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func itemprop(
         _ propertyName: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemprop.Attribute.attribute, propertyName)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemprop.Attribute.attribute, propertyName)
     }
 
     @discardableResult
     public func itemprop(
         _ propertyNames: [String]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemprop.Attribute.attribute, propertyNames.joined(separator: " "))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemprop.Attribute.attribute, propertyNames.joined(separator: " "))
     }
 
     @discardableResult
     public func itemprop(
         _ propertyNames: String...
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.itemprop(propertyNames)
     }
 
     @discardableResult
     public func itemprop(
-        _ attribute: HTML.Itemprop.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemprop.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Itemprop.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemprop.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func itemref(
         _ id: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemref.Attribute.attribute, id)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemref.Attribute.attribute, id)
     }
 
     @discardableResult
     public func itemref(
         _ ids: [String]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemref.Attribute.attribute, ids.joined(separator: " "))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemref.Attribute.attribute, ids.joined(separator: " "))
     }
 
     @discardableResult
     public func itemref(
         _ ids: String...
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.itemref(ids)
     }
 
     @discardableResult
     public func itemref(
-        _ attribute: HTML.Itemref.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemref.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Itemref.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemref.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    public var itemscope: HTML._Attributes<Self> {
-        self.attribute(HTML.Itemscope.Attribute.attribute)
+    public var itemscope: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemscope.Attribute.attribute)
     }
 
     @discardableResult
     public func itemscope(
-        _ value: HTML.Itemscope.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Itemscope.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func itemtype(
         _ value: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemtype.Attribute.attribute, value)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemtype.Attribute.attribute, value)
     }
 
     @discardableResult
     public func itemtype(
         _ values: [String]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemtype.Attribute.attribute, values.joined(separator: " "))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemtype.Attribute.attribute, values.joined(separator: " "))
     }
 
     @discardableResult
     public func itemtype(
         _ values: String...
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.itemtype(values)
     }
 
     @discardableResult
     public func itemtype(
-        _ attribute: HTML.Itemtype.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Itemtype.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Itemtype.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Itemtype.Attribute.attribute, attribute.description)
     }
 
     @discardableResult
     public func itemtype(
         schemaOrg type: String
-    ) -> HTML._Attributes<Self> {
-        self.itemtype(HTML.Itemtype.Attribute(schemaOrg: type))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.itemtype(WHATWG.HTML.Itemtype.Attribute(schemaOrg: type))
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func lang(
         _ language: IETF.RFC.`5646`.Tag
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Lang.Attribute.attribute, language.value)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Lang.Attribute.attribute, language.value)
     }
 
     @discardableResult
     public func lang(
-        _ attribute: HTML.Lang.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Lang.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Lang.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Lang.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func nonce(
-        _ attribute: HTML.Nonce.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Nonce.Attribute.attribute, attribute?.description)
+        _ attribute: WHATWG.HTML.Nonce.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Nonce.Attribute.attribute, attribute?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func part(
         _ partName: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Part.Attribute.attribute, partName)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Part.Attribute.attribute, partName)
     }
 
     @discardableResult
     public func part(
         _ partNames: [String]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Part.Attribute.attribute, partNames.joined(separator: " "))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Part.Attribute.attribute, partNames.joined(separator: " "))
     }
 
     @discardableResult
     public func part(
         _ partNames: String...
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.part(partNames)
     }
 
     @discardableResult
     public func part(
-        _ attribute: HTML.Part.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Part.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Part.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Part.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
-    public func popover() -> HTML._Attributes<Self> {
-        self.attribute(HTML.Popover.Attribute.attribute, "")
+    public func popover() -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Popover.Attribute.attribute, "")
     }
 
     @discardableResult
     public func popover(
-        _ type: HTML.Popover.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Popover.Attribute.attribute, type.description)
+        _ type: WHATWG.HTML.Popover.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Popover.Attribute.attribute, type.description)
     }
 
     @discardableResult
     public func popover(
         _ value: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Popover.Attribute.attribute, value)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Popover.Attribute.attribute, value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func popovertarget(
         _ id: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.PopoverTarget.Attribute.attribute, id)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.PopoverTarget.Attribute.attribute, id)
     }
 
     @discardableResult
     public func popovertarget(
-        _ attribute: HTML.PopoverTarget.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.PopoverTarget.Attribute.attribute, attribute?.description)
+        _ attribute: WHATWG.HTML.PopoverTarget.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.PopoverTarget.Attribute.attribute, attribute?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func popovertargetaction(
-        _ action: HTML.PopoverTargetAction.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.PopoverTargetAction.Attribute.attribute, action?.description)
+        _ action: WHATWG.HTML.PopoverTargetAction.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.PopoverTargetAction.Attribute.attribute, action?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func slot(
         _ name: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Slot.Attribute.attribute, name)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Slot.Attribute.attribute, name)
     }
 
     @discardableResult
     public func slot(
-        _ attribute: HTML.Slot.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Slot.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Slot.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Slot.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func spellcheck(
-        _ attribute: HTML.Spellcheck.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Spellcheck.Attribute.attribute, attribute?.description)
+        _ attribute: WHATWG.HTML.Spellcheck.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Spellcheck.Attribute.attribute, attribute?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     /// Sets the style attribute to declarations written as text. Typed declarations are
     /// set with the `style` form that takes the CSS chain.
     @discardableResult
     public func style(
         _ attribute: WHATWG.HTML.Style.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Style.Attribute.attribute, attribute.description)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Style.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func tabindex(
         _ value: Int
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Tabindex.Attribute.attribute, String(value))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Tabindex.Attribute.attribute, String(value))
     }
 
     @discardableResult
     public func tabindex(
-        _ attribute: HTML.Tabindex.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Tabindex.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Tabindex.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Tabindex.Attribute.attribute, attribute.description)
     }
 
     @discardableResult
-    public func notTabbable() -> HTML._Attributes<Self> {
-        self.tabindex(HTML.Tabindex.Attribute.notTabbable)
+    public func notTabbable() -> WHATWG.HTML._Attributes<Self> {
+        self.tabindex(WHATWG.HTML.Tabindex.Attribute.notTabbable)
     }
 
     @discardableResult
-    public func tabbableInDocumentOrder() -> HTML._Attributes<Self> {
-        self.tabindex(HTML.Tabindex.Attribute.inDocumentOrder)
+    public func tabbableInDocumentOrder() -> WHATWG.HTML._Attributes<Self> {
+        self.tabindex(WHATWG.HTML.Tabindex.Attribute.inDocumentOrder)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func title(
         _ value: String
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Title.Attribute.attribute, value)
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Title.Attribute.attribute, value)
     }
 
     @discardableResult
     public func title(
         lines: [String]
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Title.Attribute.attribute, lines.joined(separator: "\n"))
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Title.Attribute.attribute, lines.joined(separator: "\n"))
     }
 
     @discardableResult
     public func title(
         lines: String...
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.title(lines: lines)
     }
 
     @discardableResult
     public func title(
-        _ attribute: HTML.Title.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Title.Attribute.attribute, attribute?.description)
+        _ attribute: WHATWG.HTML.Title.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Title.Attribute.attribute, attribute?.description)
     }
 
     @discardableResult
-    public func noTitle() -> HTML._Attributes<Self> {
-        self.title(HTML.Title.Attribute.empty)
+    public func noTitle() -> WHATWG.HTML._Attributes<Self> {
+        self.title(WHATWG.HTML.Title.Attribute.empty)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func translate(
-        _ attribute: HTML.Translate.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Translate.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Translate.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Translate.Attribute.attribute, attribute.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func virtualkeyboardpolicy(
-        _ policy: HTML.Virtualkeyboardpolicy.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Virtualkeyboardpolicy.Attribute.attribute, policy.description)
+        _ policy: WHATWG.HTML.Virtualkeyboardpolicy.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Virtualkeyboardpolicy.Attribute.attribute, policy.description)
     }
 
     @discardableResult
-    public func autoKeyboard() -> HTML._Attributes<Self> {
+    public func autoKeyboard() -> WHATWG.HTML._Attributes<Self> {
         self.virtualkeyboardpolicy(.auto)
     }
 
     @discardableResult
-    public func manualKeyboard() -> HTML._Attributes<Self> {
+    public func manualKeyboard() -> WHATWG.HTML._Attributes<Self> {
         self.virtualkeyboardpolicy(.manual)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func writingsuggestions(
         _ enabled: Bool
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Writingsuggestions.Attribute.attribute, enabled ? "true" : "false")
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Writingsuggestions.Attribute.attribute, enabled ? "true" : "false")
     }
 
     @discardableResult
     public func writingsuggestions(
-        _ attribute: HTML.Writingsuggestions.Attribute
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Writingsuggestions.Attribute.attribute, attribute.description)
+        _ attribute: WHATWG.HTML.Writingsuggestions.Attribute
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Writingsuggestions.Attribute.attribute, attribute.description)
     }
 
     @discardableResult
-    public func enableWritingSuggestions() -> HTML._Attributes<Self> {
-        self.writingsuggestions(HTML.Writingsuggestions.Attribute.true)
+    public func enableWritingSuggestions() -> WHATWG.HTML._Attributes<Self> {
+        self.writingsuggestions(WHATWG.HTML.Writingsuggestions.Attribute.true)
     }
 
     @discardableResult
-    public func disableWritingSuggestions() -> HTML._Attributes<Self> {
-        self.writingsuggestions(HTML.Writingsuggestions.Attribute.false)
+    public func disableWritingSuggestions() -> WHATWG.HTML._Attributes<Self> {
+        self.writingsuggestions(WHATWG.HTML.Writingsuggestions.Attribute.false)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func httpEquiv(
-        _ value: HTML.HttpEquiv.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.HttpEquiv.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute("http-equiv", value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func headers(
-        _ value: HTML.Headers.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Headers.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Headers.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Headers.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func height(
-        _ value: HTML.Height.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Height.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Height.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Height.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func high(
-        _ value: HTML.High.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.High.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.High.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.High.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func href(
-        _ value: HTML.Href.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Href.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Href.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Href.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func hreflang(
-        _ value: HTML.Hreflang.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Hreflang.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Hreflang.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Hreflang.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func imagesrcset(
-        _ value: HTML.ImageSrcSet.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ImageSrcSet.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ImageSrcSet.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ImageSrcSet.Attribute.attribute, value?.description)
     }
 
     @discardableResult
     package func srcset(
-        _ value: HTML.SrcSet.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.SrcSet.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.SrcSet.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.SrcSet.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func sizes(
-        _ value: HTML.ImageSizes.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ImageSizes.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ImageSizes.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ImageSizes.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func integrity(
-        _ value: HTML.Integrity.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Integrity.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Integrity.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Integrity.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func isMap(
-        _ value: HTML.Ismap.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Ismap.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func kind(
-        _ value: HTML.Kind.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Kind.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Kind.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Kind.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func label(
-        _ value: HTML.Label.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Label.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Label.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Label.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func type(
-        _ value: HTML.Link.`Type`.Attribute?
-    ) -> HTML._Attributes<Self> {
-        typealias Value = HTML.Link.`Type`.Attribute
+        _ value: WHATWG.HTML.Link.`Type`.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        typealias Value = WHATWG.HTML.Link.`Type`.Attribute
         return self.attribute(Value.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func list(
         _ value: WHATWG.HTML.List.Attribute?
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.List.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func type(
-        _ value: HTML.OrderedList.`Type`.Attribute?
-    ) -> HTML._Attributes<Self> {
-        typealias Value = HTML.OrderedList.`Type`.Attribute
+        _ value: WHATWG.HTML.OrderedList.`Type`.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        typealias Value = WHATWG.HTML.OrderedList.`Type`.Attribute
         return self.attribute(Value.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func decoding(
-        _ value: HTML.Decoding.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Decoding.Attribute.attribute, value?.rawValue)
+        _ value: WHATWG.HTML.Decoding.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Decoding.Attribute.attribute, value?.rawValue)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func loading(
-        _ value: HTML.Loading.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Loading.Attribute.attribute, value?.rawValue)
+        _ value: WHATWG.HTML.Loading.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Loading.Attribute.attribute, value?.rawValue)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func loop(
-        _ value: HTML.Loop.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Loop.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func low(
-        _ value: HTML.Low.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Low.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Low.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Low.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func marginHeight(
-        _ value: HTML.MarginHeight.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.MarginHeight.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.MarginHeight.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.MarginHeight.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func marginWidth(
-        _ value: HTML.MarginWidth.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.MarginWidth.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.MarginWidth.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.MarginWidth.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func max(
-        _ value: HTML.Max.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Max.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Max.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Max.Attribute.attribute, value?.description)
     }
 
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func maxlength(
-        _ value: HTML.Maxlength.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Maxlength.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Maxlength.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Maxlength.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func media(
-        _ value: HTML.Media.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Media.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Media.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Media.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func method(
-        _ value: HTML.Method.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Method.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Method.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Method.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func min(
-        _ value: HTML.Min.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Min.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Min.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Min.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func minlength(
-        _ value: HTML.Minlength.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Minlength.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Minlength.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Minlength.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var multiple: HTML._Attributes<Self> {
-        self.attribute(HTML.Multiple.Attribute.attribute)
+    package var multiple: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Multiple.Attribute.attribute)
     }
 
-    @HTML.Builder
-    package func multiple(_ value: HTML.Multiple.Attribute?) -> HTML._Attributes<Self> {
+    @WHATWG.HTML.Builder
+    package func multiple(_ value: WHATWG.HTML.Multiple.Attribute?) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func muted(
-        _ value: HTML.Muted.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Muted.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func name(
-        _ value: HTML.Name.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Name.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Name.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Name.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func name(
-        _ value: HTML.Meta.Name.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Meta.Name.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Meta.Name.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Meta.Name.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func property(
-        _ value: HTML.Meta.Property.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Meta.Property.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Meta.Property.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Meta.Property.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func noResize(
-        _ value: HTML.NoResize.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.NoResize.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.NoResize.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.NoResize.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func nomodule(
-        _ value: HTML.Nomodule.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Nomodule.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var novalidate: HTML._Attributes<Self> {
-        self.attribute(HTML.Novalidate.Attribute.attribute)
+    package var novalidate: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Novalidate.Attribute.attribute)
     }
 
-    @HTML.Builder
+    @WHATWG.HTML.Builder
     package func novalidate(
-        _ value: HTML.Novalidate.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Novalidate.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func data(
-        _ value: HTML.ExternalObject.Data.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ExternalObject.Data.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ExternalObject.Data.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ExternalObject.Data.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func form(
-        _ value: HTML.Form.Attribute.ID?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Form.Attribute.ID?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute("form", value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func type(
-        _ value: HTML.ExternalObject.`Type`.Attribute?
-    ) -> HTML._Attributes<Self> {
-        typealias Value = HTML.ExternalObject.`Type`.Attribute
+        _ value: WHATWG.HTML.ExternalObject.`Type`.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        typealias Value = WHATWG.HTML.ExternalObject.`Type`.Attribute
         return self.attribute(Value.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func open(
-        _ value: HTML.Open.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Open.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func optimum(
-        _ value: HTML.Optimum.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Optimum.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Optimum.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Optimum.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func pattern(
-        _ value: HTML.Pattern.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Pattern.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Pattern.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Pattern.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func ping(
-        _ value: HTML.Ping.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Ping.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Ping.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Ping.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func placeholder(
-        _ value: HTML.Placeholder.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Placeholder.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Placeholder.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Placeholder.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func playsinline(
-        _ value: HTML.Playsinline.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Playsinline.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Playsinline.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Playsinline.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     func popoverTarget(
-        _ value: HTML.PopoverTarget.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.PopoverTarget.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.PopoverTarget.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.PopoverTarget.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     func popoverTargetAction(
-        _ value: HTML.PopoverTargetAction.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.PopoverTargetAction.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.PopoverTargetAction.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.PopoverTargetAction.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func poster(
-        _ value: HTML.Poster.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Poster.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Poster.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Poster.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func preload(
-        _ value: HTML.Preload.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Preload.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Preload.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Preload.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var readonly: HTML._Attributes<Self> {
-        self.attribute(HTML.Readonly.Attribute.attribute)
+    package var readonly: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Readonly.Attribute.attribute)
     }
 
-    @HTML.Builder
+    @WHATWG.HTML.Builder
     package func readonly(
-        _ value: HTML.Readonly.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Readonly.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func referrerPolicy(
-        _ value: HTML.ReferrerPolicy.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ReferrerPolicy.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ReferrerPolicy.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ReferrerPolicy.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func rel(
-        _ value: HTML.Rel.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Rel.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Rel.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Rel.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var required: HTML._Attributes<Self> {
-        self.attribute(HTML.Required.Attribute.attribute)
+    package var required: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Required.Attribute.attribute)
     }
 
-    @HTML.Builder
+    @WHATWG.HTML.Builder
     package func required(
-        _ value: HTML.Required.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Required.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func reversed(
-        _ value: HTML.Reversed.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Reversed.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func rowspan(
-        _ value: HTML.RowSpan.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.RowSpan.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.RowSpan.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.RowSpan.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func rows(
-        _ value: HTML.Rows.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Rows.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Rows.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Rows.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func scope(
-        _ value: HTML.Scope.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Scope.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Scope.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Scope.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func type(
-        _ value: HTML.Script.`Type`.Attribute?
-    ) -> HTML._Attributes<Self> {
-        typealias Value = HTML.Script.`Type`.Attribute
+        _ value: WHATWG.HTML.Script.`Type`.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        typealias Value = WHATWG.HTML.Script.`Type`.Attribute
         return self.attribute(Value.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func scrolling(
-        _ value: HTML.Scrolling.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Scrolling.Attribute.attribute, value?.rawValue)
+        _ value: WHATWG.HTML.Scrolling.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Scrolling.Attribute.attribute, value?.rawValue)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func selected(
-        _ value: HTML.Selected.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Selected.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func shadowRootClonable(
-        _ value: HTML.ShadowRootClonable.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ShadowRootClonable.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ShadowRootClonable.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ShadowRootClonable.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func shadowRootDelegatesFocus(
-        _ value: HTML.ShadowRootDelegatesFocus.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ShadowRootDelegatesFocus.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ShadowRootDelegatesFocus.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ShadowRootDelegatesFocus.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func shadowRootMode(
-        _ value: HTML.ShadowRootMode.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.ShadowRootMode.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.ShadowRootMode.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.ShadowRootMode.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func size(
-        _ value: HTML.Size.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Size.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Size.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Size.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func sizes(
-        _ value: HTML.Sizes.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Sizes.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Sizes.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Sizes.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func type(
-        _ value: HTML.Source.`Type`.Attribute?
-    ) -> HTML._Attributes<Self> {
-        typealias Value = HTML.Source.`Type`.Attribute
+        _ value: WHATWG.HTML.Source.`Type`.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        typealias Value = WHATWG.HTML.Source.`Type`.Attribute
         return self.attribute(Value.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func span(
         _ value: WHATWG.HTML.Span.Attribute?
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.Span.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func src(
-        _ value: HTML.Src.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Src.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Src.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Src.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func srcLang(
-        _ value: HTML.SrcLang.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.SrcLang.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.SrcLang.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.SrcLang.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func start(
-        _ value: HTML.Start.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Start.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Start.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Start.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func step(
-        _ value: HTML.Step.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Step.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Step.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Step.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func target(
-        _ value: HTML.Target.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Target.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Target.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Target.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func target(
-        _ value: HTML.FormTarget.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.FormTarget.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.FormTarget.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.FormTarget.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func target(
-        form value: HTML.Target.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Target.Attribute.attribute, value?.description)
+        form value: WHATWG.HTML.Target.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Target.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     public func target(
-        anchor value: HTML.Target.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Target.Attribute.attribute, value?.description)
+        anchor value: WHATWG.HTML.Target.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Target.Attribute.attribute, value?.description)
     }
 
     @discardableResult
-    @HTML.Builder
+    @WHATWG.HTML.Builder
     public func openInNewTab(
         withOpener: Bool = false
-    ) -> some HTML.View {
+    ) -> some WHATWG.HTML.View {
         let result = self.target(anchor: .blank)
 
         if withOpener {
@@ -1925,76 +1925,76 @@ extension HTML.View {
     }
 
     @discardableResult
-    public func openInParent() -> HTML._Attributes<Self> {
+    public func openInParent() -> WHATWG.HTML._Attributes<Self> {
         self.target(anchor: .parent)
     }
 
     @discardableResult
-    public func openInTop() -> HTML._Attributes<Self> {
+    public func openInTop() -> WHATWG.HTML._Attributes<Self> {
         self.target(anchor: .top)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
-    package var truespeed: HTML._Attributes<Self> {
-        self.attribute(HTML.Truespeed.Attribute.attribute)
+    package var truespeed: WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Truespeed.Attribute.attribute)
     }
 
-    @HTML.Builder
+    @WHATWG.HTML.Builder
     package func truespeed(
-        _ value: HTML.Truespeed.Attribute?
-    ) -> HTML._Attributes<Self> {
+        _ value: WHATWG.HTML.Truespeed.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(boolean: value)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func usemap(
-        _ value: HTML.Usemap.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Usemap.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Usemap.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Usemap.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func value<Element: CustomStringConvertible>(
-        _ value: HTML.Value.Attribute<Element>?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Value.Attribute<Element>.attribute, value?.description)
+        _ value: WHATWG.HTML.Value.Attribute<Element>?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Value.Attribute<Element>.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func width(
-        _ value: HTML.Width.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Width.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Width.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Width.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func wrap(
-        _ value: HTML.Wrap.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Wrap.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Wrap.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Wrap.Attribute.attribute, value?.description)
     }
 }
 
-extension HTML.View {
+extension WHATWG.HTML.View {
 
     @discardableResult
     package func xmlns(
-        _ value: HTML.Xmlns.Attribute?
-    ) -> HTML._Attributes<Self> {
-        self.attribute(HTML.Xmlns.Attribute.attribute, value?.description)
+        _ value: WHATWG.HTML.Xmlns.Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(WHATWG.HTML.Xmlns.Attribute.attribute, value?.description)
     }
 }

@@ -1,9 +1,9 @@
 import HTML_Attributes_Rendering
 import WHATWG_HTML_Embedded
 
-extension WHATWG.HTML.Area.Element: HTML.View, @retroactive Renderer.Document.View {
-    public var body: some HTML.View {
-        HTML.Tag.Element(for: Self.self) { HTML.Empty() }
+extension WHATWG.HTML.Area.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Tag.Element(for: Self.self) { WHATWG.HTML.Empty() }
 
             .alt(self.alt)
             .href(self.href)

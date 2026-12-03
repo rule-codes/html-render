@@ -8,18 +8,18 @@ struct `Selector Tests` {
 
     @Test
     func `Basic selector creation`() {
-        let selector = HTML.Selector(rawValue: "div")
+        let selector = WHATWG.HTML.Selector(rawValue: "div")
         #expect(selector.rawValue == "div")
 
-        let stringLiteralSelector: HTML.Selector = "span"
+        let stringLiteralSelector: WHATWG.HTML.Selector = "span"
         #expect(stringLiteralSelector.rawValue == "span")
     }
 
     @Test
     func `Selector equality`() {
-        let selector1: HTML.Selector = "div"
-        let selector2: HTML.Selector = "div"
-        let selector3: HTML.Selector = "span"
+        let selector1: WHATWG.HTML.Selector = "div"
+        let selector2: WHATWG.HTML.Selector = "div"
+        let selector3: WHATWG.HTML.Selector = "span"
 
         #expect(selector1 == selector2)
         #expect(selector1 != selector3)
@@ -27,14 +27,14 @@ struct `Selector Tests` {
 
     @Test
     func `Document structure elements`() {
-        let html: HTML.Selector = "html"
-        let head: HTML.Selector = "head"
-        let body: HTML.Selector = "body"
-        let title: HTML.Selector = "title"
-        let meta: HTML.Selector = "meta"
-        let link: HTML.Selector = "link"
-        let style: HTML.Selector = "style"
-        let script: HTML.Selector = "script"
+        let html: WHATWG.HTML.Selector = "html"
+        let head: WHATWG.HTML.Selector = "head"
+        let body: WHATWG.HTML.Selector = "body"
+        let title: WHATWG.HTML.Selector = "title"
+        let meta: WHATWG.HTML.Selector = "meta"
+        let link: WHATWG.HTML.Selector = "link"
+        let style: WHATWG.HTML.Selector = "style"
+        let script: WHATWG.HTML.Selector = "script"
 
         #expect(html.rawValue == "html")
         #expect(head.rawValue == "head")
@@ -48,19 +48,19 @@ struct `Selector Tests` {
 
     @Test
     func `Content sectioning elements`() {
-        let header: HTML.Selector = "header"
-        let nav: HTML.Selector = "nav"
-        let main: HTML.Selector = "main"
-        let section: HTML.Selector = "section"
-        let article: HTML.Selector = "article"
-        let aside: HTML.Selector = "aside"
-        let footer: HTML.Selector = "footer"
-        let h1: HTML.Selector = "h1"
-        let h2: HTML.Selector = "h2"
-        let h3: HTML.Selector = "h3"
-        let h4: HTML.Selector = "h4"
-        let h5: HTML.Selector = "h5"
-        let h6: HTML.Selector = "h6"
+        let header: WHATWG.HTML.Selector = "header"
+        let nav: WHATWG.HTML.Selector = "nav"
+        let main: WHATWG.HTML.Selector = "main"
+        let section: WHATWG.HTML.Selector = "section"
+        let article: WHATWG.HTML.Selector = "article"
+        let aside: WHATWG.HTML.Selector = "aside"
+        let footer: WHATWG.HTML.Selector = "footer"
+        let h1: WHATWG.HTML.Selector = "h1"
+        let h2: WHATWG.HTML.Selector = "h2"
+        let h3: WHATWG.HTML.Selector = "h3"
+        let h4: WHATWG.HTML.Selector = "h4"
+        let h5: WHATWG.HTML.Selector = "h5"
+        let h6: WHATWG.HTML.Selector = "h6"
 
         #expect(header.rawValue == "header")
         #expect(nav.rawValue == "nav")
@@ -79,14 +79,14 @@ struct `Selector Tests` {
 
     @Test
     func `Text content elements`() {
-        let div: HTML.Selector = "div"
-        let p: HTML.Selector = "p"
-        let span: HTML.Selector = "span"
-        let a: HTML.Selector = "a"
-        let strong: HTML.Selector = "strong"
-        let em: HTML.Selector = "em"
-        let code: HTML.Selector = "code"
-        let pre: HTML.Selector = "pre"
+        let div: WHATWG.HTML.Selector = "div"
+        let p: WHATWG.HTML.Selector = "p"
+        let span: WHATWG.HTML.Selector = "span"
+        let a: WHATWG.HTML.Selector = "a"
+        let strong: WHATWG.HTML.Selector = "strong"
+        let em: WHATWG.HTML.Selector = "em"
+        let code: WHATWG.HTML.Selector = "code"
+        let pre: WHATWG.HTML.Selector = "pre"
 
         #expect(div.rawValue == "div")
         #expect(p.rawValue == "p")
@@ -100,13 +100,13 @@ struct `Selector Tests` {
 
     @Test
     func `Form elements`() {
-        let form: HTML.Selector = "form"
-        let input: HTML.Selector = "input"
-        let textarea: HTML.Selector = "textarea"
-        let button: HTML.Selector = "button"
-        let select: HTML.Selector = "select"
-        let option: HTML.Selector = "option"
-        let label: HTML.Selector = "label"
+        let form: WHATWG.HTML.Selector = "form"
+        let input: WHATWG.HTML.Selector = "input"
+        let textarea: WHATWG.HTML.Selector = "textarea"
+        let button: WHATWG.HTML.Selector = "button"
+        let select: WHATWG.HTML.Selector = "select"
+        let option: WHATWG.HTML.Selector = "option"
+        let label: WHATWG.HTML.Selector = "label"
 
         #expect(form.rawValue == "form")
         #expect(input.rawValue == "input")
@@ -119,13 +119,13 @@ struct `Selector Tests` {
 
     @Test
     func `Table elements`() {
-        let table: HTML.Selector = "table"
-        let thead: HTML.Selector = "thead"
-        let tbody: HTML.Selector = "tbody"
-        let tfoot: HTML.Selector = "tfoot"
-        let tr: HTML.Selector = "tr"
-        let td: HTML.Selector = "td"
-        let th: HTML.Selector = "th"
+        let table: WHATWG.HTML.Selector = "table"
+        let thead: WHATWG.HTML.Selector = "thead"
+        let tbody: WHATWG.HTML.Selector = "tbody"
+        let tfoot: WHATWG.HTML.Selector = "tfoot"
+        let tr: WHATWG.HTML.Selector = "tr"
+        let td: WHATWG.HTML.Selector = "td"
+        let th: WHATWG.HTML.Selector = "th"
 
         #expect(table.rawValue == "table")
         #expect(thead.rawValue == "thead")
@@ -138,15 +138,15 @@ struct `Selector Tests` {
 
     @Test
     func `Complex combinator chains using methods`() {
-        let div: HTML.Selector = "div"
-        let h1: HTML.Selector = "h1"
-        let p: HTML.Selector = "p"
-        let nav: HTML.Selector = "nav"
-        let li: HTML.Selector = "li"
-        let a: HTML.Selector = "a"
-        let table: HTML.Selector = "table"
-        let tbody: HTML.Selector = "tbody"
-        let tr: HTML.Selector = "tr"
+        let div: WHATWG.HTML.Selector = "div"
+        let h1: WHATWG.HTML.Selector = "h1"
+        let p: WHATWG.HTML.Selector = "p"
+        let nav: WHATWG.HTML.Selector = "nav"
+        let li: WHATWG.HTML.Selector = "li"
+        let a: WHATWG.HTML.Selector = "a"
+        let table: WHATWG.HTML.Selector = "table"
+        let tbody: WHATWG.HTML.Selector = "tbody"
+        let tr: WHATWG.HTML.Selector = "tr"
 
         let nextSiblingPart = p.nextSibling(of: h1)
         let result1 = nextSiblingPart.child(of: div)
@@ -164,72 +164,72 @@ struct `Selector Tests` {
 
     @Test
     func `Attribute exists selector`() {
-        let result = HTML.Selector.hasAttribute("disabled")
+        let result = WHATWG.HTML.Selector.hasAttribute("disabled")
         #expect(result.rawValue == "[disabled]")
     }
 
     @Test
     func `Attribute equals selector`() {
-        let result = HTML.Selector.attribute("type", equals: "submit")
+        let result = WHATWG.HTML.Selector.attribute("type", equals: "submit")
         #expect(result.rawValue == "[type=\"submit\"]")
     }
 
     @Test
     func `Attribute contains word selector`() {
-        let result = HTML.Selector.attribute("class", containsWord: "active")
+        let result = WHATWG.HTML.Selector.attribute("class", containsWord: "active")
         #expect(result.rawValue == "[class~=\"active\"]")
     }
 
     @Test
     func `Attribute starts with selector`() {
-        let result = HTML.Selector.attribute("href", startsWith: "https")
+        let result = WHATWG.HTML.Selector.attribute("href", startsWith: "https")
         #expect(result.rawValue == "[href^=\"https\"]")
     }
 
     @Test
     func `Attribute ends with selector`() {
-        let result = HTML.Selector.attribute("src", endsWith: ".jpg")
+        let result = WHATWG.HTML.Selector.attribute("src", endsWith: ".jpg")
         #expect(result.rawValue == "[src$=\".jpg\"]")
     }
 
     @Test
     func `Attribute contains substring selector`() {
-        let result = HTML.Selector.attribute("title", contains: "example")
+        let result = WHATWG.HTML.Selector.attribute("title", contains: "example")
         #expect(result.rawValue == "[title*=\"example\"]")
     }
 
     @Test
     func `Attribute starts with or hyphen selector`() {
-        let result = HTML.Selector.attribute("lang", startsWithOrHyphen: "en")
+        let result = WHATWG.HTML.Selector.attribute("lang", startsWithOrHyphen: "en")
         #expect(result.rawValue == "[lang|=\"en\"]")
     }
 
     @Test
     func `Class selector`() {
-        let result = HTML.Selector.class("header")
+        let result = WHATWG.HTML.Selector.class("header")
         #expect(result.rawValue == ".header")
     }
 
     @Test
     func `ID selector`() {
-        let result = HTML.Selector.id("main")
+        let result = WHATWG.HTML.Selector.id("main")
         #expect(result.rawValue == "#main")
     }
 
     @Test
     func `Generic input type selector`() {
-        let result = HTML.Selector.inputType("email")
+        let result = WHATWG.HTML.Selector.inputType("email")
         #expect(result.rawValue == "input[type=\"email\"]")
     }
 
     @Test
     func `Predefined input type selectors`() {
-        let inputText = HTML.Selector.inputText
-        let inputPassword = HTML.Selector.inputPassword
-        let inputEmail = HTML.Selector.inputEmail
-        let inputSubmit = HTML.Selector.inputSubmit
-        let inputCheckbox = HTML.Selector.inputCheckbox
-        let inputRadio = HTML.Selector.inputRadio
+        let inputText = WHATWG.HTML.Selector.inputText
+        let inputPassword = WHATWG.HTML.Selector.inputPassword
+        let inputEmail = WHATWG.HTML.Selector.inputEmail
+        let inputSubmit = WHATWG.HTML.Selector.inputSubmit
+        let inputCheckbox = WHATWG.HTML.Selector.inputCheckbox
+        let inputRadio = WHATWG.HTML.Selector.inputRadio
 
         #expect(inputText.rawValue == "input[type=\"text\"]")
         #expect(inputPassword.rawValue == "input[type=\"password\"]")
@@ -241,62 +241,62 @@ struct `Selector Tests` {
 
     @Test
     func `withClass convenience method`() {
-        let div: HTML.Selector = "div"
+        let div: WHATWG.HTML.Selector = "div"
         let result = div.withClass("container")
         #expect(result.rawValue == "div.container")
     }
 
     @Test
     func `withId convenience method`() {
-        let div: HTML.Selector = "div"
+        let div: WHATWG.HTML.Selector = "div"
         let result = div.withId("main")
         #expect(result.rawValue == "div#main")
     }
 
     @Test
     func `withAttribute convenience method`() {
-        let input: HTML.Selector = "input"
+        let input: WHATWG.HTML.Selector = "input"
         let result = input.withAttribute("type", equals: "submit")
         #expect(result.rawValue == "input[type=\"submit\"]")
     }
 
     @Test
     func `withPseudo convenience method`() {
-        let a: HTML.Selector = "a"
+        let a: WHATWG.HTML.Selector = "a"
         let result = a.withPseudo(.hover)
         #expect(result.rawValue == "a:hover")
     }
 
     @Test
     func `Chained convenience methods`() {
-        let div: HTML.Selector = "div"
+        let div: WHATWG.HTML.Selector = "div"
         let result = div.withClass("card").withId("header").withAttribute("role", equals: "banner")
         #expect(result.rawValue == "div.card#header[role=\"banner\"]")
     }
 
     @Test
     func `Universal selector`() {
-        #expect(HTML.Selector.universal.rawValue == "*")
+        #expect(WHATWG.HTML.Selector.universal.rawValue == "*")
     }
 
     @Test
     func `Namespace method`() {
-        let circle: HTML.Selector = "circle"
+        let circle: WHATWG.HTML.Selector = "circle"
         let result = circle.namespace("svg")
         #expect(result.rawValue == "svg|circle")
     }
 
     @Test
     func `Namespace static method`() {
-        let circle: HTML.Selector = "circle"
-        let result = HTML.Selector.namespace("svg", element: circle)
+        let circle: WHATWG.HTML.Selector = "circle"
+        let result = WHATWG.HTML.Selector.namespace("svg", element: circle)
         #expect(result.rawValue == "svg|circle")
     }
 
     @Test
     func `Complex attribute and pseudo combinations`() {
 
-        let focusedEnabledInput = HTML.Selector.inputText.withPseudo(.not(.disabled)).withPseudo(
+        let focusedEnabledInput = WHATWG.HTML.Selector.inputText.withPseudo(.not(.disabled)).withPseudo(
             .focus
         )
         #expect(focusedEnabledInput.rawValue == "input[type=\"text\"]:not(:disabled):focus")
@@ -308,24 +308,24 @@ extension `Selector Tests` {
     struct `Combinator Tests` {
         @Test
         func `Descendant combinator method`() {
-            let span: HTML.Selector = "span"
-            let div: HTML.Selector = "div"
+            let span: WHATWG.HTML.Selector = "span"
+            let div: WHATWG.HTML.Selector = "div"
             let result = span.descendant(of: div)
             #expect(result.rawValue == "div span")
         }
 
         @Test
         func `Child combinator method`() {
-            let p: HTML.Selector = "p"
-            let div: HTML.Selector = "div"
+            let p: WHATWG.HTML.Selector = "p"
+            let div: WHATWG.HTML.Selector = "div"
             let result = p.child(of: div)
             #expect(result.rawValue == "div > p")
         }
 
         @Test
         func `Next sibling combinator method`() {
-            let p: HTML.Selector = "p"
-            let h1: HTML.Selector = "h1"
+            let p: WHATWG.HTML.Selector = "p"
+            let h1: WHATWG.HTML.Selector = "h1"
             let result = p.nextSibling(of: h1)
             #expect(result.rawValue == "h1 + p")
 
@@ -335,7 +335,7 @@ extension `Selector Tests` {
 
         @Test
         func `Subsequent sibling combinator method`() {
-            let li: HTML.Selector = "li"
+            let li: WHATWG.HTML.Selector = "li"
             let result = li.subsequentSibling(of: li)
             #expect(result.rawValue == "li ~ li")
 
@@ -345,8 +345,8 @@ extension `Selector Tests` {
 
         @Test
         func `Column combinator method`() {
-            let td: HTML.Selector = "td"
-            let col: HTML.Selector = "col"
+            let td: WHATWG.HTML.Selector = "td"
+            let col: WHATWG.HTML.Selector = "col"
             let result = td.column(of: col)
             #expect(result.rawValue == "col || td")
         }
@@ -356,56 +356,56 @@ extension `Selector Tests` {
     struct `Method Tests` {
         @Test
         func `Child combinator method`() {
-            let div: HTML.Selector = "div"
-            let p: HTML.Selector = "p"
+            let div: WHATWG.HTML.Selector = "div"
+            let p: WHATWG.HTML.Selector = "p"
             let result = p.child(of: div)
             #expect(result.rawValue == "div > p")
         }
 
         @Test
         func `Next sibling combinator method`() {
-            let h1: HTML.Selector = "h1"
-            let p: HTML.Selector = "p"
+            let h1: WHATWG.HTML.Selector = "h1"
+            let p: WHATWG.HTML.Selector = "p"
             let result = p.nextSibling(of: h1)
             #expect(result.rawValue == "h1 + p")
         }
 
         @Test
         func `Subsequent sibling combinator method`() {
-            let li: HTML.Selector = "li"
+            let li: WHATWG.HTML.Selector = "li"
             let result = li.subsequentSibling(of: li)
             #expect(result.rawValue == "li ~ li")
         }
 
         @Test
         func `Column combinator method`() {
-            let col: HTML.Selector = "col"
-            let td: HTML.Selector = "td"
+            let col: WHATWG.HTML.Selector = "col"
+            let td: WHATWG.HTML.Selector = "td"
             let result = td.column(of: col)
             #expect(result.rawValue == "col || td")
         }
 
         @Test
         func `Selector list method`() {
-            let h1: HTML.Selector = "h1"
-            let h2: HTML.Selector = "h2"
+            let h1: WHATWG.HTML.Selector = "h1"
+            let h2: WHATWG.HTML.Selector = "h2"
             let result = h1.or(h2)
             #expect(result.rawValue == "h1, h2")
         }
 
         @Test
         func `Multiple selector list method`() {
-            let h1: HTML.Selector = "h1"
-            let h2: HTML.Selector = "h2"
-            let h3: HTML.Selector = "h3"
+            let h1: WHATWG.HTML.Selector = "h1"
+            let h2: WHATWG.HTML.Selector = "h2"
+            let h3: WHATWG.HTML.Selector = "h3"
             let result = h1.or(h2, h3)
             #expect(result.rawValue == "h1, h2, h3")
         }
 
         @Test
         func `Compound selector method`() {
-            let div: HTML.Selector = "div"
-            let result = div.and(HTML.Selector.class("header"))
+            let div: WHATWG.HTML.Selector = "div"
+            let result = div.and(WHATWG.HTML.Selector.class("header"))
             #expect(result.rawValue == "div.header")
         }
     }
@@ -417,7 +417,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML align-content with prefix renders properly`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div")
                         .inlineStyle("align-content", "space-between", selector: "my-component")
                 }

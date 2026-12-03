@@ -1,13 +1,13 @@
 import HTML_Attributes_Rendering
-public import HTML_Standard
-import HTML_Standard_Elements
+public import WHATWG_HTML
+import WHATWG_HTML_Elements
 
-extension HTML.Input.Element: HTML.View, @retroactive Renderer.Document.View {}
+extension WHATWG.HTML.Input.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {}
 
-extension HTML.Input.Element {
-    @HTML.Builder
-    public var body: some HTML.View {
-        let input = HTML.Tag.Element(for: Self.self) { HTML.Empty() }
+extension WHATWG.HTML.Input.Element {
+    @WHATWG.HTML.Builder
+    public var body: some WHATWG.HTML.View {
+        let input = WHATWG.HTML.Tag.Element(for: Self.self) { WHATWG.HTML.Empty() }
             .name(name)
             .disabled(self.disabled)
             .attribute("type", self.type.label)

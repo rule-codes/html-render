@@ -6,9 +6,9 @@ public import WHATWG_HTML_Shared
     @unsafe @preconcurrency import SwiftUI
 #endif
 
-extension HTML {
+extension WHATWG.HTML {
 
-    public struct Document<Body: HTML.View, Head: HTML.View>: HTML.__DocumentProtocol {
+    public struct Document<Body: WHATWG.HTML.View, Head: WHATWG.HTML.View>: WHATWG.HTML.__DocumentProtocol {
 
         @_implements(Renderer.Document.View,Body)
         public typealias _RenderingBody = Body
@@ -22,8 +22,8 @@ extension HTML {
         public let body: Body
 
         public init(
-            @HTML.Builder body: () -> Body,
-            @HTML.Builder head: () -> Head = { HTML.Empty() }
+            @WHATWG.HTML.Builder body: () -> Body,
+            @WHATWG.HTML.Builder head: () -> Head = { WHATWG.HTML.Empty() }
         ) {
             self.body = body()
             self.head = head()
@@ -31,21 +31,21 @@ extension HTML {
     }
 }
 
-extension HTML.Document {
+extension WHATWG.HTML.Document {
 
     /// A document written head first. The head is required here, so a single trailing
     /// closure is always the body.
     public init(
-        @HTML.Builder head: () -> Head,
-        @HTML.Builder body: () -> Body
+        @WHATWG.HTML.Builder head: () -> Head,
+        @WHATWG.HTML.Builder body: () -> Body
     ) {
         self.body = body()
         self.head = head()
     }
 }
 
-extension HTML.Document: Sendable where Body: Sendable, Head: Sendable {}
+extension WHATWG.HTML.Document: Sendable where Body: Sendable, Head: Sendable {}
 
-extension HTML.Document {
-    public typealias `Protocol` = HTML.__DocumentProtocol
+extension WHATWG.HTML.Document {
+    public typealias `Protocol` = WHATWG.HTML.__DocumentProtocol
 }

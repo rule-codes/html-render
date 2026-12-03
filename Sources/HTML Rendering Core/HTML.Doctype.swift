@@ -2,17 +2,17 @@ import Byte
 import Renderer
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
-    public struct Doctype: HTML.View {
+    public struct Doctype: WHATWG.HTML.View {
 
         public init() {}
     }
 }
 
-extension HTML.Doctype {
+extension WHATWG.HTML.Doctype {
 
-    public var body: some HTML.View {
-        HTML.Raw([Byte].html.tag.doctype)
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Raw([Byte].html.tag.doctype)
     }
 }

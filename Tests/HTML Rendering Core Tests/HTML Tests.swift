@@ -17,9 +17,9 @@ extension `HTML Tests`.`HTML Protocol Tests`.Unit {
 
     @Test
     func `HTML protocol basic functionality`() throws {
-        struct TestHTML: HTML.View {
-            var body: some HTML.View {
-                HTML.Text("test content")
+        struct TestHTML: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Text("test content")
             }
         }
 
@@ -30,11 +30,11 @@ extension `HTML Tests`.`HTML Protocol Tests`.Unit {
 
     @Test
     func `AnyHTML type erasure`() throws {
-        let html1 = HTML.Text("first")
-        let html2 = HTML.Text("second")
+        let html1 = WHATWG.HTML.Text("first")
+        let html2 = WHATWG.HTML.Text("second")
 
-        let anyHTML1: HTML.AnyView = .init(html1)
-        let anyHTML2: HTML.AnyView = .init(html2)
+        let anyHTML1: WHATWG.HTML.AnyView = .init(html1)
+        let anyHTML2: WHATWG.HTML.AnyView = .init(html2)
 
         #expect(try String(anyHTML1) == "first")
         #expect(try String(anyHTML2) == "second")
@@ -45,18 +45,18 @@ extension `HTML Tests`.`HTML Protocol Tests`.Integration {
 
     @Test
     func `HTML composition`() throws {
-        struct ParentHTML: HTML.View {
-            var body: some HTML.View {
-                HTML.Group {
-                    HTML.Text("parent ")
+        struct ParentHTML: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Group {
+                    WHATWG.HTML.Text("parent ")
                     ChildHTML()
                 }
             }
         }
 
-        struct ChildHTML: HTML.View {
-            var body: some HTML.View {
-                HTML.Text("child")
+        struct ChildHTML: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Text("child")
             }
         }
 

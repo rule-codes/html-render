@@ -8,19 +8,19 @@ struct `Doctype Tests` {
 
     @Test
     func `Doctype renders HTML5 doctype`() throws {
-        let doctype = HTML.Doctype()
+        let doctype = WHATWG.HTML.Doctype()
         let rendered = try String(doctype)
         #expect(rendered == "<!doctype html>")
     }
 
     @Test
     func `Doctype in document context`() throws {
-        struct TestDocument: HTML.View {
-            var body: some HTML.View {
-                HTML.Doctype()
+        struct TestDocument: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Doctype()
                 tag("html") {
                     tag("body") {
-                        HTML.Text("content")
+                        WHATWG.HTML.Text("content")
                     }
                 }
             }
@@ -35,16 +35,16 @@ struct `Doctype Tests` {
 
     @Test
     func `Doctype with other HTML elements`() throws {
-        let content = HTML.Group {
-            HTML.Doctype()
+        let content = WHATWG.HTML.Group {
+            WHATWG.HTML.Doctype()
             tag("html") {
                 tag("head") {
                     tag("title") {
-                        HTML.Text("Test Page")
+                        WHATWG.HTML.Text("Test Page")
                     }
                 }
                 tag("body") {
-                    HTML.Text("Body content")
+                    WHATWG.HTML.Text("Body content")
                 }
             }
         }
@@ -57,9 +57,9 @@ struct `Doctype Tests` {
 
     @Test
     func `Multiple doctypes`() throws {
-        let content = HTML.Group {
-            HTML.Doctype()
-            HTML.Doctype()
+        let content = WHATWG.HTML.Group {
+            WHATWG.HTML.Doctype()
+            WHATWG.HTML.Doctype()
         }
 
         let rendered = try String(content)
@@ -73,20 +73,20 @@ extension `Snapshot Tests` {
         @Test
         func `Doctype in complete document snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("h1") {
-                            HTML.Text("HTML5 Document")
+                            WHATWG.HTML.Text("HTML5 Document")
                         }
                         tag("p") {
-                            HTML.Text(
+                            WHATWG.HTML.Text(
                                 "This document starts with a proper HTML5 doctype declaration."
                             )
                         }
                     }
                 } head: {
                     tag("title") {
-                        HTML.Text("Doctype Example")
+                        WHATWG.HTML.Text("Doctype Example")
                     }
                 }
             } matches: {

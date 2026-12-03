@@ -1,6 +1,6 @@
 import Byte
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -16,10 +16,10 @@ extension `CustomStringConvertible Tests`.Unit {
 
     @Test
     func `HTML type with CustomStringConvertible has description`() {
-        struct DescribableHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct DescribableHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("Hello")
+                    WHATWG.HTML.Text("Hello")
                 }
             }
         }
@@ -33,10 +33,10 @@ extension `CustomStringConvertible Tests`.Unit {
 
     @Test
     func `description matches rendered bytes`() {
-        struct TestHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct TestHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("span") {
-                    HTML.Text("Test content")
+                    WHATWG.HTML.Text("Test content")
                 }
             }
         }
@@ -50,10 +50,10 @@ extension `CustomStringConvertible Tests`.Unit {
 
     @Test
     func `can use in string interpolation`() {
-        struct SimpleHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct SimpleHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("b") {
-                    HTML.Text("bold")
+                    WHATWG.HTML.Text("bold")
                 }
             }
         }
@@ -66,10 +66,10 @@ extension `CustomStringConvertible Tests`.Unit {
 
     @Test
     func `can print to console`() {
-        struct PrintableHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct PrintableHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("p") {
-                    HTML.Text("Printable")
+                    WHATWG.HTML.Text("Printable")
                 }
             }
         }
@@ -83,10 +83,10 @@ extension `CustomStringConvertible Tests`.Unit {
 
     @Test
     func `HTML without CustomStringConvertible uses default description`() {
-        struct PlainHTML: HTML.View {
-            var body: some HTML.View {
+        struct PlainHTML: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("Plain")
+                    WHATWG.HTML.Text("Plain")
                 }
             }
         }
@@ -101,9 +101,9 @@ extension `CustomStringConvertible Tests`.`Edge Case` {
 
     @Test
     func `description with empty content`() {
-        struct EmptyHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
-                HTML.Empty()
+        struct EmptyHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Empty()
             }
         }
 
@@ -113,10 +113,10 @@ extension `CustomStringConvertible Tests`.`Edge Case` {
 
     @Test
     func `description with Unicode content`() {
-        struct UnicodeHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct UnicodeHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("H\u{00E9}llo W\u{00F6}rld \u{65E5}\u{672C}\u{8A9E}")
+                    WHATWG.HTML.Text("H\u{00E9}llo W\u{00F6}rld \u{65E5}\u{672C}\u{8A9E}")
                 }
             }
         }
@@ -131,10 +131,10 @@ extension `CustomStringConvertible Tests`.`Edge Case` {
 
     @Test
     func `description escapes HTML entities`() {
-        struct EscapingHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct EscapingHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("<script>alert('XSS')</script>")
+                    WHATWG.HTML.Text("<script>alert('XSS')</script>")
                 }
             }
         }
@@ -151,11 +151,11 @@ extension `CustomStringConvertible Tests`.Integration {
 
     @Test
     func `description with nested elements`() {
-        struct NestedHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct NestedHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("ul") {
-                    tag("li") { HTML.Text("Item 1") }
-                    tag("li") { HTML.Text("Item 2") }
+                    tag("li") { WHATWG.HTML.Text("Item 1") }
+                    tag("li") { WHATWG.HTML.Text("Item 2") }
                 }
             }
         }
@@ -171,10 +171,10 @@ extension `CustomStringConvertible Tests`.Integration {
 
     @Test
     func `description with attributes`() {
-        struct AttributedHTML: HTML.View, CustomStringConvertible {
-            var body: some HTML.View {
+        struct AttributedHTML: WHATWG.HTML.View, CustomStringConvertible {
+            var body: some WHATWG.HTML.View {
                 tag("a") {
-                    HTML.Text("Link")
+                    WHATWG.HTML.Text("Link")
                 }
                 .attribute("href", "https://example.com")
             }

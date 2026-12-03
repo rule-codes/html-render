@@ -11,10 +11,10 @@ extension `_HTMLArray Tests` {
         @Test
         func `_Array renders multiple elements`() throws {
 
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 for item in ["A", "B", "C"] {
                     tag("li") {
-                        HTML.Text(item)
+                        WHATWG.HTML.Text(item)
                     }
                 }
             }
@@ -28,10 +28,10 @@ extension `_HTMLArray Tests` {
         @Test
         func `_Array with empty array`() throws {
             let items: [String] = []
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 for item in items {
                     tag("li") {
-                        HTML.Text(item)
+                        WHATWG.HTML.Text(item)
                     }
                 }
             }
@@ -42,10 +42,10 @@ extension `_HTMLArray Tests` {
 
         @Test
         func `_Array with single element`() throws {
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 for item in ["Only"] {
                     tag("span") {
-                        HTML.Text(item)
+                        WHATWG.HTML.Text(item)
                     }
                 }
             }
@@ -57,14 +57,14 @@ extension `_HTMLArray Tests` {
         @Test
         func `_Array with nested elements`() throws {
             let items = [("Title 1", "Content 1"), ("Title 2", "Content 2")]
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 for (title, content) in items {
                     tag("article") {
                         tag("h2") {
-                            HTML.Text(title)
+                            WHATWG.HTML.Text(title)
                         }
                         tag("p") {
-                            HTML.Text(content)
+                            WHATWG.HTML.Text(content)
                         }
                     }
                 }
@@ -81,16 +81,16 @@ extension `_HTMLArray Tests` {
         @Test
         func `_Array with attributes`() throws {
             let items = ["item-1", "item-2", "item-3"]
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 for id in items {
                     tag("div") {
-                        HTML.Text(id)
+                        WHATWG.HTML.Text(id)
                     }
                     .attribute("id", id)
                 }
             }
 
-            let rendered = try String(HTML.Document { html })
+            let rendered = try String(WHATWG.HTML.Document { html })
             #expect(rendered.contains("id=\"item-1\""))
             #expect(rendered.contains("id=\"item-2\""))
             #expect(rendered.contains("id=\"item-3\""))
@@ -99,10 +99,10 @@ extension `_HTMLArray Tests` {
         @Test
         func `_Array with indices`() throws {
             let items = ["First", "Second", "Third"]
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 for (index, item) in items.enumerated() {
                     tag("div") {
-                        HTML.Text("\(index): \(item)")
+                        WHATWG.HTML.Text("\(index): \(item)")
                     }
                 }
             }
@@ -118,7 +118,7 @@ extension `_HTMLArray Tests` {
             let items = ["Alpha", "Beta", "Gamma"]
             let html = items.map { item in
                 tag("option") {
-                    HTML.Text(item)
+                    WHATWG.HTML.Text(item)
                 }
             }
 
@@ -131,10 +131,10 @@ extension `_HTMLArray Tests` {
         @Test
         func `_Array propagates context correctly`() throws {
             let items = ["Red", "Blue"]
-            let html = HTML.Document {
+            let html = WHATWG.HTML.Document {
                 for item in items {
                     tag("span") {
-                        HTML.Text(item)
+                        WHATWG.HTML.Text(item)
                     }
                     .inlineStyle("color", item.lowercased())
                 }
@@ -153,12 +153,12 @@ extension `Snapshot Tests` {
         @Test
         func `_Array list rendering snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("ul") {
                         for item in ["Home", "About", "Contact"] {
                             tag("li") {
                                 tag("a") {
-                                    HTML.Text(item)
+                                    WHATWG.HTML.Text(item)
                                 }
                                 .attribute("href", "/\(item.lowercased())")
                             }

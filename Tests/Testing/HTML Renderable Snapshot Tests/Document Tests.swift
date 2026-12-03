@@ -8,9 +8,9 @@ struct `Document Tests` {
 
     @Test
     func `Document produces valid HTML structure`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
         }
 
@@ -25,9 +25,9 @@ struct `Document Tests` {
 
     @Test
     func `Document includes head content`() throws {
-        let document = HTML.Document(
-            head: { tag("title") { HTML.Text("Page Title") } },
-            body: { tag("main") { HTML.Text("Main content") } }
+        let document = WHATWG.HTML.Document(
+            head: { tag("title") { WHATWG.HTML.Text("Page Title") } },
+            body: { tag("main") { WHATWG.HTML.Text("Main content") } }
         )
 
         let rendered = try String(document)
@@ -37,9 +37,9 @@ struct `Document Tests` {
 
     @Test
     func `Document includes style tag when styles present`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
             .inlineStyle("color", "red")
         }
@@ -53,9 +53,9 @@ struct `Document Tests` {
 
     @Test
     func `Document omits style tag when no styles`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
         }
 
@@ -66,12 +66,12 @@ struct `Document Tests` {
 
     @Test
     func `Document renders body content`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("h1") {
-                HTML.Text("Welcome")
+                WHATWG.HTML.Text("Welcome")
             }
             tag("p") {
-                HTML.Text("This is a paragraph")
+                WHATWG.HTML.Text("This is a paragraph")
             }
         }
 
@@ -83,9 +83,9 @@ struct `Document Tests` {
 
     @Test
     func `Document preserves body attributes`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
             .attribute("id", "main")
             .attribute("class", "container")
@@ -99,9 +99,9 @@ struct `Document Tests` {
 
     @Test
     func `Document collects styles in stylesheet`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Styled")
+                WHATWG.HTML.Text("Styled")
             }
             .inlineStyle("color", "red")
             .inlineStyle("margin", "10px")
@@ -115,14 +115,14 @@ struct `Document Tests` {
 
     @Test
     func `Document collects multiple element styles`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("First")
+                WHATWG.HTML.Text("First")
             }
             .inlineStyle("color", "red")
 
             tag("span") {
-                HTML.Text("Second")
+                WHATWG.HTML.Text("Second")
             }
             .inlineStyle("color", "blue")
         }
@@ -135,9 +135,9 @@ struct `Document Tests` {
 
     @Test
     func `Document elements in correct order`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
         }
 
@@ -162,8 +162,8 @@ struct `Document Tests` {
 
     @Test
     func `Document with empty body`() throws {
-        let document = HTML.Document {
-            HTML.Empty()
+        let document = WHATWG.HTML.Document {
+            WHATWG.HTML.Empty()
         }
 
         let rendered = try String(document)
@@ -174,9 +174,9 @@ struct `Document Tests` {
 
     @Test
     func `Document with empty head`() throws {
-        let document = HTML.Document(
-            head: { HTML.Empty() },
-            body: { tag("div") { HTML.Text("Body") } }
+        let document = WHATWG.HTML.Document(
+            head: { WHATWG.HTML.Empty() },
+            body: { tag("div") { WHATWG.HTML.Text("Body") } }
         )
 
         let rendered = try String(document)
@@ -189,23 +189,23 @@ struct `Document Tests` {
 
     @Test
     func `Document with complex nested content`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("header") {
                 tag("nav") {
                     tag("ul") {
-                        tag("li") { tag("a") { HTML.Text("Home") }.attribute("href", "/") }
-                        tag("li") { tag("a") { HTML.Text("About") }.attribute("href", "/about") }
+                        tag("li") { tag("a") { WHATWG.HTML.Text("Home") }.attribute("href", "/") }
+                        tag("li") { tag("a") { WHATWG.HTML.Text("About") }.attribute("href", "/about") }
                     }
                 }
             }
             tag("main") {
                 tag("article") {
-                    tag("h1") { HTML.Text("Title") }
-                    tag("p") { HTML.Text("Content") }
+                    tag("h1") { WHATWG.HTML.Text("Title") }
+                    tag("p") { WHATWG.HTML.Text("Content") }
                 }
             }
             tag("footer") {
-                tag("p") { HTML.Text("Copyright 2024") }
+                tag("p") { WHATWG.HTML.Text("Copyright 2024") }
             }
         }
 
@@ -220,9 +220,9 @@ struct `Document Tests` {
 
     @Test
     func `Document with media query styles`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Responsive")
+                WHATWG.HTML.Text("Responsive")
             }
             .inlineStyle(
                 "width",
@@ -245,10 +245,10 @@ extension `Snapshot Tests` {
         @Test
         func `Full document snapshot`() {
             snapshot(as: .html) {
-                HTML.Document(
+                WHATWG.HTML.Document(
                     head: {
                         tag("title") {
-                            HTML.Text("Test Page")
+                            WHATWG.HTML.Text("Test Page")
                         }
                         tag("meta")
                             .attribute("charset", "utf-8")
@@ -256,10 +256,10 @@ extension `Snapshot Tests` {
                     body: {
                         tag("main") {
                             tag("h1") {
-                                HTML.Text("Hello, World!")
+                                WHATWG.HTML.Text("Hello, World!")
                             }
                             tag("p") {
-                                HTML.Text("This is a test document.")
+                                WHATWG.HTML.Text("This is a test document.")
                             }
                         }
                     }

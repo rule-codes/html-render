@@ -1,4 +1,4 @@
 public import Renderer
 public import WHATWG_HTML_Shared
 
-extension Never: HTML.View {}
+extension Never: WHATWG.HTML.View {}

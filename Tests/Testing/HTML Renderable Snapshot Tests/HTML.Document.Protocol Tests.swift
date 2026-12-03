@@ -8,13 +8,13 @@ struct `HTML.Document.Protocol Tests` {
 
     @Test
     func `Basic HTML document structure`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Body content")
+                WHATWG.HTML.Text("Body content")
             }
         } head: {
             tag("title") {
-                HTML.Text("Test Title")
+                WHATWG.HTML.Text("Test Title")
             }
         }
 
@@ -37,33 +37,33 @@ extension `Snapshot Tests` {
         @Test
         func `Complete HTML document snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("main") {
                         tag("section") {
                             tag("h1") {
-                                HTML.Text("Welcome to Our Site")
+                                WHATWG.HTML.Text("Welcome to Our Site")
                             }
                             tag("p") {
-                                HTML.Text("This is a complete HTML document with proper structure.")
+                                WHATWG.HTML.Text("This is a complete HTML document with proper structure.")
                             }
                         }
                         tag("aside") {
                             tag("h2") {
-                                HTML.Text("Sidebar")
+                                WHATWG.HTML.Text("Sidebar")
                             }
                             tag("ul") {
                                 tag("li") {
-                                    HTML.Text("Link 1")
+                                    WHATWG.HTML.Text("Link 1")
                                 }
                                 tag("li") {
-                                    HTML.Text("Link 2")
+                                    WHATWG.HTML.Text("Link 2")
                                 }
                             }
                         }
                     }
                 } head: {
                     tag("title") {
-                        HTML.Text("My Website")
+                        WHATWG.HTML.Text("My Website")
                     }
                     tag("meta")
                         .attribute("charset", "utf-8")

@@ -11,16 +11,16 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional renders true branch`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let condition = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if condition {
                         tag("div") {
-                            HTML.Text("True branch")
+                            WHATWG.HTML.Text("True branch")
                         }
                     } else {
                         tag("span") {
-                            HTML.Text("False branch")
+                            WHATWG.HTML.Text("False branch")
                         }
                     }
                 }
@@ -35,16 +35,16 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional renders false branch`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let condition = false
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if condition {
                         tag("div") {
-                            HTML.Text("True branch")
+                            WHATWG.HTML.Text("True branch")
                         }
                     } else {
                         tag("span") {
-                            HTML.Text("False branch")
+                            WHATWG.HTML.Text("False branch")
                         }
                     }
                 }
@@ -59,12 +59,12 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional if-only true`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let show = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if show {
                         tag("div") {
-                            HTML.Text("Shown")
+                            WHATWG.HTML.Text("Shown")
                         }
                     }
                 }
@@ -76,12 +76,12 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional if-only false`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let show = false
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if show {
                         tag("div") {
-                            HTML.Text("Shown")
+                            WHATWG.HTML.Text("Shown")
                         }
                     }
                 }
@@ -93,20 +93,20 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional nested conditionals`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let outer = true
                 let inner = false
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if outer {
                         tag("div") {
                             if inner {
-                                HTML.Text("Inner true")
+                                WHATWG.HTML.Text("Inner true")
                             } else {
-                                HTML.Text("Inner false")
+                                WHATWG.HTML.Text("Inner false")
                             }
                         }
                     } else {
-                        HTML.Text("Outer false")
+                        WHATWG.HTML.Text("Outer false")
                     }
                 }
             }
@@ -120,17 +120,17 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional with attributes`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let isActive = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if isActive {
                         tag("button") {
-                            HTML.Text("Active")
+                            WHATWG.HTML.Text("Active")
                         }
                         .attribute("class", "btn-active")
                     } else {
                         tag("button") {
-                            HTML.Text("Inactive")
+                            WHATWG.HTML.Text("Inactive")
                         }
                         .attribute("class", "btn-inactive")
                         .attribute("disabled", "")
@@ -138,7 +138,7 @@ extension `_HTMLConditional Tests` {
                 }
             }
 
-            let rendered = try String(HTML.Document { TestHTML() })
+            let rendered = try String(WHATWG.HTML.Document { TestHTML() })
             #expect(rendered.contains("btn-active"))
             #expect(rendered.contains("Active"))
             #expect(!rendered.contains("btn-inactive"))
@@ -147,46 +147,46 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional with inline styles`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let isHighlighted = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if isHighlighted {
                         tag("span") {
-                            HTML.Text("Highlighted")
+                            WHATWG.HTML.Text("Highlighted")
                         }
                         .inlineStyle("background-color", "yellow")
                     } else {
                         tag("span") {
-                            HTML.Text("Normal")
+                            WHATWG.HTML.Text("Normal")
                         }
                     }
                 }
             }
 
-            let rendered = try String(HTML.Document { TestHTML() })
+            let rendered = try String(WHATWG.HTML.Document { TestHTML() })
             #expect(rendered.contains("background-color:yellow"))
             #expect(rendered.contains("Highlighted"))
         }
 
         @Test
         func `_Conditional different element types`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let useLink = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     if useLink {
                         tag("a") {
-                            HTML.Text("Click here")
+                            WHATWG.HTML.Text("Click here")
                         }
                         .attribute("href", "/page")
                     } else {
                         tag("span") {
-                            HTML.Text("No link")
+                            WHATWG.HTML.Text("No link")
                         }
                     }
                 }
             }
 
-            let rendered = try String(HTML.Document { TestHTML() })
+            let rendered = try String(WHATWG.HTML.Document { TestHTML() })
             #expect(rendered.contains("<a"))
             #expect(rendered.contains("href=\"/page\""))
             #expect(!rendered.contains("<span>"))
@@ -194,20 +194,20 @@ extension `_HTMLConditional Tests` {
 
         @Test
         func `_Conditional with complex content`() throws {
-            struct TestHTML: HTML.View {
+            struct TestHTML: WHATWG.HTML.View {
                 let hasDetails = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     tag("article") {
                         tag("h1") {
-                            HTML.Text("Title")
+                            WHATWG.HTML.Text("Title")
                         }
                         if hasDetails {
                             tag("section") {
                                 tag("h2") {
-                                    HTML.Text("Details")
+                                    WHATWG.HTML.Text("Details")
                                 }
                                 tag("p") {
-                                    HTML.Text("More information here.")
+                                    WHATWG.HTML.Text("More information here.")
                                 }
                             }
                         }
@@ -228,23 +228,23 @@ extension `Snapshot Tests` {
     struct ` Conditional Snapshot Tests` {
         @Test
         func `_Conditional true branch snapshot`() {
-            struct ConditionalPage: HTML.View {
+            struct ConditionalPage: WHATWG.HTML.View {
                 let isLoggedIn = true
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     tag("header") {
                         if isLoggedIn {
                             tag("nav") {
                                 tag("span") {
-                                    HTML.Text("Welcome, User!")
+                                    WHATWG.HTML.Text("Welcome, User!")
                                 }
                                 tag("a") {
-                                    HTML.Text("Logout")
+                                    WHATWG.HTML.Text("Logout")
                                 }
                                 .attribute("href", "/logout")
                             }
                         } else {
                             tag("a") {
-                                HTML.Text("Login")
+                                WHATWG.HTML.Text("Login")
                             }
                             .attribute("href", "/login")
                         }
@@ -253,7 +253,7 @@ extension `Snapshot Tests` {
             }
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     ConditionalPage()
                 }
             } matches: {

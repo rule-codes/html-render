@@ -1,38 +1,38 @@
 public import WHATWG_HTML_Shared
 
-extension HTML.Style.Rule {
+extension WHATWG.HTML.Style.Rule {
 
     public struct Context: Sendable, Hashable {
 
-        public let atRule: HTML.AtRule?
+        public let atRule: WHATWG.HTML.AtRule?
 
-        public let selector: HTML.Selector?
+        public let selector: WHATWG.HTML.Selector?
 
-        public let pseudo: HTML.Pseudo?
+        public let pseudo: WHATWG.HTML.Pseudo?
 
         public init(
-            atRule: HTML.AtRule? = nil,
-            selector: HTML.Selector? = nil,
-            pseudo: HTML.Pseudo? = nil
+            atRule: WHATWG.HTML.AtRule? = nil,
+            selector: WHATWG.HTML.Selector? = nil,
+            pseudo: WHATWG.HTML.Pseudo? = nil
         ) {
             self.atRule = atRule
             self.selector = selector
             self.pseudo = pseudo
         }
 
-        public init(media: HTML.AtRule.Media?) {
+        public init(media: WHATWG.HTML.AtRule.Media?) {
             self.atRule = media
             self.selector = nil
             self.pseudo = nil
         }
 
-        public init(pseudo: HTML.Pseudo?) {
+        public init(pseudo: WHATWG.HTML.Pseudo?) {
             self.atRule = nil
             self.selector = nil
             self.pseudo = pseudo
         }
 
-        public init(selector: HTML.Selector?) {
+        public init(selector: WHATWG.HTML.Selector?) {
             self.atRule = nil
             self.selector = selector
             self.pseudo = nil
@@ -40,14 +40,14 @@ extension HTML.Style.Rule {
     }
 }
 
-extension HTML.Style.Rule.Context {
+extension WHATWG.HTML.Style.Rule.Context {
 
     public static let `default` = Self(atRule: nil, selector: nil, pseudo: nil)
 
     @TaskLocal public static var current: Self = .default
 }
 
-extension HTML.Style.Rule.Context {
+extension WHATWG.HTML.Style.Rule.Context {
 
     /// The context of a modifier applied inside this one: the at-rules joined (see
     /// `HTML.AtRule.joined(with:)`), the inner selector in place of the outer, the pseudo-classes
@@ -60,7 +60,7 @@ extension HTML.Style.Rule.Context {
         )
     }
 
-    private func combinePseudo(_ lhs: HTML.Pseudo?, _ rhs: HTML.Pseudo?) -> HTML.Pseudo? {
+    private func combinePseudo(_ lhs: WHATWG.HTML.Pseudo?, _ rhs: WHATWG.HTML.Pseudo?) -> WHATWG.HTML.Pseudo? {
         switch (lhs, rhs) {
         case (nil, nil): return nil
         case (let p?, nil): return p

@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -19,26 +19,26 @@ extension `HTML.Context.Configuration.Error Tests`.Test.Unit {
 
     @Test
     func `initialization with message`() {
-        let error = HTML.Context.Configuration.Error(message: "Failed to render HTML")
+        let error = WHATWG.HTML.Context.Configuration.Error(message: "Failed to render HTML")
         #expect(error.message == "Failed to render HTML")
     }
 
     @Test
     func `conforms to Swift.Error`() {
-        let error: any Swift.Error = HTML.Context.Configuration.Error(message: "Test error")
-        #expect(error is HTML.Context.Configuration.Error)
+        let error: any Swift.Error = WHATWG.HTML.Context.Configuration.Error(message: "Test error")
+        #expect(error is WHATWG.HTML.Context.Configuration.Error)
     }
 
     @Test
     func `can be thrown and caught`() {
         func throwingFunction() throws {
-            throw HTML.Context.Configuration.Error(message: "Intentional error")
+            throw WHATWG.HTML.Context.Configuration.Error(message: "Intentional error")
         }
 
         do {
             try throwingFunction()
             #expect(Bool(false), "Expected error to be thrown")
-        } catch let error as HTML.Context.Configuration.Error {
+        } catch let error as WHATWG.HTML.Context.Configuration.Error {
             #expect(error.message == "Intentional error")
         } catch {
             #expect(Bool(false), "Unexpected error type: \(type(of: error))")
@@ -47,7 +47,7 @@ extension `HTML.Context.Configuration.Error Tests`.Test.Unit {
 
     @Test
     func `descriptive message`() {
-        let error = HTML.Context.Configuration.Error(
+        let error = WHATWG.HTML.Context.Configuration.Error(
             message: "Invalid UTF-8 sequence at byte offset 42"
         )
         #expect(error.message.contains("UTF-8"))
@@ -56,19 +56,19 @@ extension `HTML.Context.Configuration.Error Tests`.Test.Unit {
 
     @Test
     func `can be handled with do-catch`() {
-        let error = HTML.Context.Configuration.Error(message: "Test")
+        let error = WHATWG.HTML.Context.Configuration.Error(message: "Test")
 
         do {
             throw error
         } catch {
-            #expect(error is HTML.Context.Configuration.Error)
+            #expect(error is WHATWG.HTML.Context.Configuration.Error)
         }
     }
 
     @Test
     func `can be used with Result type`() {
-        let result: Result<String, HTML.Context.Configuration.Error> = .failure(
-            HTML.Context.Configuration.Error(message: "Rendering failed")
+        let result: Result<String, WHATWG.HTML.Context.Configuration.Error> = .failure(
+            WHATWG.HTML.Context.Configuration.Error(message: "Rendering failed")
         )
 
         switch result {
@@ -83,13 +83,13 @@ extension `HTML.Context.Configuration.Error Tests`.Test.Unit {
     @Test
     func `can be used with async throws`() async {
         func asyncRenderer() async throws -> String {
-            throw HTML.Context.Configuration.Error(message: "Async rendering failed")
+            throw WHATWG.HTML.Context.Configuration.Error(message: "Async rendering failed")
         }
 
         do {
             _ = try await asyncRenderer()
             #expect(Bool(false), "Expected error")
-        } catch let error as HTML.Context.Configuration.Error {
+        } catch let error as WHATWG.HTML.Context.Configuration.Error {
             #expect(error.message == "Async rendering failed")
         } catch {
             #expect(Bool(false), "Wrong error type")
@@ -101,7 +101,7 @@ extension `HTML.Context.Configuration.Error Tests`.Test.`Edge Case` {
 
     @Test
     func `empty message`() {
-        let error = HTML.Context.Configuration.Error(message: "")
+        let error = WHATWG.HTML.Context.Configuration.Error(message: "")
         #expect(error.message.isEmpty)
     }
 
@@ -112,7 +112,7 @@ extension `HTML.Context.Configuration.Error Tests`.Test.`Edge Case` {
             - Invalid attribute value
             - Missing closing tag
             """
-        let error = HTML.Context.Configuration.Error(message: message)
+        let error = WHATWG.HTML.Context.Configuration.Error(message: message)
         #expect(error.message.contains("Rendering failed"))
         #expect(error.message.contains("Invalid attribute"))
         #expect(error.message.contains("Missing closing tag"))
@@ -120,7 +120,7 @@ extension `HTML.Context.Configuration.Error Tests`.Test.`Edge Case` {
 
     @Test
     func `message preserves special characters`() {
-        let error = HTML.Context.Configuration.Error(message: "Error with <html> & \"quotes\"")
+        let error = WHATWG.HTML.Context.Configuration.Error(message: "Error with <html> & \"quotes\"")
         #expect(error.message.contains("<html>"))
         #expect(error.message.contains("&"))
         #expect(error.message.contains("\"quotes\""))
@@ -128,7 +128,7 @@ extension `HTML.Context.Configuration.Error Tests`.Test.`Edge Case` {
 
     @Test
     func `message preserves Unicode`() {
-        let error = HTML.Context.Configuration.Error(
+        let error = WHATWG.HTML.Context.Configuration.Error(
             message: "Error: \u{65E5}\u{672C}\u{8A9E} \u{1F6AB}"
         )
         #expect(error.message.contains("\u{65E5}\u{672C}\u{8A9E}"))
@@ -140,9 +140,9 @@ extension `HTML.Context.Configuration.Error Tests`.Test.Integration {
 
     @Test
     func `String initializer succeeds for valid content`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("Valid content")
+                WHATWG.HTML.Text("Valid content")
             }
         }
 

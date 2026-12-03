@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -19,7 +19,7 @@ extension `String Tests`.`String Extensions Tests`.Unit {
 
     @Test
     func `String from HTML text`() throws {
-        let text = HTML.Text("simple text")
+        let text = WHATWG.HTML.Text("simple text")
         let string = try String(text)
         #expect(string == "simple text")
     }
@@ -27,7 +27,7 @@ extension `String Tests`.`String Extensions Tests`.Unit {
     @Test
     func `String conversion does not throw`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
 
         let result = try String(element)
@@ -39,7 +39,7 @@ extension `String Tests`.`String Extensions Tests`.`Edge Case` {
 
     @Test
     func `String from empty HTML`() throws {
-        let empty = HTML.Empty()
+        let empty = WHATWG.HTML.Empty()
         let string = try String(empty)
         #expect(string.isEmpty)
     }
@@ -50,10 +50,10 @@ extension `String Tests`.`String Extensions Tests`.Integration {
     @Test
     func `String from HTML element`() throws {
         let element = tag("div") {
-            HTML.Text("test content")
+            WHATWG.HTML.Text("test content")
         }
 
-        let string = try String(HTML.Document { element })
+        let string = try String(WHATWG.HTML.Document { element })
         #expect(string.contains("<div>"))
         #expect(string.contains("test content"))
         #expect(string.contains("</div>"))
@@ -64,17 +64,17 @@ extension `String Tests`.`String Extensions Tests`.Integration {
         let html = tag("article") {
             tag("header") {
                 tag("h1") {
-                    HTML.Text("Article Title")
+                    WHATWG.HTML.Text("Article Title")
                 }
             }
             tag("section") {
                 tag("p") {
-                    HTML.Text("Paragraph content")
+                    WHATWG.HTML.Text("Paragraph content")
                 }
             }
         }
 
-        let string = try String(HTML.Document { html })
+        let string = try String(WHATWG.HTML.Document { html })
         #expect(string.contains("<article>"))
         #expect(string.contains("<h1>Article Title</h1>"))
         #expect(string.contains("<p>Paragraph content</p>"))
@@ -84,12 +84,12 @@ extension `String Tests`.`String Extensions Tests`.Integration {
     @Test
     func `String from HTML with attributes`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
         .attribute("class", "test-class")
         .attribute("id", "test-id")
 
-        let string = try String(HTML.Document { element })
+        let string = try String(WHATWG.HTML.Document { element })
         #expect(string.contains("class=\"test-class\""))
         #expect(string.contains("id=\"test-id\""))
         #expect(string.contains("content"))

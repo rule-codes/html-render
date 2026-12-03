@@ -11,10 +11,10 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(3)))
         func `baseline - no capacity reservation 10K renders`() throws {
-            HTML.Context.Configuration.$current.withValue(.default) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
                 for _ in 0..<10_000 {
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div")
                                 .attribute("id", "container")
                                 .attribute("class", "content")
@@ -26,10 +26,10 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(3)))
         func `baseline - large document no reservation 1K renders`() throws {
-            HTML.Context.Configuration.$current.withValue(.default) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
                 for _ in 0..<1_000 {
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div") {
                                 (0..<20).forEach { i in
                                     tag("section")
@@ -46,10 +46,10 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(3)))
         func `optimized - 4KB capacity reservation 10K renders`() throws {
-            HTML.Context.Configuration.$current.withValue(.optimized) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(.optimized) {
                 for _ in 0..<10_000 {
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div")
                                 .attribute("id", "container")
                                 .attribute("class", "content")
@@ -61,10 +61,10 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(3)))
         func `optimized - 4KB capacity large document 1K renders`() throws {
-            HTML.Context.Configuration.$current.withValue(.optimized) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(.optimized) {
                 for _ in 0..<1_000 {
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div") {
                                 (0..<20).forEach { i in
                                     tag("section")
@@ -81,16 +81,16 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .milliseconds(300)))
         func `small capacity - 512 bytes for small docs 1K renders`() throws {
-            let config = HTML.Context.Configuration(
+            let config = WHATWG.HTML.Context.Configuration(
                 forceImportant: false,
                 indentation: [],
                 newline: [],
                 reservedCapacity: 512
             )
-            HTML.Context.Configuration.$current.withValue(config) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(config) {
                 for _ in 0..<1_000 {
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("p") { "Hello, World!" }
                         }
                     )
@@ -100,16 +100,16 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(3)))
         func `large capacity - 16KB for large docs 1K renders`() throws {
-            let config = HTML.Context.Configuration(
+            let config = WHATWG.HTML.Context.Configuration(
                 forceImportant: false,
                 indentation: [],
                 newline: [],
                 reservedCapacity: 16384
             )
-            HTML.Context.Configuration.$current.withValue(config) {
+            WHATWG.HTML.Context.Configuration.$current.withValue(config) {
                 for _ in 0..<1_000 {
                     _ = try String(
-                        HTML.Document {
+                        WHATWG.HTML.Document {
                             tag("div") {
                                 (0..<50).forEach { i in
                                     tag("article")

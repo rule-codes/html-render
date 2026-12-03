@@ -8,28 +8,28 @@ struct `Optional Tests` {
 
     @Test
     func `Optional some renders content`() throws {
-        let optionalHTML: HTML.Text? = HTML.Text("Present")
-        let rendered = try String(HTML.Group { optionalHTML })
+        let optionalHTML: WHATWG.HTML.Text? = WHATWG.HTML.Text("Present")
+        let rendered = try String(WHATWG.HTML.Group { optionalHTML })
         #expect(rendered == "Present")
     }
 
     @Test
     func `Optional none renders nothing`() throws {
-        let optionalHTML: HTML.Text? = nil
-        let rendered = try String(HTML.Group { optionalHTML })
+        let optionalHTML: WHATWG.HTML.Text? = nil
+        let rendered = try String(WHATWG.HTML.Group { optionalHTML })
         #expect(rendered.isEmpty)
     }
 
     @Test
     func `Optional in builder with some value`() throws {
-        struct ConditionalContent: HTML.View {
+        struct ConditionalContent: WHATWG.HTML.View {
             let showOptional: Bool
 
-            var body: some HTML.View {
-                let optionalContent: HTML.Text? = showOptional ? HTML.Text("Optional present") : nil
-                HTML.Group {
+            var body: some WHATWG.HTML.View {
+                let optionalContent: WHATWG.HTML.Text? = showOptional ? WHATWG.HTML.Text("Optional present") : nil
+                WHATWG.HTML.Group {
                     tag("div") {
-                        HTML.Text("Always present")
+                        WHATWG.HTML.Text("Always present")
                     }
                     optionalContent
                 }
@@ -43,14 +43,14 @@ struct `Optional Tests` {
 
     @Test
     func `Optional in builder with none value`() throws {
-        struct ConditionalContent: HTML.View {
+        struct ConditionalContent: WHATWG.HTML.View {
             let showOptional: Bool
 
-            var body: some HTML.View {
-                let optionalContent: HTML.Text? = showOptional ? HTML.Text("Optional present") : nil
-                HTML.Group {
+            var body: some WHATWG.HTML.View {
+                let optionalContent: WHATWG.HTML.Text? = showOptional ? WHATWG.HTML.Text("Optional present") : nil
+                WHATWG.HTML.Group {
                     tag("div") {
-                        HTML.Text("Always present")
+                        WHATWG.HTML.Text("Always present")
                     }
                     optionalContent
                 }
@@ -64,22 +64,22 @@ struct `Optional Tests` {
 
     @Test
     func `Nested optional HTML`() throws {
-        let inner: HTML.Text? = HTML.Text("Inner")
-        let outer: HTML.Text?? = inner
+        let inner: WHATWG.HTML.Text? = WHATWG.HTML.Text("Inner")
+        let outer: WHATWG.HTML.Text?? = inner
 
         if let unwrapped = outer, let content = unwrapped {
-            let rendered = try String(HTML.Group { content })
+            let rendered = try String(WHATWG.HTML.Group { content })
             #expect(rendered == "Inner")
         }
     }
 
     @Test
     func `Optional Group`() throws {
-        let group: HTML.Group<HTML.Text>? = HTML.Group {
-            HTML.Text("Grouped content")
+        let group: WHATWG.HTML.Group<WHATWG.HTML.Text>? = WHATWG.HTML.Group {
+            WHATWG.HTML.Text("Grouped content")
         }
 
-        let rendered = try String(HTML.Group { group })
+        let rendered = try String(WHATWG.HTML.Group { group })
         #expect(rendered == "Grouped content")
     }
 
@@ -87,9 +87,9 @@ struct `Optional Tests` {
     func `Optional array element`() throws {
         let items = ["Item 1", "Item 2", nil, "Item 4"]
 
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             for item in items {
-                let content: HTML.Text? = item.map { HTML.Text($0) }
+                let content: WHATWG.HTML.Text? = item.map { WHATWG.HTML.Text($0) }
                 content
             }
         }
@@ -105,13 +105,13 @@ struct `Optional Tests` {
     func `Optional propagates context when present`() throws {
 
         let styledDiv = tag("div") {
-            HTML.Text("Styled")
+            WHATWG.HTML.Text("Styled")
         }
         .inlineStyle("color", "blue")
-        let optionalElement: HTML.AnyView? = .init(styledDiv)
+        let optionalElement: WHATWG.HTML.AnyView? = .init(styledDiv)
 
         if let element = optionalElement {
-            let rendered = try String(HTML.Document { element })
+            let rendered = try String(WHATWG.HTML.Document { element })
             #expect(rendered.contains("color:blue"))
         } else {
             #expect(Bool(false), "Optional should not be nil")
@@ -124,15 +124,15 @@ extension `Snapshot Tests` {
     struct `Optional Snapshot Tests` {
         @Test
         func `Optional content snapshot`() {
-            struct OptionalList: HTML.View {
+            struct OptionalList: WHATWG.HTML.View {
                 let items: [String?]
 
-                var body: some HTML.View {
+                var body: some WHATWG.HTML.View {
                     tag("ul") {
                         for item in items {
                             if let text = item {
                                 tag("li") {
-                                    HTML.Text(text)
+                                    WHATWG.HTML.Text(text)
                                 }
                             }
                         }
@@ -141,7 +141,7 @@ extension `Snapshot Tests` {
             }
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     OptionalList(items: ["First", nil, "Third", "Fourth", nil])
                 }
             } matches: {

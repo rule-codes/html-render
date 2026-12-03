@@ -1,18 +1,18 @@
 import HTML_Attributes_Rendering
-import HTML_Standard_Elements
+import WHATWG_HTML_Elements
 public import RFC_8259
 
-extension HTML.Script.Element {
+extension WHATWG.HTML.Script.Element {
     /// A script element with its text, written as it is.
     ///
     /// The text is the standard's script text, which already meets the restriction on the
     /// contents of script elements, so nothing is rewritten here.
-    public struct Filled: HTML.View {
-        @usableFromInline let element: HTML.Script.Element
+    public struct Filled: WHATWG.HTML.View {
+        @usableFromInline let element: WHATWG.HTML.Script.Element
         @usableFromInline let text: WHATWG.HTML.Script.Text
 
         @usableFromInline
-        init(element: HTML.Script.Element, text: WHATWG.HTML.Script.Text) {
+        init(element: WHATWG.HTML.Script.Element, text: WHATWG.HTML.Script.Text) {
             self.element = element
             self.text = text
         }
@@ -56,10 +56,10 @@ extension WHATWG.HTML.Script.Text {
     }
 }
 
-extension HTML.Script.Element.Filled {
-    public var body: some HTML.View {
-        HTML.Tag.Element(for: HTML.Script.Element.self) {
-            if text.rawValue.isEmpty { HTML.Empty() } else { HTML.Raw(text.rawValue) }
+extension WHATWG.HTML.Script.Element.Filled {
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Tag.Element(for: WHATWG.HTML.Script.Element.self) {
+            if text.rawValue.isEmpty { WHATWG.HTML.Empty() } else { WHATWG.HTML.Raw(text.rawValue) }
         }
         .src(element.src)
         .`async`(element.`async`)
@@ -76,8 +76,8 @@ extension HTML.Script.Element.Filled {
     }
 }
 
-extension HTML.Script.Element: HTML.View, @retroactive Renderer.Document.View {
-    public var body: some HTML.View {
+extension WHATWG.HTML.Script.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {
+    public var body: some WHATWG.HTML.View {
         callAsFunction()
     }
 }

@@ -8,14 +8,14 @@ struct `Edge Cases Tests` {
 
     @Test
     func `Empty HTML.Text renders nothing`() throws {
-        let html = HTML.Text("")
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Text("")
+        let rendered = try String(WHATWG.HTML.Group { html })
         #expect(rendered.isEmpty)
     }
 
     @Test
     func `Empty element renders open and close tags`() throws {
-        let html = tag("div") { HTML.Empty() }
+        let html = tag("div") { WHATWG.HTML.Empty() }
         let rendered = try String(html)
         #expect(rendered == "<div></div>")
     }
@@ -23,8 +23,8 @@ struct `Edge Cases Tests` {
     @Test
     func `Nested empty elements`() throws {
         let html = tag("div") {
-            tag("span") { HTML.Empty() }
-            tag("p") { HTML.Empty() }
+            tag("span") { WHATWG.HTML.Empty() }
+            tag("p") { WHATWG.HTML.Empty() }
         }
         let rendered = try String(html)
         #expect(rendered.contains("<span></span>"))
@@ -33,36 +33,36 @@ struct `Edge Cases Tests` {
 
     @Test
     func `Whitespace-only text is preserved`() throws {
-        let html = HTML.Text("   ")
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Text("   ")
+        let rendered = try String(WHATWG.HTML.Group { html })
         #expect(rendered == "   ")
     }
 
     @Test
     func `Newlines in text are preserved`() throws {
-        let html = HTML.Text("Line 1\nLine 2\nLine 3")
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Text("Line 1\nLine 2\nLine 3")
+        let rendered = try String(WHATWG.HTML.Group { html })
         #expect(rendered.contains("\n"))
     }
 
     @Test
     func `Tabs in text are preserved`() throws {
-        let html = HTML.Text("Column1\tColumn2\tColumn3")
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Text("Column1\tColumn2\tColumn3")
+        let rendered = try String(WHATWG.HTML.Group { html })
         #expect(rendered.contains("\t"))
     }
 
     @Test
     func `Very long text content`() throws {
         let longString = String(repeating: "a", count: 100_000)
-        let html = tag("p") { HTML.Text(longString) }
+        let html = tag("p") { WHATWG.HTML.Text(longString) }
         let rendered = try String(html)
         #expect(rendered.count > 100_000)
     }
 
     @Test
     func `Many nested elements`() throws {
-        func nest(_ depth: Int, content: () -> some HTML.View) -> HTML.AnyView {
+        func nest(_ depth: Int, content: () -> some WHATWG.HTML.View) -> WHATWG.HTML.AnyView {
             guard depth == 0 else {
                 let nested = tag("div") { nest(depth - 1, content: content) }
                 return .init(nested)
@@ -71,16 +71,16 @@ struct `Edge Cases Tests` {
             return .init(c)
         }
 
-        let html = nest(50) { HTML.Text("Deep content") }
-        let rendered = try String(HTML.Document { html })
+        let html = nest(50) { WHATWG.HTML.Text("Deep content") }
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("Deep content"))
     }
 
     @Test
     func `Many sibling elements`() throws {
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             (0..<1000).forEach { i in
-                tag("span") { HTML.Text("Item \(i)") }
+                tag("span") { WHATWG.HTML.Text("Item \(i)") }
             }
         }
         let rendered = try String(html)
@@ -123,37 +123,37 @@ struct `Edge Cases Tests` {
 
     @Test
     func `Empty style value`() throws {
-        let html = tag("div") { HTML.Text("Content") }
+        let html = tag("div") { WHATWG.HTML.Text("Content") }
             .inlineStyle("color", "")
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<div"))
     }
 
     @Test
     func `Style with special CSS value`() throws {
-        let html = tag("div") { HTML.Text("Content") }
+        let html = tag("div") { WHATWG.HTML.Text("Content") }
             .inlineStyle("content", "'Hello'")
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("content:"))
     }
 
     @Test
     func `Very long style value`() throws {
         let longValue = String(repeating: "a", count: 10_000)
-        let html = tag("div") { HTML.Text("Content") }
+        let html = tag("div") { WHATWG.HTML.Text("Content") }
             .inlineStyle("--custom-prop", longValue)
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("--custom-prop"))
     }
 
     @Test
     func `All false conditionals`() throws {
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             if false {
-                tag("p") { HTML.Text("Never shown") }
+                tag("p") { WHATWG.HTML.Text("Never shown") }
             }
             if false {
-                tag("span") { HTML.Text("Also never shown") }
+                tag("span") { WHATWG.HTML.Text("Also never shown") }
             }
         }
         let rendered = try String(html)
@@ -166,11 +166,11 @@ struct `Edge Cases Tests` {
         let b = true
         let c = true
 
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             if a {
                 if b {
                     if c {
-                        tag("p") { HTML.Text("All true") }
+                        tag("p") { WHATWG.HTML.Text("All true") }
                     }
                 }
             }
@@ -182,9 +182,9 @@ struct `Edge Cases Tests` {
     @Test
     func `Empty array loop`() throws {
         let items: [String] = []
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             for item in items {
-                tag("li") { HTML.Text(item) }
+                tag("li") { WHATWG.HTML.Text(item) }
             }
         }
         let rendered = try String(html)
@@ -194,9 +194,9 @@ struct `Edge Cases Tests` {
     @Test
     func `Single item loop`() throws {
         let items = ["Only one"]
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             for item in items {
-                tag("li") { HTML.Text(item) }
+                tag("li") { WHATWG.HTML.Text(item) }
             }
         }
         let rendered = try String(html)
@@ -206,9 +206,9 @@ struct `Edge Cases Tests` {
     @Test
     func `Loop with nil values`() throws {
         let items: [String?] = ["First", nil, "Third", nil, "Fifth"]
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             for item in items.compactMap({ $0 }) {
-                tag("li") { HTML.Text(item) }
+                tag("li") { WHATWG.HTML.Text(item) }
             }
         }
         let rendered = try String(html)
@@ -219,19 +219,19 @@ struct `Edge Cases Tests` {
 
     @Test
     func `Double type erasure`() throws {
-        let original = tag("div") { HTML.Text("Original") }
-        let erased: HTML.AnyView = .init(original)
-        let doubleErased: HTML.AnyView = .init(erased)
-        let rendered = try String(HTML.Document { doubleErased })
+        let original = tag("div") { WHATWG.HTML.Text("Original") }
+        let erased: WHATWG.HTML.AnyView = .init(original)
+        let doubleErased: WHATWG.HTML.AnyView = .init(erased)
+        let rendered = try String(WHATWG.HTML.Document { doubleErased })
         #expect(rendered.contains("Original"))
     }
 
     @Test
     func `Type erasure with styles`() throws {
-        let styled = tag("div") { HTML.Text("Styled") }
+        let styled = tag("div") { WHATWG.HTML.Text("Styled") }
             .inlineStyle("color", "red")
-        let erased: HTML.AnyView = .init(styled)
-        let rendered = try String(HTML.Document { erased })
+        let erased: WHATWG.HTML.AnyView = .init(styled)
+        let rendered = try String(WHATWG.HTML.Document { erased })
         #expect(rendered.contains("color:red"))
     }
 
@@ -258,7 +258,7 @@ struct `Edge Cases Tests` {
     @Test
     func `Raw HTML with unbalanced tags`() throws {
         let html = tag("div") {
-            HTML.Raw("<span>Not closed")
+            WHATWG.HTML.Raw("<span>Not closed")
         }
         let rendered = try String(html)
         #expect(rendered.contains("<span>Not closed"))
@@ -266,17 +266,17 @@ struct `Edge Cases Tests` {
 
     @Test
     func `Raw HTML with script`() throws {
-        let html = HTML.Raw("<script>var x = 1 < 2 && 2 > 1;</script>")
-        let rendered = try String(HTML.Group { html })
+        let html = WHATWG.HTML.Raw("<script>var x = 1 < 2 && 2 > 1;</script>")
+        let rendered = try String(WHATWG.HTML.Group { html })
         #expect(rendered.contains("<script>"))
         #expect(rendered.contains("</script>"))
     }
 
     @Test
     func `Document with empty head and body`() throws {
-        let document = HTML.Document(
-            head: { HTML.Empty() },
-            body: { HTML.Empty() }
+        let document = WHATWG.HTML.Document(
+            head: { WHATWG.HTML.Empty() },
+            body: { WHATWG.HTML.Empty() }
         )
         let rendered = try String(document)
         #expect(rendered.contains("<!doctype html>"))
@@ -285,15 +285,15 @@ struct `Edge Cases Tests` {
 
     @Test
     func `Document with complex head`() throws {
-        let document = HTML.Document(
+        let document = WHATWG.HTML.Document(
             head: {
-                tag("title") { HTML.Text("Title") }
+                tag("title") { WHATWG.HTML.Text("Title") }
                 tag("meta").attribute("charset", "utf-8")
                 tag("meta").attribute("name", "viewport").attribute("content", "width=device-width")
                 tag("link").attribute("rel", "stylesheet").attribute("href", "style.css")
             },
             body: {
-                tag("p") { HTML.Text("Content") }
+                tag("p") { WHATWG.HTML.Text("Content") }
             }
         )
         let rendered = try String(document)
@@ -309,21 +309,21 @@ extension `Snapshot Tests` {
         @Test
         func `Complex edge case snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
 
-                        HTML.Empty()
+                        WHATWG.HTML.Empty()
 
-                        HTML.Text("  ")
+                        WHATWG.HTML.Text("  ")
 
                         tag("span") {
                             tag("strong") {
-                                HTML.Text("Nested")
+                                WHATWG.HTML.Text("Nested")
                             }
                         }
 
                         if true {
-                            HTML.Text("Shown")
+                            WHATWG.HTML.Text("Shown")
                         }
                     }
                 }

@@ -8,14 +8,14 @@ struct `Unicode Tests` {
 
     @Test
     func `ASCII text renders correctly`() throws {
-        let html = tag("p") { HTML.Text("Hello, World!") }
+        let html = tag("p") { WHATWG.HTML.Text("Hello, World!") }
         let rendered = try String(html)
         #expect(rendered == "<p>Hello, World!</p>")
     }
 
     @Test
     func `Latin extended characters`() throws {
-        let html = tag("p") { HTML.Text("Héllo, Wörld! Señor, naïve, café") }
+        let html = tag("p") { WHATWG.HTML.Text("Héllo, Wörld! Señor, naïve, café") }
         let rendered = try String(html)
         #expect(rendered.contains("Héllo"))
         #expect(rendered.contains("Wörld"))
@@ -26,7 +26,7 @@ struct `Unicode Tests` {
 
     @Test
     func `German umlauts and eszett`() throws {
-        let html = tag("p") { HTML.Text("Größe, Äpfel, Übung, öffentlich") }
+        let html = tag("p") { WHATWG.HTML.Text("Größe, Äpfel, Übung, öffentlich") }
         let rendered = try String(html)
         #expect(rendered.contains("Größe"))
         #expect(rendered.contains("Äpfel"))
@@ -35,7 +35,7 @@ struct `Unicode Tests` {
 
     @Test
     func `French accents`() throws {
-        let html = tag("p") { HTML.Text("français, élève, où, ça, garçon") }
+        let html = tag("p") { WHATWG.HTML.Text("français, élève, où, ça, garçon") }
         let rendered = try String(html)
         #expect(rendered.contains("français"))
         #expect(rendered.contains("élève"))
@@ -43,21 +43,21 @@ struct `Unicode Tests` {
 
     @Test
     func `Japanese characters - Hiragana`() throws {
-        let html = tag("p") { HTML.Text("こんにちは") }
+        let html = tag("p") { WHATWG.HTML.Text("こんにちは") }
         let rendered = try String(html)
         #expect(rendered.contains("こんにちは"))
     }
 
     @Test
     func `Japanese characters - Katakana`() throws {
-        let html = tag("p") { HTML.Text("コンニチハ") }
+        let html = tag("p") { WHATWG.HTML.Text("コンニチハ") }
         let rendered = try String(html)
         #expect(rendered.contains("コンニチハ"))
     }
 
     @Test
     func `Japanese characters - Kanji`() throws {
-        let html = tag("p") { HTML.Text("日本語、漢字、東京") }
+        let html = tag("p") { WHATWG.HTML.Text("日本語、漢字、東京") }
         let rendered = try String(html)
         #expect(rendered.contains("日本語"))
         #expect(rendered.contains("漢字"))
@@ -65,21 +65,21 @@ struct `Unicode Tests` {
 
     @Test
     func `Chinese characters - Simplified`() throws {
-        let html = tag("p") { HTML.Text("你好世界，中文简体") }
+        let html = tag("p") { WHATWG.HTML.Text("你好世界，中文简体") }
         let rendered = try String(html)
         #expect(rendered.contains("你好世界"))
     }
 
     @Test
     func `Chinese characters - Traditional`() throws {
-        let html = tag("p") { HTML.Text("繁體中文，臺灣") }
+        let html = tag("p") { WHATWG.HTML.Text("繁體中文，臺灣") }
         let rendered = try String(html)
         #expect(rendered.contains("繁體中文"))
     }
 
     @Test
     func `Korean characters`() throws {
-        let html = tag("p") { HTML.Text("안녕하세요, 한국어") }
+        let html = tag("p") { WHATWG.HTML.Text("안녕하세요, 한국어") }
         let rendered = try String(html)
         #expect(rendered.contains("안녕하세요"))
         #expect(rendered.contains("한국어"))
@@ -87,49 +87,49 @@ struct `Unicode Tests` {
 
     @Test
     func `Arabic text`() throws {
-        let html = tag("p") { HTML.Text("مرحبا بالعالم") }
+        let html = tag("p") { WHATWG.HTML.Text("مرحبا بالعالم") }
         let rendered = try String(html)
         #expect(rendered.contains("مرحبا"))
     }
 
     @Test
     func `Hebrew text`() throws {
-        let html = tag("p") { HTML.Text("שלום עולם") }
+        let html = tag("p") { WHATWG.HTML.Text("שלום עולם") }
         let rendered = try String(html)
         #expect(rendered.contains("שלום"))
     }
 
     @Test
     func `Thai text`() throws {
-        let html = tag("p") { HTML.Text("สวัสดีครับ") }
+        let html = tag("p") { WHATWG.HTML.Text("สวัสดีครับ") }
         let rendered = try String(html)
         #expect(rendered.contains("สวัสดีครับ"))
     }
 
     @Test
     func `Hindi text (Devanagari)`() throws {
-        let html = tag("p") { HTML.Text("नमस्ते दुनिया") }
+        let html = tag("p") { WHATWG.HTML.Text("नमस्ते दुनिया") }
         let rendered = try String(html)
         #expect(rendered.contains("नमस्ते"))
     }
 
     @Test
     func `Russian Cyrillic`() throws {
-        let html = tag("p") { HTML.Text("Привет мир") }
+        let html = tag("p") { WHATWG.HTML.Text("Привет мир") }
         let rendered = try String(html)
         #expect(rendered.contains("Привет"))
     }
 
     @Test
     func `Greek text`() throws {
-        let html = tag("p") { HTML.Text("Γειά σου Κόσμε") }
+        let html = tag("p") { WHATWG.HTML.Text("Γειά σου Κόσμε") }
         let rendered = try String(html)
         #expect(rendered.contains("Γειά"))
     }
 
     @Test
     func `Basic emoji`() throws {
-        let html = tag("p") { HTML.Text("Hello 👋 World 🌍") }
+        let html = tag("p") { WHATWG.HTML.Text("Hello 👋 World 🌍") }
         let rendered = try String(html)
         #expect(rendered.contains("👋"))
         #expect(rendered.contains("🌍"))
@@ -137,7 +137,7 @@ struct `Unicode Tests` {
 
     @Test
     func `Complex emoji - skin tones`() throws {
-        let html = tag("p") { HTML.Text("👋🏻 👋🏼 👋🏽 👋🏾 👋🏿") }
+        let html = tag("p") { WHATWG.HTML.Text("👋🏻 👋🏼 👋🏽 👋🏾 👋🏿") }
         let rendered = try String(html)
         #expect(rendered.contains("👋🏻"))
         #expect(rendered.contains("👋🏿"))
@@ -145,14 +145,14 @@ struct `Unicode Tests` {
 
     @Test
     func `Complex emoji - ZWJ sequences`() throws {
-        let html = tag("p") { HTML.Text("👨‍👩‍👧‍👦 👩‍💻 🏳️‍🌈") }
+        let html = tag("p") { WHATWG.HTML.Text("👨‍👩‍👧‍👦 👩‍💻 🏳️‍🌈") }
         let rendered = try String(html)
         #expect(rendered.contains("👨‍👩‍👧‍👦"))
     }
 
     @Test
     func `Flag emoji`() throws {
-        let html = tag("p") { HTML.Text("🇺🇸 🇬🇧 🇯🇵 🇩🇪 🇫🇷") }
+        let html = tag("p") { WHATWG.HTML.Text("🇺🇸 🇬🇧 🇯🇵 🇩🇪 🇫🇷") }
         let rendered = try String(html)
         #expect(rendered.contains("🇺🇸"))
         #expect(rendered.contains("🇯🇵"))
@@ -160,7 +160,7 @@ struct `Unicode Tests` {
 
     @Test
     func `Mathematical symbols`() throws {
-        let html = tag("p") { HTML.Text("∑ ∏ ∫ ∂ ∆ √ ∞ ≠ ≈ ≤ ≥") }
+        let html = tag("p") { WHATWG.HTML.Text("∑ ∏ ∫ ∂ ∆ √ ∞ ≠ ≈ ≤ ≥") }
         let rendered = try String(html)
         #expect(rendered.contains("∑"))
         #expect(rendered.contains("∞"))
@@ -169,7 +169,7 @@ struct `Unicode Tests` {
 
     @Test
     func `Currency symbols`() throws {
-        let html = tag("p") { HTML.Text("$ € £ ¥ ₹ ₽ ฿ ₿") }
+        let html = tag("p") { WHATWG.HTML.Text("$ € £ ¥ ₹ ₽ ฿ ₿") }
         let rendered = try String(html)
         #expect(rendered.contains("€"))
         #expect(rendered.contains("£"))
@@ -178,7 +178,7 @@ struct `Unicode Tests` {
 
     @Test
     func `Arrows and symbols`() throws {
-        let html = tag("p") { HTML.Text("← → ↑ ↓ ↔ ⇒ ⇐ • ° © ® ™") }
+        let html = tag("p") { WHATWG.HTML.Text("← → ↑ ↓ ↔ ⇒ ⇐ • ° © ® ™") }
         let rendered = try String(html)
         #expect(rendered.contains("→"))
         #expect(rendered.contains("©"))
@@ -205,7 +205,7 @@ struct `Unicode Tests` {
     @Test
     func `Mixed scripts in single text`() throws {
         let html = tag("p") {
-            HTML.Text("Hello 你好 مرحبا Привет こんにちは")
+            WHATWG.HTML.Text("Hello 你好 مرحبا Привет こんにちは")
         }
         let rendered = try String(html)
         #expect(rendered.contains("Hello"))
@@ -218,9 +218,9 @@ struct `Unicode Tests` {
     @Test
     func `Multiple elements with different scripts`() throws {
         let html = tag("div") {
-            tag("p") { HTML.Text("English") }.attribute("lang", "en")
-            tag("p") { HTML.Text("日本語") }.attribute("lang", "ja")
-            tag("p") { HTML.Text("العربية") }.attribute("lang", "ar")
+            tag("p") { WHATWG.HTML.Text("English") }.attribute("lang", "en")
+            tag("p") { WHATWG.HTML.Text("日本語") }.attribute("lang", "ja")
+            tag("p") { WHATWG.HTML.Text("العربية") }.attribute("lang", "ar")
         }
         let rendered = try String(html)
         #expect(rendered.contains("English"))
@@ -231,14 +231,14 @@ struct `Unicode Tests` {
     @Test
     func `Combining characters`() throws {
 
-        let html = tag("p") { HTML.Text("cafe\u{0301}") }
+        let html = tag("p") { WHATWG.HTML.Text("cafe\u{0301}") }
         let rendered = try String(html)
         #expect(rendered.contains("é") || rendered.contains("e\u{0301}"))
     }
 
     @Test
     func `Zero-width characters`() throws {
-        let html = tag("p") { HTML.Text("zero\u{200B}width\u{200B}space") }
+        let html = tag("p") { WHATWG.HTML.Text("zero\u{200B}width\u{200B}space") }
         let rendered = try String(html)
 
         #expect(rendered.contains("\u{200B}"))
@@ -246,14 +246,14 @@ struct `Unicode Tests` {
 
     @Test
     func `Right-to-left override`() throws {
-        let html = tag("p") { HTML.Text("Hello \u{202E}dlroW") }
+        let html = tag("p") { WHATWG.HTML.Text("Hello \u{202E}dlroW") }
         let rendered = try String(html)
         #expect(rendered.contains("\u{202E}"))
     }
 
     @Test
     func `Byte order mark (BOM)`() throws {
-        let html = tag("p") { HTML.Text("\u{FEFF}Content with BOM") }
+        let html = tag("p") { WHATWG.HTML.Text("\u{FEFF}Content with BOM") }
         let rendered = try String(html)
 
         #expect(rendered.contains("Content with BOM"))
@@ -262,7 +262,7 @@ struct `Unicode Tests` {
     @Test
     func `NFC normalized content`() throws {
 
-        let html = tag("p") { HTML.Text("é") }
+        let html = tag("p") { WHATWG.HTML.Text("é") }
         let rendered = try String(html)
         #expect(rendered.contains("é"))
     }
@@ -270,7 +270,7 @@ struct `Unicode Tests` {
     @Test
     func `NFD normalized content`() throws {
 
-        let html = tag("p") { HTML.Text("e\u{0301}") }
+        let html = tag("p") { WHATWG.HTML.Text("e\u{0301}") }
         let rendered = try String(html)
         #expect(!rendered.isEmpty)
     }
@@ -281,7 +281,7 @@ struct `Unicode Tests` {
         for _ in 0..<100 {
             content += "Hello 你好 مرحبا Привет こんにちは 안녕하세요 "
         }
-        let html = tag("div") { HTML.Text(content) }
+        let html = tag("div") { WHATWG.HTML.Text(content) }
         let rendered = try String(html)
         #expect(rendered.contains("你好"))
         #expect(rendered.contains("こんにちは"))
@@ -294,12 +294,12 @@ extension `Snapshot Tests` {
         @Test
         func `Multilingual page snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("article") {
-                        tag("h1") { HTML.Text("Welcome 欢迎 مرحبا") }
-                        tag("p") { HTML.Text("This is English.") }
-                        tag("p") { HTML.Text("これは日本語です。") }
-                        tag("p") { HTML.Text("هذه اللغة العربية.") }
+                        tag("h1") { WHATWG.HTML.Text("Welcome 欢迎 مرحبا") }
+                        tag("p") { WHATWG.HTML.Text("This is English.") }
+                        tag("p") { WHATWG.HTML.Text("これは日本語です。") }
+                        tag("p") { WHATWG.HTML.Text("هذه اللغة العربية.") }
                     }
                 }
             } matches: {

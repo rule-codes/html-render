@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -12,7 +12,7 @@ struct `HTML.Context.Attributes Tests` {
 
 extension `HTML.Context.Attributes Tests`.Unit {
 
-    private func pairs(_ attributes: HTML.Context.Attributes) -> [String] {
+    private func pairs(_ attributes: WHATWG.HTML.Context.Attributes) -> [String] {
         var pairs: [String] = []
         attributes.forEach { name, value in pairs.append("\(name)=\(value)") }
         return pairs
@@ -20,7 +20,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `a new list is empty`() {
-        let attributes = HTML.Context.Attributes()
+        let attributes = WHATWG.HTML.Context.Attributes()
 
         #expect(attributes.isEmpty)
         #expect(attributes.count == 0)
@@ -30,7 +30,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `attributes come back in the order they were first set`() {
-        var attributes = HTML.Context.Attributes()
+        var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
         attributes["class"] = "row"
         attributes["id"] = "first"
@@ -42,7 +42,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `a value is found by its name`() {
-        var attributes = HTML.Context.Attributes()
+        var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
         attributes["class"] = "row"
 
@@ -53,7 +53,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `setting a name again replaces its value and keeps its place`() {
-        var attributes = HTML.Context.Attributes()
+        var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
         attributes["class"] = "row"
         attributes["href"] = "/b"
@@ -64,7 +64,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `setting nil removes the attribute and keeps the others in order`() {
-        var attributes = HTML.Context.Attributes()
+        var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
         attributes["class"] = "row"
         attributes["id"] = "first"
@@ -76,7 +76,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `setting nil for a name that is absent changes nothing`() {
-        var attributes = HTML.Context.Attributes()
+        var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
         attributes["class"] = nil
 
@@ -85,7 +85,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `removing all leaves an empty list`() {
-        var attributes = HTML.Context.Attributes()
+        var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
         attributes["class"] = "row"
         attributes.removeAll()
@@ -96,7 +96,7 @@ extension `HTML.Context.Attributes Tests`.Unit {
 
     @Test
     func `a copy does not change with the original`() {
-        var original = HTML.Context.Attributes()
+        var original = WHATWG.HTML.Context.Attributes()
         original["href"] = "/a"
         let copy = original
         original["href"] = "/b"
@@ -111,7 +111,7 @@ extension `HTML.Context.Attributes Tests`.Integration {
 
     @Test
     func `an element writes its attributes in the order they were first set`() throws {
-        let html = tag("a") { HTML.Text("x") }
+        let html = tag("a") { WHATWG.HTML.Text("x") }
             .attribute("href", "/a")
             .attribute("class", "row")
             .attribute("href", "/b")
@@ -122,7 +122,7 @@ extension `HTML.Context.Attributes Tests`.Integration {
 
     @Test
     func `an attribute set to nil is not written`() throws {
-        let html = tag("a") { HTML.Text("x") }
+        let html = tag("a") { WHATWG.HTML.Text("x") }
             .attribute("href", "/a")
             .attribute("class", "row")
             .attribute("href", nil)
@@ -133,8 +133,8 @@ extension `HTML.Context.Attributes Tests`.Integration {
     @Test
     func `a child does not inherit its parent's attributes`() throws {
         let html = tag("ul") {
-            tag("li") { HTML.Text("x") }
-            tag("li") { HTML.Text("y") }.attribute("class", "last")
+            tag("li") { WHATWG.HTML.Text("x") }
+            tag("li") { WHATWG.HTML.Text("y") }.attribute("class", "last")
         }
         .attribute("class", "list")
 
@@ -143,21 +143,21 @@ extension `HTML.Context.Attributes Tests`.Integration {
 
     @Test
     func `text escapes ampersand and angle brackets and leaves quotes alone`() throws {
-        let html = tag("b") { HTML.Text("a&b<c>d\"e'f") }
+        let html = tag("b") { WHATWG.HTML.Text("a&b<c>d\"e'f") }
 
         #expect(try String(html) == "<b>a&amp;b&lt;c&gt;d\"e'f</b>")
     }
 
     @Test
     func `text made only of escaped bytes is written as entities`() throws {
-        let html = tag("b") { HTML.Text("<&&>") }
+        let html = tag("b") { WHATWG.HTML.Text("<&&>") }
 
         #expect(try String(html) == "<b>&lt;&amp;&amp;&gt;</b>")
     }
 
     @Test
     func `text keeps what stands before the first and after the last escaped byte`() throws {
-        let html = tag("b") { HTML.Text("a long stretch of plain text < and another long stretch of plain text") }
+        let html = tag("b") { WHATWG.HTML.Text("a long stretch of plain text < and another long stretch of plain text") }
 
         #expect(
             try String(html)
@@ -167,14 +167,14 @@ extension `HTML.Context.Attributes Tests`.Integration {
 
     @Test
     func `empty text writes nothing`() throws {
-        let html = tag("b") { HTML.Text("") }
+        let html = tag("b") { WHATWG.HTML.Text("") }
 
         #expect(try String(html) == "<b></b>")
     }
 
     @Test
     func `text beyond ASCII is written byte for byte`() throws {
-        let html = tag("b") { HTML.Text("café <über> 法律 & 🇳🇱") }
+        let html = tag("b") { WHATWG.HTML.Text("café <über> 法律 & 🇳🇱") }
 
         #expect(try String(html) == "<b>café &lt;über&gt; 法律 &amp; 🇳🇱</b>")
     }

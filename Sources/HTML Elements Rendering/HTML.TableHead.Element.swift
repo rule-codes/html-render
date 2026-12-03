@@ -1,10 +1,10 @@
 import HTML_Attributes_Rendering
-import HTML_Standard_Elements
+import WHATWG_HTML_Elements
 
-extension HTML.TableHead.Element {
-    public func callAsFunction<Content: HTML.View>(
-        @HTML.Builder _ content: () -> Content
-    ) -> HTML.Tag.Element<Content> {
-        HTML.Tag.Element(for: Self.self) { content() }
+extension WHATWG.HTML.TableHead.Element {
+    public func callAsFunction<Content: WHATWG.HTML.View>(
+        @WHATWG.HTML.Builder _ content: () -> Content
+    ) -> WHATWG.HTML.Tag.Element<Content> {
+        WHATWG.HTML.Tag.Element(for: Self.self) { content() }
     }
 }

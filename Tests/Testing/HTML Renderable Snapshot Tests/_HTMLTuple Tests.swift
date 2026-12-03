@@ -12,15 +12,15 @@ extension `_HTMLTuple Tests` {
         @Test
         func `_Tuple renders multiple elements`() throws {
 
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 tag("h1") {
-                    HTML.Text("Title")
+                    WHATWG.HTML.Text("Title")
                 }
                 tag("p") {
-                    HTML.Text("Paragraph")
+                    WHATWG.HTML.Text("Paragraph")
                 }
                 tag("footer") {
-                    HTML.Text("Footer")
+                    WHATWG.HTML.Text("Footer")
                 }
             }
 
@@ -32,9 +32,9 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple with two elements`() throws {
-            let html = HTML.Group {
-                HTML.Text("First")
-                HTML.Text("Second")
+            let html = WHATWG.HTML.Group {
+                WHATWG.HTML.Text("First")
+                WHATWG.HTML.Text("Second")
             }
 
             let rendered = try String(html)
@@ -43,9 +43,9 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple with single element`() throws {
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 tag("div") {
-                    HTML.Text("Only one")
+                    WHATWG.HTML.Text("Only one")
                 }
             }
 
@@ -56,14 +56,14 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple isolates attributes between elements`() throws {
-            let html = HTML.Document {
+            let html = WHATWG.HTML.Document {
                 tag("div") {
-                    HTML.Text("First div")
+                    WHATWG.HTML.Text("First div")
                 }
                 .attribute("class", "first")
 
                 tag("div") {
-                    HTML.Text("Second div")
+                    WHATWG.HTML.Text("Second div")
                 }
                 .attribute("class", "second")
             }
@@ -82,20 +82,20 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple with nested groups`() throws {
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 tag("header") {
-                    HTML.Text("Header")
+                    WHATWG.HTML.Text("Header")
                 }
-                HTML.Group {
+                WHATWG.HTML.Group {
                     tag("main") {
-                        HTML.Text("Main content")
+                        WHATWG.HTML.Text("Main content")
                     }
                     tag("aside") {
-                        HTML.Text("Sidebar")
+                        WHATWG.HTML.Text("Sidebar")
                     }
                 }
                 tag("footer") {
-                    HTML.Text("Footer")
+                    WHATWG.HTML.Text("Footer")
                 }
             }
 
@@ -108,16 +108,16 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple with mixed content types`() throws {
-            let html = HTML.Group {
-                HTML.Text("Plain text")
+            let html = WHATWG.HTML.Group {
+                WHATWG.HTML.Text("Plain text")
                 tag("br")
-                HTML.Raw("<strong>Raw HTML</strong>")
+                WHATWG.HTML.Raw("<strong>Raw HTML</strong>")
                 tag("p") {
-                    HTML.Text("Paragraph")
+                    WHATWG.HTML.Text("Paragraph")
                 }
             }
 
-            let rendered = try String(HTML.Document { html })
+            let rendered = try String(WHATWG.HTML.Document { html })
             #expect(rendered.contains("Plain text"))
             #expect(rendered.contains("<br>"))
             #expect(rendered.contains("<strong>Raw HTML</strong>"))
@@ -126,18 +126,18 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple with void and regular elements`() throws {
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 tag("input")
                     .attribute("type", "text")
                 tag("label") {
-                    HTML.Text("Name")
+                    WHATWG.HTML.Text("Name")
                 }
                 tag("br")
                 tag("input")
                     .attribute("type", "submit")
             }
 
-            let rendered = try String(HTML.Document { html })
+            let rendered = try String(WHATWG.HTML.Document { html })
             #expect(rendered.contains("type=\"text\""))
             #expect(rendered.contains("<label>"))
             #expect(rendered.contains("<br>"))
@@ -146,14 +146,14 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple propagates styles correctly`() throws {
-            let html = HTML.Document {
+            let html = WHATWG.HTML.Document {
                 tag("div") {
-                    HTML.Text("First")
+                    WHATWG.HTML.Text("First")
                 }
                 .inlineStyle("color", "red")
 
                 tag("div") {
-                    HTML.Text("Second")
+                    WHATWG.HTML.Text("Second")
                 }
                 .inlineStyle("color", "blue")
             }
@@ -165,23 +165,23 @@ extension `_HTMLTuple Tests` {
 
         @Test
         func `_Tuple in document structure`() throws {
-            let document = HTML.Document {
+            let document = WHATWG.HTML.Document {
                 tag("header") {
                     tag("h1") {
-                        HTML.Text("Site Title")
+                        WHATWG.HTML.Text("Site Title")
                     }
                 }
                 tag("nav") {
-                    tag("a") { HTML.Text("Home") }.attribute("href", "/")
-                    tag("a") { HTML.Text("About") }.attribute("href", "/about")
+                    tag("a") { WHATWG.HTML.Text("Home") }.attribute("href", "/")
+                    tag("a") { WHATWG.HTML.Text("About") }.attribute("href", "/about")
                 }
                 tag("main") {
                     tag("article") {
-                        HTML.Text("Article content")
+                        WHATWG.HTML.Text("Article content")
                     }
                 }
                 tag("footer") {
-                    HTML.Text("© 2025")
+                    WHATWG.HTML.Text("© 2025")
                 }
             }
 
@@ -200,20 +200,20 @@ extension `Snapshot Tests` {
         @Test
         func `_Tuple page layout snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("header") {
                         tag("h1") {
-                            HTML.Text("My Website")
+                            WHATWG.HTML.Text("My Website")
                         }
                     }
                     tag("main") {
                         tag("p") {
-                            HTML.Text("Welcome to my site.")
+                            WHATWG.HTML.Text("Welcome to my site.")
                         }
                     }
                     tag("footer") {
                         tag("small") {
-                            HTML.Text("© 2025")
+                            WHATWG.HTML.Text("© 2025")
                         }
                     }
                 }

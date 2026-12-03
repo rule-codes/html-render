@@ -13,7 +13,7 @@ extension `[UInt8] Tests` {
         @Test
         func `[Byte] init from HTML`() throws {
             let html = tag("div") {
-                HTML.Text("Hello")
+                WHATWG.HTML.Text("Hello")
             }
             let bytes = [Byte](html)
             let string = String(decoding: bytes, as: UTF8.self)
@@ -24,20 +24,20 @@ extension `[UInt8] Tests` {
 
         @Test
         func `[Byte] init from empty HTML`() throws {
-            let html = HTML.Empty()
+            let html = WHATWG.HTML.Empty()
             let bytes = [Byte](html)
             #expect(bytes.isEmpty)
         }
 
         @Test
         func `[Byte] init from complex HTML`() throws {
-            let html = HTML.Group {
+            let html = WHATWG.HTML.Group {
                 tag("div") {
                     tag("h1") {
-                        HTML.Text("Title")
+                        WHATWG.HTML.Text("Title")
                     }
                     tag("p") {
-                        HTML.Text("Content with & special < chars >")
+                        WHATWG.HTML.Text("Content with & special < chars >")
                     }
                 }
             }
@@ -51,7 +51,7 @@ extension `[UInt8] Tests` {
         @Test
         func `[Byte] async init from HTML`() async {
             let html = tag("span") {
-                HTML.Text("Async content")
+                WHATWG.HTML.Text("Async content")
             }
             let bytes = await [Byte](html)
             let string = String(decoding: bytes, as: UTF8.self)
@@ -62,7 +62,7 @@ extension `[UInt8] Tests` {
         @Test
         func `[Byte] async init with configuration`() async {
             let html = tag("div") {
-                HTML.Text("Configured")
+                WHATWG.HTML.Text("Configured")
             }
             let bytes = await [Byte](html, configuration: .pretty)
             let string = String(decoding: bytes, as: UTF8.self)
@@ -71,9 +71,9 @@ extension `[UInt8] Tests` {
 
         @Test
         func `[Byte] async init from document`() async {
-            let document = HTML.Document {
+            let document = WHATWG.HTML.Document {
                 tag("p") {
-                    HTML.Text("Document content")
+                    WHATWG.HTML.Text("Document content")
                 }
             }
             let bytes = await [Byte](document)
@@ -120,7 +120,7 @@ extension `[UInt8] Tests` {
         @Test
         func `HTML asyncBytes method`() async {
             let html = tag("article") {
-                HTML.Text("Async bytes content")
+                WHATWG.HTML.Text("Async bytes content")
             }
             let bytes = await [Byte](html)
             let string = String(decoding: bytes, as: UTF8.self)
@@ -131,7 +131,7 @@ extension `[UInt8] Tests` {
         @Test
         func `HTML asyncBytes with configuration`() async {
             let html = tag("section") {
-                HTML.Text("Configured bytes")
+                WHATWG.HTML.Text("Configured bytes")
             }
             let bytes = await [Byte](html, configuration: .pretty)
             let string = String(decoding: bytes, as: UTF8.self)
@@ -146,13 +146,13 @@ extension `Snapshot Tests` {
         @Test
         func `[Byte] document rendering snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("main") {
                         tag("h1") {
-                            HTML.Text("Byte Array Test")
+                            WHATWG.HTML.Text("Byte Array Test")
                         }
                         tag("p") {
-                            HTML.Text("Testing [Byte] rendering path")
+                            WHATWG.HTML.Text("Testing [Byte] rendering path")
                         }
                     }
                 }

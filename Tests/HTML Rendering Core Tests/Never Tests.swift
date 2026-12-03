@@ -13,7 +13,7 @@ extension NeverHTMLTests.Unit {
 
     @Test
     func `conforms to HTML.View`() {
-        func acceptsHTML<T: HTML.View>(_ type: T.Type) -> Bool {
+        func acceptsHTML<T: WHATWG.HTML.View>(_ type: T.Type) -> Bool {
             return true
         }
 
@@ -22,7 +22,7 @@ extension NeverHTMLTests.Unit {
 
     @Test
     func `Never body allows custom rendering`() throws {
-        struct CustomHTML: HTML.View {
+        struct CustomHTML: WHATWG.HTML.View {
             typealias Body = Never
             var body: Never { fatalError("body should not be called") }
 
@@ -40,13 +40,13 @@ extension NeverHTMLTests.Unit {
 
     @Test
     func `enables compile-time safety`() {
-        func usesHTML<T: HTML.View>(_ html: T) -> String {
+        func usesHTML<T: WHATWG.HTML.View>(_ html: T) -> String {
             return String(describing: type(of: html))
         }
 
-        let text = HTML.Text("test")
-        let empty = HTML.Empty()
-        let raw = HTML.Raw("raw")
+        let text = WHATWG.HTML.Text("test")
+        let empty = WHATWG.HTML.Empty()
+        let raw = WHATWG.HTML.Raw("raw")
 
         #expect(usesHTML(text) == "Text")
         #expect(usesHTML(empty) == "Empty")
@@ -58,21 +58,21 @@ extension NeverHTMLTests.Integration {
 
     @Test
     func `HTML.Text body is Never`() throws {
-        let text = HTML.Text("Direct render")
+        let text = WHATWG.HTML.Text("Direct render")
         let rendered = try String(text)
         #expect(rendered == "Direct render")
     }
 
     @Test
     func `HTML.Empty body is Never`() throws {
-        let empty = HTML.Empty()
+        let empty = WHATWG.HTML.Empty()
         let rendered = try String(empty)
         #expect(rendered.isEmpty)
     }
 
     @Test
     func `HTML.Raw body is Never`() throws {
-        let raw = HTML.Raw("<b>Bold</b>")
+        let raw = WHATWG.HTML.Raw("<b>Bold</b>")
         let rendered = try String(raw)
         #expect(rendered == "<b>Bold</b>")
     }

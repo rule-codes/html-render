@@ -14,7 +14,7 @@ public import Renderer_Document
 public import Storage
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
     public struct Context: Sendable {
 
@@ -34,19 +34,19 @@ extension HTML {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     struct SavedState {
         let tag: String
         let isVoid: Bool
         let isBlock: Bool
         let isPreElement: Bool
-        let savedAttributes: HTML.Context.Attributes
+        let savedAttributes: WHATWG.HTML.Context.Attributes
         let savedIndentation: [Byte]
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     public init(_ configuration: Configuration = .current) {
         self.bytes = ContiguousArray<Byte>()
@@ -60,7 +60,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
     public mutating func text(_ content: borrowing String) {
         write(escaping: copy content, quotes: false)
     }
@@ -306,7 +306,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     mutating func writeOpeningTag(_ tag: String) {
         bytes.append(.ascii.lessThanSign)
@@ -338,7 +338,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     /// Appends a string's UTF-8 in one copy.
     mutating func write(utf8 string: String) {
@@ -387,7 +387,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     static func tagName(forBlock role: Renderer.Document.Semantic.Block?) -> String {
         switch role {
@@ -425,7 +425,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
     /// Sets an attribute. The class attribute is a set of names, so a value for it joins the names already there.
     public mutating func set(attribute name: String, _ value: String?) {
         guard let value else { return }
@@ -542,20 +542,20 @@ extension HTML.Context {
         selector: String?,
         pseudo: String?
     ) -> String? {
-        let style = HTML.Style.Rule(
+        let style = WHATWG.HTML.Style.Rule(
             declaration: declaration,
-            atRule: atRule.map { HTML.AtRule(rawValue: $0) },
-            selector: selector.map { HTML.Selector(rawValue: $0) },
-            pseudo: pseudo.map { HTML.Pseudo(rawValue: $0) }
+            atRule: atRule.map { WHATWG.HTML.AtRule(rawValue: $0) },
+            selector: selector.map { WHATWG.HTML.Selector(rawValue: $0) },
+            pseudo: pseudo.map { WHATWG.HTML.Pseudo(rawValue: $0) }
         )
         return pushStyle(style)
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     public mutating func pushStyle(
-        _ style: HTML.Style.Rule
+        _ style: WHATWG.HTML.Style.Rule
     ) -> String {
         if let existing = styles[style] {
             return existing
@@ -567,12 +567,12 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     public func stylesheetBytes(baseIndentation: [Byte] = []) -> ContiguousArray<Byte> {
 
-        var grouped: [HTML.AtRule?: [(style: HTML.Style.Rule, className: String)]] = [:]
-        var groupOrder: [HTML.AtRule?] = []
+        var grouped: [WHATWG.HTML.AtRule?: [(style: WHATWG.HTML.Style.Rule, className: String)]] = [:]
+        var groupOrder: [WHATWG.HTML.AtRule?] = []
         styles.forEach { style, className in
             if grouped[style.atRule] == nil {
                 groupOrder.append(style.atRule)
@@ -640,7 +640,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML {
+extension WHATWG.HTML {
     static let important: [Byte] = [
         .ascii.exclamationPoint,
         .ascii.i,
@@ -655,12 +655,12 @@ extension HTML {
     ]
 }
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     public typealias Styles = __DictionaryOrdered<
         Ownership.Shared<
-            Hash.Entry<HTML.Style.Rule, String>,
-            Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<HTML.Style.Rule, String>>>.Linear>
+            Hash.Entry<WHATWG.HTML.Style.Rule, String>,
+            Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<WHATWG.HTML.Style.Rule, String>>>.Linear>
         >
     >
 }

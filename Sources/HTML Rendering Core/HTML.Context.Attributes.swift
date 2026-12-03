@@ -1,6 +1,6 @@
 public import WHATWG_HTML_Shared
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     /// The attributes of one element, in the order they were first set.
     ///
@@ -16,7 +16,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context.Attributes {
+extension WHATWG.HTML.Context.Attributes {
 
     public var isEmpty: Bool { entries.isEmpty }
 

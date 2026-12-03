@@ -3,7 +3,7 @@ public import Byte
 import Renderer
 public import WHATWG_HTML_Shared
 
-extension HTML.Context {
+extension WHATWG.HTML.Context {
 
     public struct Configuration: Sendable {
 
@@ -29,7 +29,7 @@ extension HTML.Context {
     }
 }
 
-extension HTML.Context.Configuration {
+extension WHATWG.HTML.Context.Configuration {
 
     public static let `default` = Self(
         forceImportant: false,
@@ -60,10 +60,10 @@ extension HTML.Context.Configuration {
     )
 }
 
-extension HTML.Context.Configuration {
+extension WHATWG.HTML.Context.Configuration {
 
     @TaskLocal public static var current: Self = .default
 }
 
-extension HTML.Context.Configuration {
+extension WHATWG.HTML.Context.Configuration {
 }

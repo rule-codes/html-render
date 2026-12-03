@@ -11,18 +11,18 @@ extension `AtRule Media Tests` {
 
         @Test
         func `AtRule media basic creation`() throws {
-            let atRule = HTML.AtRule(rawValue: "screen and (max-width: 768px)")
+            let atRule = WHATWG.HTML.AtRule(rawValue: "screen and (max-width: 768px)")
 
             #expect(atRule.rawValue == "screen and (max-width: 768px)")
         }
 
         @Test
         func `AtRule media with different conditions`() throws {
-            let mobileQuery = HTML.AtRule(rawValue: "screen and (max-width: 480px)")
-            let tabletQuery = HTML.AtRule(
+            let mobileQuery = WHATWG.HTML.AtRule(rawValue: "screen and (max-width: 480px)")
+            let tabletQuery = WHATWG.HTML.AtRule(
                 rawValue: "screen and (min-width: 481px) and (max-width: 1024px)"
             )
-            let desktopQuery = HTML.AtRule(rawValue: "screen and (min-width: 1025px)")
+            let desktopQuery = WHATWG.HTML.AtRule(rawValue: "screen and (min-width: 1025px)")
 
             #expect(mobileQuery.rawValue.contains("max-width: 480px"))
             #expect(tabletQuery.rawValue.contains("min-width: 481px"))
@@ -31,15 +31,15 @@ extension `AtRule Media Tests` {
 
         @Test
         func `AtRule media with print media`() throws {
-            let printQuery = HTML.AtRule(rawValue: "print")
+            let printQuery = WHATWG.HTML.AtRule(rawValue: "print")
 
             #expect(printQuery.rawValue == "print")
         }
 
         @Test
         func `AtRule media with orientation`() throws {
-            let portraitQuery = HTML.AtRule(rawValue: "screen and (orientation: portrait)")
-            let landscapeQuery = HTML.AtRule(rawValue: "screen and (orientation: landscape)")
+            let portraitQuery = WHATWG.HTML.AtRule(rawValue: "screen and (orientation: portrait)")
+            let landscapeQuery = WHATWG.HTML.AtRule(rawValue: "screen and (orientation: landscape)")
 
             #expect(portraitQuery.rawValue.contains("portrait"))
             #expect(landscapeQuery.rawValue.contains("landscape"))
@@ -47,8 +47,8 @@ extension `AtRule Media Tests` {
 
         @Test
         func `AtRule media with device features`() throws {
-            let retinaQuery = HTML.AtRule(rawValue: "screen and (-webkit-min-device-pixel-ratio: 2)")
-            let hoverQuery = HTML.AtRule(rawValue: "screen and (hover: hover)")
+            let retinaQuery = WHATWG.HTML.AtRule(rawValue: "screen and (-webkit-min-device-pixel-ratio: 2)")
+            let hoverQuery = WHATWG.HTML.AtRule(rawValue: "screen and (hover: hover)")
 
             #expect(retinaQuery.rawValue.contains("device-pixel-ratio"))
             #expect(hoverQuery.rawValue.contains("hover: hover"))
@@ -56,9 +56,9 @@ extension `AtRule Media Tests` {
 
         @Test
         func `AtRule media equality`() throws {
-            let query1 = HTML.AtRule(rawValue: "screen and (max-width: 768px)")
-            let query2 = HTML.AtRule(rawValue: "screen and (max-width: 768px)")
-            let query3 = HTML.AtRule(rawValue: "screen and (max-width: 1024px)")
+            let query1 = WHATWG.HTML.AtRule(rawValue: "screen and (max-width: 768px)")
+            let query2 = WHATWG.HTML.AtRule(rawValue: "screen and (max-width: 768px)")
+            let query3 = WHATWG.HTML.AtRule(rawValue: "screen and (max-width: 1024px)")
 
             #expect(query1.rawValue == query2.rawValue)
             #expect(query1.rawValue != query3.rawValue)
@@ -72,19 +72,19 @@ extension `Snapshot Tests` {
         @Test
         func `AtRule media snapshot - mobile styles`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         "Mobile content"
                     }
                     .inlineStyle(
                         "color",
                         "blue",
-                        atRule: HTML.AtRule(rawValue: "@media (max-width: 768px)")
+                        atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 768px)")
                     )
                     .inlineStyle(
                         "font-size",
                         "14px",
-                        atRule: HTML.AtRule(rawValue: "@media (max-width: 768px)")
+                        atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 768px)")
                     )
                 }
             } matches: {
@@ -111,12 +111,12 @@ extension `Snapshot Tests` {
         @Test
         func `AtRule media snapshot - print styles`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         "Print content"
                     }
-                    .inlineStyle("display", "none", atRule: HTML.AtRule(rawValue: "@media print"))
-                    .inlineStyle("color", "black", atRule: HTML.AtRule(rawValue: "@media print"))
+                    .inlineStyle("display", "none", atRule: WHATWG.HTML.AtRule(rawValue: "@media print"))
+                    .inlineStyle("color", "black", atRule: WHATWG.HTML.AtRule(rawValue: "@media print"))
                 }
             } matches: {
                 """
@@ -142,35 +142,35 @@ extension `Snapshot Tests` {
         @Test
         func `AtRule media snapshot - mixed media queries`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("h1") { "Responsive Title" }
                             .inlineStyle(
                                 "font-size",
                                 "24px",
-                                atRule: HTML.AtRule(rawValue: "@media (min-width: 768px)")
+                                atRule: WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px)")
                             )
                             .inlineStyle(
                                 "font-size",
                                 "18px",
-                                atRule: HTML.AtRule(rawValue: "@media (max-width: 767px)")
+                                atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 767px)")
                             )
 
                         tag("p") { "This paragraph adapts to different screen sizes" }
                             .inlineStyle(
                                 "margin",
                                 "1rem",
-                                atRule: HTML.AtRule(rawValue: "@media (min-width: 768px)")
+                                atRule: WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px)")
                             )
                             .inlineStyle(
                                 "margin",
                                 "0.5rem",
-                                atRule: HTML.AtRule(rawValue: "@media (max-width: 767px)")
+                                atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 767px)")
                             )
                             .inlineStyle(
                                 "display",
                                 "none",
-                                atRule: HTML.AtRule(rawValue: "@media print")
+                                atRule: WHATWG.HTML.AtRule(rawValue: "@media print")
                             )
                     }
                 }
@@ -209,7 +209,7 @@ extension `Snapshot Tests` {
         @Test
         func `AtRule media snapshot - no media query`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         "Regular content without media queries"
                     }

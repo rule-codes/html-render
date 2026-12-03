@@ -9,11 +9,11 @@ struct `inlineStyle Tests` {
     @Test
     func `Basic inline style`() throws {
         let styledElement = tag("div") {
-            HTML.Text("styled content")
+            WHATWG.HTML.Text("styled content")
         }
         .inlineStyle("color", "red")
 
-        let rendered = try String(HTML.Document { styledElement })
+        let rendered = try String(WHATWG.HTML.Document { styledElement })
         #expect(rendered.contains("color:red"))
         #expect(rendered.contains("styled content"))
     }
@@ -21,13 +21,13 @@ struct `inlineStyle Tests` {
     @Test
     func `Multiple inline styles`() throws {
         let styledElement = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
         .inlineStyle("color", "red")
         .inlineStyle("background-color", "blue")
         .inlineStyle("font-size", "16px")
 
-        let rendered = try String(HTML.Document { styledElement })
+        let rendered = try String(WHATWG.HTML.Document { styledElement })
         #expect(rendered.contains("color:red"))
         #expect(rendered.contains("background-color:blue"))
         #expect(rendered.contains("font-size:16px"))
@@ -36,12 +36,12 @@ struct `inlineStyle Tests` {
     @Test
     func `Style chaining`() throws {
         let styledElement = tag("p") {
-            HTML.Text("paragraph")
+            WHATWG.HTML.Text("paragraph")
         }
         .inlineStyle("margin", "10px")
         .inlineStyle("padding", "5px")
 
-        let rendered = try String(HTML.Document { styledElement })
+        let rendered = try String(WHATWG.HTML.Document { styledElement })
         #expect(rendered.contains("margin:10px"))
         #expect(rendered.contains("padding:5px"))
     }
@@ -49,12 +49,12 @@ struct `inlineStyle Tests` {
     @Test
     func `Style with attributes`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
         .attribute("class", "test-class")
         .inlineStyle("display", "flex")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("class=\"test-class\""))
         #expect(rendered.contains("display:flex"))
     }
@@ -62,11 +62,11 @@ struct `inlineStyle Tests` {
     @Test
     func `Empty style value`() throws {
         let styledElement = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
         .inlineStyle("color", "")
 
-        let rendered = try String(HTML.Document { styledElement })
+        let rendered = try String(WHATWG.HTML.Document { styledElement })
 
         #expect(rendered.contains("content"))
     }
@@ -78,9 +78,9 @@ extension `Snapshot Tests` {
         @Test
         func `Basic inline style snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
-                        HTML.Text("Styled content")
+                        WHATWG.HTML.Text("Styled content")
                     }
                     .inlineStyle("color", "red")
                     .inlineStyle("font-size", "18px")
@@ -107,16 +107,16 @@ extension `Snapshot Tests` {
         @Test
         func `Complex styling snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("h1") {
-                            HTML.Text("Welcome")
+                            WHATWG.HTML.Text("Welcome")
                         }
                         .inlineStyle("color", "navy")
                         .inlineStyle("font-family", "Arial, sans-serif")
 
                         tag("p") {
-                            HTML.Text("This paragraph has styling.")
+                            WHATWG.HTML.Text("This paragraph has styling.")
                         }
                         .inlineStyle("color", "#333")
                         .inlineStyle("padding", "10px")
@@ -153,10 +153,10 @@ extension `Snapshot Tests` {
         @Test
         func `Style with attributes snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("a") {
-                            HTML.Text("Styled link")
+                            WHATWG.HTML.Text("Styled link")
                         }
                         .attribute("href", "https://example.com")
                         .inlineStyle("color", "#007bff")

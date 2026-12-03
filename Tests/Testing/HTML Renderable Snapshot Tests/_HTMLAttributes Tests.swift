@@ -9,10 +9,10 @@ struct `_HTMLAttributes Tests` {
     @Test
     func `Single attribute`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }.attribute("class", "test-class")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("class=\"test-class\""))
         #expect(rendered.contains("content"))
     }
@@ -20,12 +20,12 @@ struct `_HTMLAttributes Tests` {
     @Test
     func `Multiple attributes`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
         .attribute("class", "test-class")
         .attribute("id", "test-id")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("class=\"test-class\""))
         #expect(rendered.contains("id=\"test-id\""))
     }
@@ -33,17 +33,17 @@ struct `_HTMLAttributes Tests` {
     @Test
     func `Nil attribute value omits attribute`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }.attribute("class", nil)
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(!rendered.contains("class="))
     }
 
     @Test
     func `Empty string attribute value`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }.attribute("hidden", "")
 
         let rendered = try String(element)
@@ -58,7 +58,7 @@ struct `_HTMLAttributes Tests` {
             .attribute("placeholder", "Enter username")
             .attribute("required", "")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
 
         print("rendered", rendered)
         #expect(rendered.contains("type=\"text\""))
@@ -75,11 +75,11 @@ extension `Snapshot Tests` {
         @Test
         func `Form with various attributes snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("form") {
                         tag("div") {
                             tag("label") {
-                                HTML.Text("Name:")
+                                WHATWG.HTML.Text("Name:")
                             }
                             .attribute("for", "name")
 
@@ -94,7 +94,7 @@ extension `Snapshot Tests` {
 
                         tag("div") {
                             tag("label") {
-                                HTML.Text("Email:")
+                                WHATWG.HTML.Text("Email:")
                             }
                             .attribute("for", "email")
 
@@ -108,7 +108,7 @@ extension `Snapshot Tests` {
                         .attribute("class", "form-group")
 
                         tag("button") {
-                            HTML.Text("Submit")
+                            WHATWG.HTML.Text("Submit")
                         }
                         .attribute("type", "submit")
                         .attribute("class", "btn-primary")
@@ -138,7 +138,7 @@ extension `Snapshot Tests` {
         @Test
         func `Media attributes snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("img")
                             .attribute("src", "/images/hero.jpg")
@@ -151,7 +151,7 @@ extension `Snapshot Tests` {
                             tag("source")
                                 .attribute("src", "/videos/demo.mp4")
                                 .attribute("type", "video/mp4")
-                            HTML.Text("Your browser does not support the video tag.")
+                            WHATWG.HTML.Text("Your browser does not support the video tag.")
                         }
                         .attribute("controls", "")
                         .attribute("width", "640")

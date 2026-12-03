@@ -1,6 +1,6 @@
 import Byte
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -15,19 +15,19 @@ struct `Async Tests` {
 extension `Async Tests`.Unit {
     @Test
     func `async and sync rendering produce same output`() async throws {
-        struct TestHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct TestHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    tag("h1") { HTML.Text("Header1") }
-                    tag("p") { HTML.Text("Content") }
+                    tag("h1") { WHATWG.HTML.Text("Header1") }
+                    tag("p") { WHATWG.HTML.Text("Content") }
                 }
             }
         }
 
-        let html = HTML.Document {
+        let html = WHATWG.HTML.Document {
             TestHTML()
         } head: {
-            tag("title") { HTML.Text("Title") }
+            tag("title") { WHATWG.HTML.Text("Title") }
         }
         let syncResult = {
             String(decoding: [Byte](html, configuration: .pretty), as: UTF8.self)
@@ -40,7 +40,7 @@ extension `Async Tests`.Unit {
 
     @Test
     func `async bytes matches sync bytes`() async {
-        let html = tag("p") { HTML.Text("Test content") }
+        let html = tag("p") { WHATWG.HTML.Text("Test content") }
         let syncBytes = { [Byte](html) }()
         let asyncBytes = await [Byte](html)
 
@@ -49,11 +49,11 @@ extension `Async Tests`.Unit {
 
     @Test
     func `sync rendering produces complete content`() {
-        struct TestHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct TestHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("ul") {
                     for i in 1...5 {
-                        tag("li") { HTML.Text("Item \(i)") }
+                        tag("li") { WHATWG.HTML.Text("Item \(i)") }
                     }
                 }
             }
@@ -70,10 +70,10 @@ extension `Async Tests`.Unit {
 
     @Test
     func `async rendering preserves styles`() async {
-        struct StyledHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct StyledHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
-                    HTML.Text("Styled")
+                    WHATWG.HTML.Text("Styled")
                 }
                 .inlineStyle("color", "red")
                 .inlineStyle("font-size", "16px")
@@ -89,10 +89,10 @@ extension `Async Tests`.Unit {
 
     @Test
     func `async rendering preserves attributes`() async {
-        struct AttributedHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct AttributedHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("a") {
-                    HTML.Text("Link")
+                    WHATWG.HTML.Text("Link")
                 }
                 .attribute("href", "https://example.com")
                 .attribute("class", "link")
@@ -108,10 +108,10 @@ extension `Async Tests`.Unit {
 
     @Test
     func `multiple sequential async operations`() async throws {
-        struct TestHTML: HTML.View, Sendable {
+        struct TestHTML: WHATWG.HTML.View, Sendable {
             let id: Int
-            var body: some HTML.View {
-                tag("div") { HTML.Text("ID: \(id)") }
+            var body: some WHATWG.HTML.View {
+                tag("div") { WHATWG.HTML.Text("ID: \(id)") }
             }
         }
 
@@ -126,9 +126,9 @@ extension `Async Tests`.Unit {
 extension `Async Tests`.`Edge Case` {
     @Test
     func `async with empty content`() async {
-        struct EmptyHTML: HTML.View, Sendable {
-            var body: some HTML.View {
-                HTML.Empty()
+        struct EmptyHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Empty()
             }
         }
 
@@ -145,9 +145,9 @@ extension `Async Tests`.Integration {
         let results = await withTaskGroup(of: String.self) { group in
             for i in 0..<10 {
                 group.addTask {
-                    let html = HTML.Document {
+                    let html = WHATWG.HTML.Document {
                         tag("div") {
-                            HTML.Text("Item \(i)")
+                            WHATWG.HTML.Text("Item \(i)")
                         }
                         .inlineStyle("order", "\(i)")
                     }
@@ -172,13 +172,13 @@ extension `Async Tests`.Integration {
     func `TaskLocal configuration isolation`() async {
         let results = await withTaskGroup(of: Bool.self) { group in
             group.addTask {
-                HTML.Context.Configuration.$current.withValue(.email) {
-                    HTML.Context.Configuration.current.forceImportant
+                WHATWG.HTML.Context.Configuration.$current.withValue(.email) {
+                    WHATWG.HTML.Context.Configuration.current.forceImportant
                 }
             }
             group.addTask {
-                HTML.Context.Configuration.$current.withValue(.default) {
-                    HTML.Context.Configuration.current.forceImportant
+                WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
+                    WHATWG.HTML.Context.Configuration.current.forceImportant
                 }
             }
 
@@ -195,16 +195,16 @@ extension `Async Tests`.Integration {
 
     @Test
     func `document sync rendering includes all parts`() {
-        struct StyledMainHTML: HTML.View, Sendable {
-            var body: some HTML.View {
+        struct StyledMainHTML: WHATWG.HTML.View, Sendable {
+            var body: some WHATWG.HTML.View {
                 tag("main") {
-                    HTML.Text("Body content")
+                    WHATWG.HTML.Text("Body content")
                 }
                 .inlineStyle("color", "blue")
             }
         }
 
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             StyledMainHTML()
         }
 
@@ -220,7 +220,7 @@ extension `Async Tests`.Integration {
     @Test
     func `parallel async rendering`() async {
         let htmls = (1...10).map { i in
-            tag("p") { HTML.Text("Parallel \(i)") }
+            tag("p") { WHATWG.HTML.Text("Parallel \(i)") }
         }
 
         await withTaskGroup(of: (Int, String).self) { group in

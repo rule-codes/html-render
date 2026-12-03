@@ -1,7 +1,7 @@
 import ASCII
 import Byte
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Renderer
 import Testing
 
@@ -19,10 +19,10 @@ extension `Rendering Tests`.Unit {
     @Test
     func `basic rendering`() throws {
         let element = tag("div") {
-            HTML.Text("test content")
+            WHATWG.HTML.Text("test content")
         }
 
-        try HTML.Context.Configuration.$current.withValue(.default) {
+        try WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
             let rendered = try String(element)
 
             #expect(rendered.contains("<div>"))
@@ -34,10 +34,10 @@ extension `Rendering Tests`.Unit {
     @Test
     func `rendering with pretty configuration`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
 
-        try HTML.Context.Configuration.$current.withValue(.pretty) {
+        try WHATWG.HTML.Context.Configuration.$current.withValue(.pretty) {
             let rendered = try String(element)
 
             #expect(!rendered.isEmpty)
@@ -48,9 +48,9 @@ extension `Rendering Tests`.Unit {
 
     @Test
     func `rendering configuration options`() throws {
-        let defaultConfig = HTML.Context.Configuration.default
-        let prettyConfig = HTML.Context.Configuration.pretty
-        let emailConfig = HTML.Context.Configuration.email
+        let defaultConfig = WHATWG.HTML.Context.Configuration.default
+        let prettyConfig = WHATWG.HTML.Context.Configuration.pretty
+        let emailConfig = WHATWG.HTML.Context.Configuration.email
 
         #expect(defaultConfig.indentation == [])
         #expect(defaultConfig.newline == [])
@@ -65,9 +65,9 @@ extension `Rendering Tests`.Unit {
 
     @Test
     func `stylesheet generation via context`() throws {
-        var context = HTML.Context(.pretty)
+        var context = WHATWG.HTML.Context(.pretty)
 
-        let style = HTML.Style.Rule(declaration: "color:red;font-size:16px")
+        let style = WHATWG.HTML.Style.Rule(declaration: "color:red;font-size:16px")
         _ = context.pushStyle(style)
 
         let stylesheet = context.stylesheet
@@ -77,7 +77,7 @@ extension `Rendering Tests`.Unit {
 
     @Test
     func `stylesheet emits at-rule groups in first-registration order`() {
-        func registerAll(into context: inout HTML.Context) {
+        func registerAll(into context: inout WHATWG.HTML.Context) {
             _ = context.register(style: "color:#000", atRule: nil, selector: nil, pseudo: nil)
             _ = context.register(
                 style: "color:#fff",
@@ -117,7 +117,7 @@ extension `Rendering Tests`.Unit {
             )
         }
 
-        var context = HTML.Context()
+        var context = WHATWG.HTML.Context()
         registerAll(into: &context)
         let sheet = context.stylesheet
 
@@ -148,7 +148,7 @@ extension `Rendering Tests`.Unit {
     @Test
     func `repeated stylesheet renders are byte-identical across 200 iterations`() {
         func renderOnce() -> String {
-            var context = HTML.Context()
+            var context = WHATWG.HTML.Context()
             _ = context.register(style: "color:#000", atRule: nil, selector: nil, pseudo: nil)
             _ = context.register(
                 style: "color:#fff",
@@ -204,9 +204,9 @@ extension `Rendering Tests`.`Edge Case` {
 
     @Test
     func `empty content rendering`() throws {
-        let empty = HTML.Empty()
+        let empty = WHATWG.HTML.Empty()
 
-        try HTML.Context.Configuration.$current.withValue(.default) {
+        try WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
             let rendered = try String(empty)
 
             #expect(rendered.isEmpty)
@@ -220,11 +220,11 @@ extension `Rendering Tests`.Integration {
     func `nested elements rendering`() throws {
         let element = tag("div") {
             tag("p") {
-                HTML.Text("nested content")
+                WHATWG.HTML.Text("nested content")
             }
         }
 
-        try HTML.Context.Configuration.$current.withValue(.default) {
+        try WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
             let bytes = ContiguousArray<Byte>(element)
             let rendered = try #require(String(validating: bytes, as: UTF8.self))
 
@@ -238,17 +238,17 @@ extension `Rendering Tests`.Integration {
 
     @Test
     func `document rendering`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("h1") {
-                HTML.Text("Hello World")
+                WHATWG.HTML.Text("Hello World")
             }
         } head: {
             tag("title") {
-                HTML.Text("Test")
+                WHATWG.HTML.Text("Test")
             }
         }
 
-        try HTML.Context.Configuration.$current.withValue(.default) {
+        try WHATWG.HTML.Context.Configuration.$current.withValue(.default) {
             let rendered = try String(document)
 
             #expect(rendered.contains("<!doctype html>"))

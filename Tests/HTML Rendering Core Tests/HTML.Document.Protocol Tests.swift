@@ -11,17 +11,17 @@ struct `HTML.__DocumentProtocol._render Tests` {
 
     @Test
     func `_render emits head children before body children`() {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("BODY_MARKER")
+                WHATWG.HTML.Text("BODY_MARKER")
             }
         } head: {
             tag("title") {
-                HTML.Text("HEAD_MARKER")
+                WHATWG.HTML.Text("HEAD_MARKER")
             }
         }
 
-        let state = Ownership.Mutable(HTML.Context(.default))
+        let state = Ownership.Mutable(WHATWG.HTML.Context(.default))
         var renderCtx = Renderer.Document.Context.html(state: state)
         renderCtx.render(document)
 
@@ -42,14 +42,14 @@ extension `HTML.__DocumentProtocol._render Tests` {
 
     @Test
     func `styles registered while rendering the head are written to the stylesheet`() throws {
-        let document = HTML.Document {
+        let document = WHATWG.HTML.Document {
             tag("div") {
-                HTML.Text("BODY_MARKER")
+                WHATWG.HTML.Text("BODY_MARKER")
             }
             .inlineStyle("color", "red")
         } head: {
             tag("title") {
-                HTML.Text("HEAD_MARKER")
+                WHATWG.HTML.Text("HEAD_MARKER")
             }
             .inlineStyle("color", "blue")
         }

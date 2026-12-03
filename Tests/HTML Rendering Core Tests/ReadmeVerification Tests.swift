@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -27,8 +27,8 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Unit {
 
     @Test
     func `String rendering`() throws {
-        struct Simple: HTML.View {
-            var body: some HTML.View {
+        struct Simple: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("span") { "Test" }
             }
         }
@@ -39,8 +39,8 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Unit {
 
     @Test
     func `bytes rendering`() {
-        struct Simple: HTML.View {
-            var body: some HTML.View {
+        struct Simple: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("span") { "Test" }
             }
         }
@@ -75,9 +75,9 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Unit {
 
     @Test
     func `string interpolation in HTML content`() throws {
-        struct Interpolated: HTML.View {
+        struct Interpolated: WHATWG.HTML.View {
             let value: String
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("p") { "Value: \(value)" }
             }
         }
@@ -88,8 +88,8 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Unit {
 
     @Test
     func `HTML protocol conformance`() throws {
-        struct CustomComponent: HTML.View {
-            var body: some HTML.View {
+        struct CustomComponent: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("div") { "Content" }
             }
         }
@@ -106,9 +106,9 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Integration {
 
     @Test
     func `basic usage - Greeting component`() throws {
-        struct Greeting: HTML.View {
+        struct Greeting: WHATWG.HTML.View {
             let name: String
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("h1") { "Hello, \(name)!" }
             }
         }
@@ -124,8 +124,8 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Integration {
 
     @Test
     func `Swift-HTML integration - PointFreeHTML APIs`() throws {
-        struct StyledComponent: HTML.View {
-            var body: some HTML.View {
+        struct StyledComponent: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
                     tag("a") { "Styled Heading" }
                         .attribute("href", "#")
@@ -147,9 +147,9 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Integration {
     func `server integration - Greeting route logic`() throws {
         let name = "TestUser"
 
-        struct Greeting: HTML.View {
+        struct Greeting: WHATWG.HTML.View {
             let name: String
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("h1") { "Hello, \(name)!" }
             }
         }
@@ -162,8 +162,8 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Integration {
 
     @Test
     func `HTMLBuilder result builder`() throws {
-        struct MultiElement: HTML.View {
-            var body: some HTML.View {
+        struct MultiElement: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
                     tag("h1") { "Title" }
                     tag("p") { "Paragraph" }
@@ -180,14 +180,14 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Integration {
 
     @Test
     func `nested components`() throws {
-        struct Inner: HTML.View {
-            var body: some HTML.View {
+        struct Inner: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("span") { "Inner" }
             }
         }
 
-        struct Outer: HTML.View {
-            var body: some HTML.View {
+        struct Outer: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
                 tag("div") {
                     Inner()
                 }

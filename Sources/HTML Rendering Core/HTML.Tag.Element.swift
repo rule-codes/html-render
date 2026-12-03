@@ -3,7 +3,7 @@ public import Renderer
 public import Renderer_Document
 public import WHATWG_HTML_Shared
 
-extension HTML.Tag {
+extension WHATWG.HTML.Tag {
 
     public struct Element<Content> {
 
@@ -19,7 +19,7 @@ extension HTML.Tag {
     }
 }
 
-extension HTML.Tag.Element where Content: HTML.View {
+extension WHATWG.HTML.Tag.Element where Content: WHATWG.HTML.View {
 
     private static func elementType(for tag: String) -> (any WHATWG.HTML.Element.Type)? {
         switch tag {
@@ -164,9 +164,9 @@ extension HTML.Tag.Element where Content: HTML.View {
         }
     }
 
-    public init<Tag: HTML.Element>(
+    public init<Tag: WHATWG.HTML.Element>(
         for tagType: Tag.Type,
-        @HTML.Builder content: () -> Content? = { Never?.none }
+        @WHATWG.HTML.Builder content: () -> Content? = { Never?.none }
     ) {
         self.tagName = Tag.tag
         self.isBlock = !Tag.categories.contains(.phrasing)
@@ -177,7 +177,7 @@ extension HTML.Tag.Element where Content: HTML.View {
 
     public init(
         tag: String,
-        @HTML.Builder content: () -> Content? = { Never?.none }
+        @WHATWG.HTML.Builder content: () -> Content? = { Never?.none }
     ) {
         if let elementType = Self.elementType(for: tag) {
             self.isBlock = !elementType.categories.contains(
@@ -194,7 +194,7 @@ extension HTML.Tag.Element where Content: HTML.View {
     }
 }
 
-extension HTML.Tag.Element: Renderer.Document.View where Content: HTML.View {
+extension WHATWG.HTML.Tag.Element: Renderer.Document.View where Content: WHATWG.HTML.View {
     public typealias Body = Never
     public var body: Never { Self.unrendered }
 
@@ -218,6 +218,6 @@ extension HTML.Tag.Element: Renderer.Document.View where Content: HTML.View {
     }
 }
 
-extension HTML.Tag.Element: HTML.View where Content: HTML.View {}
+extension WHATWG.HTML.Tag.Element: WHATWG.HTML.View where Content: WHATWG.HTML.View {}
 
-extension HTML.Tag.Element: Sendable where Content: Sendable {}
+extension WHATWG.HTML.Tag.Element: Sendable where Content: Sendable {}

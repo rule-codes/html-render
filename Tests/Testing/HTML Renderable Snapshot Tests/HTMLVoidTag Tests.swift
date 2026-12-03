@@ -37,7 +37,7 @@ struct `HTMLVoidTag Tests` {
             .attribute("src", "/image.jpg")
             .attribute("alt", "Description")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<img"))
         #expect(rendered.contains("src=\"/image.jpg\""))
         #expect(rendered.contains("alt=\"Description\""))
@@ -53,7 +53,7 @@ struct `HTMLVoidTag Tests` {
             .attribute("name", "username")
             .attribute("placeholder", "Enter username")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<input"))
         #expect(rendered.contains("type=\"text\""))
         #expect(rendered.contains("name=\"username\""))
@@ -66,7 +66,7 @@ struct `HTMLVoidTag Tests` {
             meta
             .attribute("charset", "utf-8")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<meta"))
         #expect(rendered.contains("charset=\"utf-8\""))
     }
@@ -79,7 +79,7 @@ struct `HTMLVoidTag Tests` {
             .attribute("rel", "stylesheet")
             .attribute("href", "/styles.css")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<link"))
         #expect(rendered.contains("rel=\"stylesheet\""))
         #expect(rendered.contains("href=\"/styles.css\""))
@@ -96,7 +96,7 @@ struct `HTMLVoidTag Tests` {
             .attribute("required", "")
             .attribute("placeholder", "your@email.com")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("type=\"email\""))
         #expect(rendered.contains("name=\"email\""))
         #expect(rendered.contains("id=\"email-field\""))
@@ -110,16 +110,16 @@ struct `HTMLVoidTag Tests` {
         let br = tag("br")
 
         let html = tag("form") {
-            tag("label") { HTML.Text("Name:") }
+            tag("label") { WHATWG.HTML.Text("Name:") }
             br
             input.attribute("type", "text").attribute("name", "name")
             br
-            tag("label") { HTML.Text("Email:") }
+            tag("label") { WHATWG.HTML.Text("Email:") }
             br
             input.attribute("type", "email").attribute("name", "email")
         }
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<form>"))
         #expect(rendered.contains("<br>"))
         #expect(rendered.contains("<input"))
@@ -130,8 +130,8 @@ struct `HTMLVoidTag Tests` {
         let meta = tag("meta")
         let link = tag("link")
 
-        let document = HTML.Document {
-            HTML.Empty()
+        let document = WHATWG.HTML.Document {
+            WHATWG.HTML.Empty()
         } head: {
             meta.attribute("charset", "utf-8")
             meta.attribute("name", "viewport").attribute("content", "width=device-width")
@@ -154,18 +154,18 @@ extension `Snapshot Tests` {
             let br = tag("br")
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("form") {
                         tag("fieldset") {
-                            tag("legend") { HTML.Text("Contact Form") }
-                            tag("label") { HTML.Text("Name:") }
+                            tag("legend") { WHATWG.HTML.Text("Contact Form") }
+                            tag("label") { WHATWG.HTML.Text("Name:") }
                             br
                             input
                                 .attribute("type", "text")
                                 .attribute("name", "name")
                             br
                             br
-                            tag("label") { HTML.Text("Email:") }
+                            tag("label") { WHATWG.HTML.Text("Email:") }
                             br
                             input
                                 .attribute("type", "email")

@@ -1,4 +1,4 @@
 public import Renderer
 public import WHATWG_HTML_Shared
 
-extension Optional: HTML.View where Wrapped: HTML.View {}
+extension Optional: WHATWG.HTML.View where Wrapped: WHATWG.HTML.View {}

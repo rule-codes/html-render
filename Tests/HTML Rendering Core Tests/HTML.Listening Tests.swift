@@ -1,5 +1,5 @@
 import HTML_Rendering
-import HTML_Standard
+import WHATWG_HTML
 import Optic
 import Renderer
 import Renderer_Document
@@ -19,13 +19,13 @@ extension `HTML.Listening Tests`.`Listeners and bindings add nothing to the serv
 
     @Test
     func `on renders nothing on the server`() throws {
-        let view = tag("button") { HTML.Text("Increment") }.on(.click) {}
+        let view = tag("button") { WHATWG.HTML.Text("Increment") }.on(.click) {}
         #expect(try String(view) == "<button>Increment</button>")
     }
 
     @Test
     func `on keeps attributes set around it`() throws {
-        let view = tag("button") { HTML.Text("Go") }.on(.click) {}.attribute("id", "go")
+        let view = tag("button") { WHATWG.HTML.Text("Go") }.on(.click) {}.attribute("id", "go")
         #expect(try String(view) == #"<button id="go">Go</button>"#)
     }
 
@@ -57,8 +57,8 @@ extension `HTML.Listening Tests`.`Listeners and bindings add nothing to the serv
     @Test
     func `ForEach renders each row in order`() throws {
         let view = tag("ul") {
-            HTML.ForEach([3, 1, 2], id: { $0 }) { number in
-                tag("li") { HTML.Text("\(number)") }
+            WHATWG.HTML.ForEach([3, 1, 2], id: { $0 }) { number in
+                tag("li") { WHATWG.HTML.Text("\(number)") }
             }
         }
         #expect(try String(view) == "<ul><li>3</li><li>1</li><li>2</li></ul>")
@@ -113,7 +113,7 @@ extension `HTML.Listening Tests`.`Listeners reach the renderer and write back` {
         let log = Log()
         var context = Self.context(log)
         var count = 0
-        context.render(tag("button") { HTML.Text("+") }.on(.click) { count += 1 })
+        context.render(tag("button") { WHATWG.HTML.Text("+") }.on(.click) { count += 1 })
         #expect(log.events == ["listen click", "open button", "text +", "close"])
         log.listeners.first?.handle(Renderer.Document.Event())
         #expect(count == 1)
@@ -145,7 +145,7 @@ extension `HTML.Listening Tests`.`Listeners reach the renderer and write back` {
     func `ForEach wraps each row in its identity`() {
         let log = Log()
         var context = Self.context(log)
-        context.render(HTML.ForEach(["b"], id: { $0 }) { row in tag("li") { HTML.Text(row) } })
+        context.render(WHATWG.HTML.ForEach(["b"], id: { $0 }) { row in tag("li") { WHATWG.HTML.Text(row) } })
         #expect(log.events == ["row b", "open li", "text b", "close", "end row"])
     }
 }

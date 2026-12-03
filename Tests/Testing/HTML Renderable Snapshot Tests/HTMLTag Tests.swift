@@ -8,11 +8,11 @@ struct `HTML.Tag Tests` {
 
     @Test
     func `HTML.Tag basic functionality`() throws {
-        let tag: some HTML.View = tag("div") {
-            HTML.Text("content")
+        let tag: some WHATWG.HTML.View = tag("div") {
+            WHATWG.HTML.Text("content")
         }
 
-        let rendered = try String(HTML.Document { tag })
+        let rendered = try String(WHATWG.HTML.Document { tag })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("content"))
         #expect(rendered.contains("</div>"))
@@ -24,7 +24,7 @@ struct `HTML.Tag Tests` {
             "text content"
         }
 
-        let rendered = try String(HTML.Document { textTag })
+        let rendered = try String(WHATWG.HTML.Document { textTag })
         #expect(rendered.contains("<span>"))
         #expect(rendered.contains("text content"))
         #expect(rendered.contains("</span>"))
@@ -34,7 +34,7 @@ struct `HTML.Tag Tests` {
     func `HTMLVoidTag self-closing`() throws {
         let voidTag = tag("br")
 
-        let rendered = try String(HTML.Document { voidTag })
+        let rendered = try String(WHATWG.HTML.Document { voidTag })
         #expect(rendered.contains("<br"))
         #expect(rendered.contains("/>") || rendered.contains(">"))
         #expect(!rendered.contains("</br>"))
@@ -46,7 +46,7 @@ struct `HTML.Tag Tests` {
             .attribute("type", "text")
             .attribute("name", "username")
 
-        let rendered = try String(HTML.Document { voidTag })
+        let rendered = try String(WHATWG.HTML.Document { voidTag })
         #expect(rendered.contains("<input"))
         #expect(rendered.contains("type=\"text\""))
         #expect(rendered.contains("name=\"username\""))
@@ -57,11 +57,11 @@ struct `HTML.Tag Tests` {
     func `Nested HTML.Tags`() throws {
         let outerTag = tag("div") {
             tag("p") {
-                HTML.Text("nested paragraph")
+                WHATWG.HTML.Text("nested paragraph")
             }
         }
 
-        let rendered = try String(HTML.Document { outerTag })
+        let rendered = try String(WHATWG.HTML.Document { outerTag })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("<p>"))
         #expect(rendered.contains("nested paragraph"))
@@ -73,7 +73,7 @@ struct `HTML.Tag Tests` {
     func `Empty HTML.Tag`() throws {
         let tag = tag("div")
 
-        let rendered = try String(HTML.Document { tag })
+        let rendered = try String(WHATWG.HTML.Document { tag })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("</div>"))
     }
@@ -85,7 +85,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Tag semantic structure snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("main") {
                         tag("header") {
                             tag("nav") {
@@ -153,7 +153,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTMLVoidTag form elements snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("form") {
                         tag("fieldset") {
                             tag("legend") {
@@ -175,7 +175,7 @@ extension `Snapshot Tests` {
                             tag("hr")
 
                             tag("button") {
-                                HTML.Text("Submit Form")
+                                WHATWG.HTML.Text("Submit Form")
                             }
                             .attribute("type", "submit")
                         }

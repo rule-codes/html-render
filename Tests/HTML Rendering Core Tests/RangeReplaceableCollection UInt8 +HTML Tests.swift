@@ -1,7 +1,7 @@
 import Byte
 import HTML_Rendering
 import HTML_Rendering_Core
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 enum `RangeReplaceableCollection UInt8 +HTML Tests` {}
@@ -19,7 +19,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `Array Byte renders HTML view`() {
-        let html = tag("div") { HTML.Text("hello") }
+        let html = tag("div") { WHATWG.HTML.Text("hello") }
         let bytes: [Byte] = .init(html)
         let string = String(decoding: bytes, as: UTF8.self)
         #expect(string.contains("<div>"))
@@ -29,7 +29,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `ContiguousArray Byte renders HTML view`() {
-        let html = tag("span") { HTML.Text("content") }
+        let html = tag("span") { WHATWG.HTML.Text("content") }
         let bytes: ContiguousArray<Byte> = .init(html)
         let string = String(decoding: Array(bytes), as: UTF8.self)
         #expect(string.contains("<span>"))
@@ -39,8 +39,8 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `renders with custom configuration`() {
-        let html = tag("div") { HTML.Text("test") }
-        let config = HTML.Context.Configuration(
+        let html = tag("div") { WHATWG.HTML.Text("test") }
+        let config = WHATWG.HTML.Context.Configuration(
             forceImportant: false,
             indentation: [],
             newline: [],
@@ -53,7 +53,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `async Array Byte renders HTML view`() async {
-        let html = tag("article") { HTML.Text("async content") }
+        let html = tag("article") { WHATWG.HTML.Text("async content") }
         let bytes: [Byte] = await .init(html)
         let string = String(decoding: bytes, as: UTF8.self)
         #expect(string.contains("<article>"))
@@ -62,7 +62,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `async ContiguousArray Byte renders HTML view`() async {
-        let html = tag("section") { HTML.Text("async section") }
+        let html = tag("section") { WHATWG.HTML.Text("async section") }
         let bytes: ContiguousArray<Byte> = await .init(html)
         let string = String(decoding: Array(bytes), as: UTF8.self)
         #expect(string.contains("<section>"))
@@ -70,9 +70,9 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `renders Group`() {
-        let html = HTML.Group {
-            tag("span") { HTML.Text("a") }
-            tag("span") { HTML.Text("b") }
+        let html = WHATWG.HTML.Group {
+            tag("span") { WHATWG.HTML.Text("a") }
+            tag("span") { WHATWG.HTML.Text("b") }
         }
         let bytes: [Byte] = .init(html)
         let string = String(decoding: bytes, as: UTF8.self)
@@ -84,7 +84,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
     func `renders array of views`() {
         let items = ["one", "two", "three"]
         let html = items.map { item in
-            tag("li") { HTML.Text(item) }
+            tag("li") { WHATWG.HTML.Text(item) }
         }
         let bytes: [Byte] = .init(html)
         let string = String(decoding: bytes, as: UTF8.self)
@@ -95,7 +95,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `renders HTML.Raw`() {
-        let html = HTML.Raw("<custom-element>raw</custom-element>")
+        let html = WHATWG.HTML.Raw("<custom-element>raw</custom-element>")
         let bytes: [Byte] = .init(html)
         let string = String(decoding: bytes, as: UTF8.self)
         #expect(string == "<custom-element>raw</custom-element>")
@@ -106,7 +106,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `Array Byte renders empty HTML`() {
-        let html = HTML.Empty()
+        let html = WHATWG.HTML.Empty()
         let bytes: [Byte] = .init(html)
         #expect(bytes.isEmpty)
     }
@@ -115,7 +115,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
     func `Array Byte renders nested HTML`() {
         let html = tag("div") {
             tag("p") {
-                HTML.Text("nested")
+                WHATWG.HTML.Text("nested")
             }
         }
         let bytes: [Byte] = .init(html)
@@ -130,8 +130,8 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `Array Byte renders HTML document`() {
-        let document = HTML.Document {
-            tag("h1") { HTML.Text("Title") }
+        let document = WHATWG.HTML.Document {
+            tag("h1") { WHATWG.HTML.Text("Title") }
         }
         let bytes: [Byte] = .init(document)
         let string = String(decoding: bytes, as: UTF8.self)
@@ -143,8 +143,8 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
 
     @Test
     func `async Array Byte renders HTML document`() async {
-        let document = HTML.Document {
-            tag("p") { HTML.Text("Async document") }
+        let document = WHATWG.HTML.Document {
+            tag("p") { WHATWG.HTML.Text("Async document") }
         }
         let bytes: [Byte] = await .init(document)
         let string = String(decoding: bytes, as: UTF8.self)
@@ -157,7 +157,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
     @Test
     func `raw rendering preserves every byte pattern`() {
         let input = (UInt8.min...UInt8.max).map(Byte.init(bitPattern:))
-        let output = [Byte](HTML.Raw(input))
+        let output = [Byte](WHATWG.HTML.Raw(input))
         #expect(output == input)
     }
 }

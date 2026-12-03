@@ -9,6 +9,6 @@ extension Renderer.Document.Builder {
     }
 }
 
-extension HTML {
+extension WHATWG.HTML {
     public typealias Builder = Renderer.Document.Builder
 }

@@ -12,14 +12,14 @@ extension `HTMLBuilder Tests`.Unit {
 
     @Test
     func `HTML.Text basic functionality`() throws {
-        let text = HTML.Text("Hello, World!")
+        let text = WHATWG.HTML.Text("Hello, World!")
         let rendered = try String(text)
         #expect(rendered == "Hello, World!")
     }
 
     @Test
     func `HTML.Text escapes HTML characters`() throws {
-        let text = HTML.Text("<script>alert('xss')</script>")
+        let text = WHATWG.HTML.Text("<script>alert('xss')</script>")
         let rendered = try String(text)
         #expect(rendered.contains("&lt;script&gt;"))
         #expect(!rendered.contains("<script>"))
@@ -27,9 +27,9 @@ extension `HTMLBuilder Tests`.Unit {
 
     @Test
     func `single element`() throws {
-        struct TestHTML: HTML.View {
-            var body: some HTML.View {
-                HTML.Text("single")
+        struct TestHTML: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Text("single")
             }
         }
 
@@ -40,11 +40,11 @@ extension `HTMLBuilder Tests`.Unit {
 
     @Test
     func `multiple elements`() throws {
-        struct TestHTML: HTML.View {
-            var body: some HTML.View {
-                HTML.Text("first")
-                HTML.Text("second")
-                HTML.Text("third")
+        struct TestHTML: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Text("first")
+                WHATWG.HTML.Text("second")
+                WHATWG.HTML.Text("third")
             }
         }
 
@@ -55,12 +55,12 @@ extension `HTMLBuilder Tests`.Unit {
 
     @Test
     func `array of elements`() throws {
-        struct TestHTML: HTML.View {
+        struct TestHTML: WHATWG.HTML.View {
             let items = ["first", "second", "third"]
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 for item in items {
-                    HTML.Text(item)
+                    WHATWG.HTML.Text(item)
                 }
             }
         }
@@ -75,14 +75,14 @@ extension `HTMLBuilder Tests`.`Edge Case` {
 
     @Test
     func `conditional rendering - true branch`() throws {
-        struct TestHTML: HTML.View {
+        struct TestHTML: WHATWG.HTML.View {
             let showContent = true
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 if showContent {
-                    HTML.Text("visible")
+                    WHATWG.HTML.Text("visible")
                 } else {
-                    HTML.Text("hidden")
+                    WHATWG.HTML.Text("hidden")
                 }
             }
         }
@@ -94,14 +94,14 @@ extension `HTMLBuilder Tests`.`Edge Case` {
 
     @Test
     func `conditional rendering - false branch`() throws {
-        struct TestHTML: HTML.View {
+        struct TestHTML: WHATWG.HTML.View {
             let showContent = false
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 if showContent {
-                    HTML.Text("visible")
+                    WHATWG.HTML.Text("visible")
                 } else {
-                    HTML.Text("hidden")
+                    WHATWG.HTML.Text("hidden")
                 }
             }
         }

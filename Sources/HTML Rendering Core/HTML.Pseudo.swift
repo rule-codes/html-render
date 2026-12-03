@@ -1,7 +1,7 @@
 import Renderer
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
     public struct Pseudo: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral,
         ExpressibleByStringInterpolation
@@ -19,14 +19,14 @@ extension HTML {
     }
 }
 
-extension HTML.Pseudo {
+extension WHATWG.HTML.Pseudo {
 
     public static func + (lhs: Self, rhs: Self) -> Self {
         Self(rawValue: lhs.rawValue + rhs.rawValue)
     }
 }
 
-extension HTML.Pseudo {
+extension WHATWG.HTML.Pseudo {
 
     public static let after: Self = "::after"
 
@@ -35,7 +35,7 @@ extension HTML.Pseudo {
     public static let firstLine: Self = "::first-line"
 }
 
-extension HTML.Pseudo {
+extension WHATWG.HTML.Pseudo {
 
     public static let active: Self = ":active"
 

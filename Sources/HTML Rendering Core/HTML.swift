@@ -1,7 +1,7 @@
 public import Byte
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
     public static let doubleQuotationMark: [Byte] = [
         .ascii.ampersand,

@@ -1,7 +1,7 @@
 import Renderer
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
     public struct Selector: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral,
         ExpressibleByStringInterpolation
@@ -19,86 +19,86 @@ extension HTML {
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
-    public func descendant(of other: HTML.Selector) -> HTML.Selector {
+    public func descendant(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " " + self.rawValue)
     }
 
-    public func child(of other: HTML.Selector) -> HTML.Selector {
+    public func child(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " > " + self.rawValue)
     }
 
-    public func nextSibling(of other: HTML.Selector) -> HTML.Selector {
+    public func nextSibling(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " + " + self.rawValue)
     }
 
-    public func adjacent(to other: HTML.Selector) -> HTML.Selector {
+    public func adjacent(to other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         nextSibling(of: other)
     }
 
-    public func subsequentSibling(of other: HTML.Selector) -> HTML.Selector {
+    public func subsequentSibling(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " ~ " + self.rawValue)
     }
 
-    public func sibling(of other: HTML.Selector) -> HTML.Selector {
+    public func sibling(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         subsequentSibling(of: other)
     }
 
-    public func column(of other: HTML.Selector) -> HTML.Selector {
+    public func column(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " || " + self.rawValue)
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
-    public func or(_ other: HTML.Selector) -> HTML.Selector {
+    public func or(_ other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: self.rawValue + ", " + other.rawValue)
     }
 
-    public func or(_ others: HTML.Selector...) -> HTML.Selector {
+    public func or(_ others: WHATWG.HTML.Selector...) -> WHATWG.HTML.Selector {
         let allSelectors = [self] + others
         return .init(rawValue: allSelectors.map({ $0.rawValue }).joined(separator: ", "))
     }
 
-    public func and(_ other: HTML.Selector) -> HTML.Selector {
+    public func and(_ other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: self.rawValue + other.rawValue)
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
-    public func withClass(_ className: String) -> HTML.Selector {
+    public func withClass(_ className: String) -> WHATWG.HTML.Selector {
         self.and(.class(className))
     }
 
-    public func withId(_ idName: String) -> HTML.Selector {
+    public func withId(_ idName: String) -> WHATWG.HTML.Selector {
         self.and(.id(idName))
     }
 
-    public func withAttribute(_ name: String, equals value: String) -> HTML.Selector {
+    public func withAttribute(_ name: String, equals value: String) -> WHATWG.HTML.Selector {
         self.and(.attribute(name, equals: value))
     }
 
-    public func withPseudo(_ pseudo: HTML.Pseudo) -> HTML.Selector {
+    public func withPseudo(_ pseudo: WHATWG.HTML.Pseudo) -> WHATWG.HTML.Selector {
         .init(rawValue: self.rawValue + pseudo.rawValue)
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
     public static let universal: Self = "*"
 
-    public func namespace(_ ns: String) -> HTML.Selector {
+    public func namespace(_ ns: String) -> WHATWG.HTML.Selector {
         .init(rawValue: "\(ns)|\(self.rawValue)")
     }
 
-    public static func namespace(_ ns: String, element: HTML.Selector) -> HTML.Selector {
+    public static func namespace(_ ns: String, element: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         element.namespace(ns)
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
     public static func hasAttribute(_ name: String) -> Self {
         "[\(name)]"
@@ -129,7 +129,7 @@ extension HTML.Selector {
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
     public static func `class`(_ name: String) -> Self {
         ".\(name)"
@@ -140,7 +140,7 @@ extension HTML.Selector {
     }
 }
 
-extension HTML.Selector {
+extension WHATWG.HTML.Selector {
 
     public static func inputType(_ type: String) -> Self {
         "input[type=\"\(type)\"]"

@@ -18,51 +18,51 @@ extension `HTML.AtRule Tests`.Test.Unit {
 
     @Test
     func `basic initialization`() {
-        let atRule = HTML.AtRule(rawValue: "@media print")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media print")
         #expect(atRule.rawValue == "@media print")
     }
 
     @Test
     func `complex media query`() {
-        let atRule = HTML.AtRule(rawValue: "@media (min-width: 768px) and (max-width: 1024px)")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px) and (max-width: 1024px)")
         #expect(atRule.rawValue == "@media (min-width: 768px) and (max-width: 1024px)")
     }
 
     @Test
     func `screen media`() {
-        let atRule = HTML.AtRule(rawValue: "@media screen")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media screen")
         #expect(atRule.rawValue == "@media screen")
     }
 
     @Test
     func `RawRepresentable conformance`() {
-        let atRule = HTML.AtRule(rawValue: "@media (hover: hover)")
-        let recreated = HTML.AtRule(rawValue: atRule.rawValue)
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (hover: hover)")
+        let recreated = WHATWG.HTML.AtRule(rawValue: atRule.rawValue)
         #expect(atRule == recreated)
     }
 
     @Test
     func `equality - same values`() {
-        let atRule1 = HTML.AtRule(rawValue: "@media print")
-        let atRule2 = HTML.AtRule(rawValue: "@media print")
+        let atRule1 = WHATWG.HTML.AtRule(rawValue: "@media print")
+        let atRule2 = WHATWG.HTML.AtRule(rawValue: "@media print")
         #expect(atRule1 == atRule2)
     }
 
     @Test
     func `equality - different values`() {
-        let atRule1 = HTML.AtRule(rawValue: "@media print")
-        let atRule2 = HTML.AtRule(rawValue: "@media screen")
+        let atRule1 = WHATWG.HTML.AtRule(rawValue: "@media print")
+        let atRule2 = WHATWG.HTML.AtRule(rawValue: "@media screen")
         #expect(atRule1 != atRule2)
     }
 
     @Test
     func `deduplication`() {
-        let print1 = HTML.AtRule(rawValue: "@media print")
-        let screen = HTML.AtRule(rawValue: "@media screen")
-        let printDuplicate = HTML.AtRule(rawValue: "@media print")
+        let print1 = WHATWG.HTML.AtRule(rawValue: "@media print")
+        let screen = WHATWG.HTML.AtRule(rawValue: "@media screen")
+        let printDuplicate = WHATWG.HTML.AtRule(rawValue: "@media print")
 
-        let atRules: [HTML.AtRule] = [print1, screen, printDuplicate]
-        var seen: [HTML.AtRule] = []
+        let atRules: [WHATWG.HTML.AtRule] = [print1, screen, printDuplicate]
+        var seen: [WHATWG.HTML.AtRule] = []
         for rule in atRules {
             if !seen.contains(where: { $0 == rule }) {
                 seen.append(rule)
@@ -74,7 +74,7 @@ extension `HTML.AtRule Tests`.Test.Unit {
 
     @Test
     func `is Sendable`() async {
-        let atRule = HTML.AtRule(rawValue: "@media print")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media print")
 
         let result = await Task {
             atRule.rawValue
@@ -85,40 +85,40 @@ extension `HTML.AtRule Tests`.Test.Unit {
 
     @Test
     func `prefers-color-scheme dark`() {
-        let atRule = HTML.AtRule(rawValue: "@media (prefers-color-scheme: dark)")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (prefers-color-scheme: dark)")
         #expect(atRule.rawValue.contains("prefers-color-scheme"))
         #expect(atRule.rawValue.contains("dark"))
     }
 
     @Test
     func `prefers-reduced-motion`() {
-        let atRule = HTML.AtRule(rawValue: "@media (prefers-reduced-motion: reduce)")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (prefers-reduced-motion: reduce)")
         #expect(atRule.rawValue.contains("prefers-reduced-motion"))
     }
 
     @Test
     func `orientation`() {
-        let landscape = HTML.AtRule(rawValue: "@media (orientation: landscape)")
-        let portrait = HTML.AtRule(rawValue: "@media (orientation: portrait)")
+        let landscape = WHATWG.HTML.AtRule(rawValue: "@media (orientation: landscape)")
+        let portrait = WHATWG.HTML.AtRule(rawValue: "@media (orientation: portrait)")
         #expect(landscape.rawValue.contains("landscape"))
         #expect(portrait.rawValue.contains("portrait"))
     }
 
     @Test
     func `min-width breakpoint`() {
-        let atRule = HTML.AtRule(rawValue: "@media (min-width: 1200px)")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (min-width: 1200px)")
         #expect(atRule.rawValue == "@media (min-width: 1200px)")
     }
 
     @Test
     func `max-width breakpoint`() {
-        let atRule = HTML.AtRule(rawValue: "@media (max-width: 576px)")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (max-width: 576px)")
         #expect(atRule.rawValue == "@media (max-width: 576px)")
     }
 
     @Test
     func `combined breakpoints`() {
-        let atRule = HTML.AtRule(rawValue: "@media (min-width: 768px) and (max-width: 991px)")
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px) and (max-width: 991px)")
         #expect(atRule.rawValue.contains("min-width"))
         #expect(atRule.rawValue.contains("max-width"))
     }
@@ -128,8 +128,8 @@ extension `HTML.AtRule Tests`.Test.Integration {
 
     @Test
     func `used with Style`() {
-        let atRule = HTML.AtRule(rawValue: "@media print")
-        let style = HTML.Style.Rule(declaration: "display:none", atRule: atRule)
+        let atRule = WHATWG.HTML.AtRule(rawValue: "@media print")
+        let style = WHATWG.HTML.Style.Rule(declaration: "display:none", atRule: atRule)
 
         #expect(style.atRule == atRule)
         #expect(style.declaration == "display:none")
@@ -137,10 +137,10 @@ extension `HTML.AtRule Tests`.Test.Integration {
 
     @Test
     func `as lookup key`() {
-        let print = HTML.AtRule(rawValue: "@media print")
-        let screen = HTML.AtRule(rawValue: "@media screen")
+        let print = WHATWG.HTML.AtRule(rawValue: "@media print")
+        let screen = WHATWG.HTML.AtRule(rawValue: "@media screen")
 
-        let styles: [(key: HTML.AtRule, value: String)] = [
+        let styles: [(key: WHATWG.HTML.AtRule, value: String)] = [
             (print, "display: none"),
             (screen, "display: block"),
         ]
@@ -154,23 +154,23 @@ extension `HTML.AtRule Tests`.Test.Unit {
 
     @Test
     func `a media rule inside another holds where both hold, the media type first`() {
-        let outer = HTML.AtRule(.print)
-        let inner = HTML.AtRule(.prefersColorScheme(.dark))
+        let outer = WHATWG.HTML.AtRule(.print)
+        let inner = WHATWG.HTML.AtRule(.prefersColorScheme(.dark))
         #expect(outer.joined(with: inner).rawValue == "@media print and (prefers-color-scheme: dark)")
         #expect(inner.joined(with: outer).rawValue == "@media print and (prefers-color-scheme: dark)")
     }
 
     @Test
     func `nested modifiers join their media queries`() {
-        let outer = HTML.Style.Rule.Context(atRule: HTML.AtRule(.screen))
-        let merged = outer.merging(with: .init(atRule: HTML.AtRule(.hover)))
+        let outer = WHATWG.HTML.Style.Rule.Context(atRule: WHATWG.HTML.AtRule(.screen))
+        let merged = outer.merging(with: .init(atRule: WHATWG.HTML.AtRule(.hover)))
         #expect(merged.atRule?.rawValue == "@media screen and (hover: hover)")
     }
 
     @Test
     func `an at-rule kept as text gives way to the inner one`() {
-        let outer = HTML.AtRule(rawValue: "@supports (display: grid)")
-        #expect(outer.joined(with: HTML.AtRule(.print)).rawValue == "@media print")
+        let outer = WHATWG.HTML.AtRule(rawValue: "@supports (display: grid)")
+        #expect(outer.joined(with: WHATWG.HTML.AtRule(.print)).rawValue == "@media print")
         #expect(outer.joined(with: nil) == outer)
     }
 }

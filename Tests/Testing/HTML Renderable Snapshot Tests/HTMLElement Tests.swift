@@ -9,10 +9,10 @@ struct `HTML.Element Tests` {
     @Test
     func `HTML.Element with basic tag`() throws {
         let element = tag("div") {
-            HTML.Text("content")
+            WHATWG.HTML.Text("content")
         }
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("content"))
         #expect(rendered.contains("</div>"))
@@ -22,7 +22,7 @@ struct `HTML.Element Tests` {
     func `HTML.Element empty`() throws {
         let element = tag("div")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("</div>"))
     }
@@ -30,11 +30,11 @@ struct `HTML.Element Tests` {
     @Test
     func `HTML.Element with multiple children`() throws {
         let element = tag("div") {
-            HTML.Text("first")
-            HTML.Text("second")
+            WHATWG.HTML.Text("first")
+            WHATWG.HTML.Text("second")
         }
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("first"))
         #expect(rendered.contains("second"))
@@ -45,11 +45,11 @@ struct `HTML.Element Tests` {
     func `HTML.Element with nested elements`() throws {
         let element = tag("div") {
             tag("p") {
-                HTML.Text("paragraph content")
+                WHATWG.HTML.Text("paragraph content")
             }
         }
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("<p>"))
         #expect(rendered.contains("paragraph content"))
@@ -60,10 +60,10 @@ struct `HTML.Element Tests` {
     @Test
     func `HTML.Element with custom tag`() throws {
         let element = tag("custom-element") {
-            HTML.Text("custom content")
+            WHATWG.HTML.Text("custom content")
         }
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("<custom-element>"))
         #expect(rendered.contains("custom content"))
         #expect(rendered.contains("</custom-element>"))
@@ -76,7 +76,7 @@ struct `HTML.Element Tests` {
             .attribute("class", "container main")
             .attribute("data-value", "12345")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("id=\"simple-id\""))
         #expect(rendered.contains("class=\"container main\""))
         #expect(rendered.contains("data-value=\"12345\""))
@@ -87,7 +87,7 @@ struct `HTML.Element Tests` {
         let element = tag("div")
             .attribute("data-message", "He said \"Hello\"")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("data-message=\"He said &quot;Hello&quot;\""))
         #expect(!rendered.contains("He said \"Hello\""))
     }
@@ -97,7 +97,7 @@ struct `HTML.Element Tests` {
         let element = tag("div")
             .attribute("data-message", "It's working")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("data-message=\"It&#39;s working\""))
     }
 
@@ -106,7 +106,7 @@ struct `HTML.Element Tests` {
         let element = tag("a")
             .attribute("href", "/search?q=foo&bar=baz")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("href=\"/search?q=foo&amp;bar=baz\""))
         #expect(!rendered.contains("&bar="))
     }
@@ -116,7 +116,7 @@ struct `HTML.Element Tests` {
         let element = tag("div")
             .attribute("data-condition", "x<10")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("data-condition=\"x&lt;10\""))
         #expect(!rendered.contains("x<10\""))
     }
@@ -126,7 +126,7 @@ struct `HTML.Element Tests` {
         let element = tag("div")
             .attribute("data-condition", "x>10")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("data-condition=\"x&gt;10\""))
         #expect(!rendered.contains("x>10\""))
     }
@@ -136,7 +136,7 @@ struct `HTML.Element Tests` {
         let element = tag("div")
             .attribute("data-complex", "<tag attr=\"value\" & 'quotes'>")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
         #expect(rendered.contains("&lt;tag attr=&quot;value&quot; &amp; &#39;quotes&#39;&gt;"))
     }
 
@@ -146,7 +146,7 @@ struct `HTML.Element Tests` {
             .attribute("required", "")
             .attribute("disabled", "")
 
-        let rendered = try String(HTML.Document { element })
+        let rendered = try String(WHATWG.HTML.Document { element })
 
         #expect(rendered.contains("required"))
         #expect(rendered.contains("disabled"))
@@ -159,9 +159,9 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Element basic structure snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
-                        HTML.Text("Hello, World!")
+                        WHATWG.HTML.Text("Hello, World!")
                     }
                 }
             } matches: {
@@ -182,9 +182,9 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Element with attributes snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
-                        HTML.Text("Content with attributes")
+                        WHATWG.HTML.Text("Content with attributes")
                     }
                     .attribute("class", "container")
                     .attribute("id", "main-div")
@@ -208,26 +208,26 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Element nested structure snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("article") {
                         tag("header") {
                             tag("h1") {
-                                HTML.Text("Article Title")
+                                WHATWG.HTML.Text("Article Title")
                             }
                             tag("p") {
-                                HTML.Text("By Author Name")
+                                WHATWG.HTML.Text("By Author Name")
                             }
                         }
                         tag("section") {
                             tag("p") {
-                                HTML.Text("This is the first paragraph of the article.")
+                                WHATWG.HTML.Text("This is the first paragraph of the article.")
                             }
                             tag("p") {
-                                HTML.Text("This is the second paragraph with more content.")
+                                WHATWG.HTML.Text("This is the second paragraph with more content.")
                             }
                         }
                         tag("footer") {
-                            HTML.Text("Published on January 1, 2025")
+                            WHATWG.HTML.Text("Published on January 1, 2025")
                         }
                     }
                 }
@@ -263,17 +263,17 @@ extension `Snapshot Tests` {
         @Test
         func `HTML.Element with mixed content snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
-                        HTML.Text("Text before ")
+                        WHATWG.HTML.Text("Text before ")
                         tag("strong") {
-                            HTML.Text("bold text")
+                            WHATWG.HTML.Text("bold text")
                         }
-                        HTML.Text(" and text after ")
+                        WHATWG.HTML.Text(" and text after ")
                         tag("em") {
-                            HTML.Text("italic text")
+                            WHATWG.HTML.Text("italic text")
                         }
-                        HTML.Text(".")
+                        WHATWG.HTML.Text(".")
                     }
                 }
             } matches: {
@@ -294,7 +294,7 @@ extension `Snapshot Tests` {
         @Test
         func `Attribute escaping snapshot - no escaping needed`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("input")
                         .attribute("type", "text")
                         .attribute("name", "username")
@@ -317,7 +317,7 @@ extension `Snapshot Tests` {
         @Test
         func `Attribute escaping snapshot - with escaping`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div")
                         .attribute("data-message", "Say \"Hello\" & 'Goodbye'")
                         .attribute("data-condition", "x < 10 && y > 5")

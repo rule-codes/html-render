@@ -1,6 +1,6 @@
 import HTML_Rendering
 import HTML_Rendering_Core
-import HTML_Standard
+import WHATWG_HTML
 import Testing
 
 @Suite
@@ -15,24 +15,24 @@ extension HTMLStyledTests.Unit {
     @Test
     func `inlineStyle creates styled element`() throws {
         let html = tag("div") {
-            HTML.Text("Styled content")
+            WHATWG.HTML.Text("Styled content")
         }
         .inlineStyle("color", "red")
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:red"))
     }
 
     @Test
     func `multiple styles are applied`() throws {
         let html = tag("div") {
-            HTML.Text("Content")
+            WHATWG.HTML.Text("Content")
         }
         .inlineStyle("color", "red")
         .inlineStyle("margin", "10px")
         .inlineStyle("padding", "5px")
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:red"))
         #expect(rendered.contains("margin:10px"))
         #expect(rendered.contains("padding:5px"))
@@ -41,11 +41,11 @@ extension HTMLStyledTests.Unit {
     @Test
     func `content is preserved through styling`() throws {
         let html = tag("span") {
-            HTML.Text("Original content")
+            WHATWG.HTML.Text("Original content")
         }
         .inlineStyle("font-weight", "bold")
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("Original content"))
         #expect(rendered.contains("<span"))
     }
@@ -54,12 +54,12 @@ extension HTMLStyledTests.Unit {
     func `nested content preserved`() throws {
         let html = tag("div") {
             tag("p") {
-                HTML.Text("Paragraph")
+                WHATWG.HTML.Text("Paragraph")
             }
         }
         .inlineStyle("background", "white")
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<div"))
         #expect(rendered.contains("<p>"))
         #expect(rendered.contains("Paragraph"))
@@ -68,13 +68,13 @@ extension HTMLStyledTests.Unit {
     @Test
     func `chained styles all apply`() throws {
         let html = tag("div") {
-            HTML.Text("Multi-styled")
+            WHATWG.HTML.Text("Multi-styled")
         }
         .inlineStyle("color", "blue")
         .inlineStyle("background-color", "yellow")
         .inlineStyle("border", "1px solid black")
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:blue"))
         #expect(rendered.contains("background-color:yellow"))
         #expect(rendered.contains("border:1px solid black"))
@@ -83,7 +83,7 @@ extension HTMLStyledTests.Unit {
     @Test
     func `style with media query`() throws {
         let html = tag("div") {
-            HTML.Text("Responsive")
+            WHATWG.HTML.Text("Responsive")
         }
         .inlineStyle(
             "display",
@@ -93,7 +93,7 @@ extension HTMLStyledTests.Unit {
             pseudo: nil
         )
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("@media print"))
         #expect(rendered.contains("display:none"))
     }
@@ -101,7 +101,7 @@ extension HTMLStyledTests.Unit {
     @Test
     func `multiple media queries`() throws {
         let html = tag("div") {
-            HTML.Text("Content")
+            WHATWG.HTML.Text("Content")
         }
         .inlineStyle(
             "width",
@@ -118,7 +118,7 @@ extension HTMLStyledTests.Unit {
             pseudo: nil
         )
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("@media (max-width: 768px)"))
         #expect(rendered.contains("@media (min-width: 769px)"))
     }
@@ -126,12 +126,12 @@ extension HTMLStyledTests.Unit {
     @Test
     func `style with pseudo class`() throws {
         let html = tag("a") {
-            HTML.Text("Hover me")
+            WHATWG.HTML.Text("Hover me")
         }
         .attribute("href", "#")
         .inlineStyle("color", "red", pseudo: .hover)
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains(":hover"))
         #expect(rendered.contains("color:red"))
     }
@@ -139,12 +139,12 @@ extension HTMLStyledTests.Unit {
     @Test
     func `style preserved through type erasure`() throws {
         let original = tag("div") {
-            HTML.Text("Erased")
+            WHATWG.HTML.Text("Erased")
         }
         .inlineStyle("color", "green")
 
-        let erased: HTML.AnyView = .init(original)
-        let rendered = try String(HTML.Document { erased })
+        let erased: WHATWG.HTML.AnyView = .init(original)
+        let rendered = try String(WHATWG.HTML.Document { erased })
 
         #expect(rendered.contains("color:green"))
         #expect(rendered.contains("Erased"))
@@ -156,11 +156,11 @@ extension HTMLStyledTests.`Edge Case` {
     @Test
     func `empty style value`() throws {
         let html = tag("div") {
-            HTML.Text("Content")
+            WHATWG.HTML.Text("Content")
         }
         .inlineStyle("color", "")
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<div"))
     }
 }
@@ -170,21 +170,21 @@ extension HTMLStyledTests.Integration {
     @Test
     func `conditional content with styles`() throws {
         let showFirst = true
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             if showFirst {
                 tag("div") {
-                    HTML.Text("First")
+                    WHATWG.HTML.Text("First")
                 }
                 .inlineStyle("color", "red")
             } else {
                 tag("div") {
-                    HTML.Text("Second")
+                    WHATWG.HTML.Text("Second")
                 }
                 .inlineStyle("color", "blue")
             }
         }
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:red"))
         #expect(!rendered.contains("color:blue"))
     }
@@ -192,16 +192,16 @@ extension HTMLStyledTests.Integration {
     @Test
     func `array of styled elements`() throws {
         let colors = ["red", "green", "blue"]
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             for color in colors {
                 tag("span") {
-                    HTML.Text(color)
+                    WHATWG.HTML.Text(color)
                 }
                 .inlineStyle("color", color)
             }
         }
 
-        let rendered = try String(HTML.Document { html })
+        let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:red"))
         #expect(rendered.contains("color:green"))
         #expect(rendered.contains("color:blue"))

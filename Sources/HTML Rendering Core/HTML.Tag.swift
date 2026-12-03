@@ -2,13 +2,13 @@ public import Byte
 import Renderer
 public import WHATWG_HTML_Shared
 
-extension HTML {
-    public static var tag: HTML.Tag.Type {
-        HTML.Tag.self
+extension WHATWG.HTML {
+    public static var tag: WHATWG.HTML.Tag.Type {
+        WHATWG.HTML.Tag.self
     }
 }
 
-extension HTML {
+extension WHATWG.HTML {
 
     public struct Tag {
 
@@ -20,7 +20,7 @@ extension HTML {
     }
 }
 
-extension HTML.Tag {
+extension WHATWG.HTML.Tag {
 
     @inlinable
     public static var doctype: [Byte] {

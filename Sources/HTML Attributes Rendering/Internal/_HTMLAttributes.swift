@@ -1,26 +1,26 @@
 import HTML_Rendering_Core
-import HTML_Standard_Attributes
+import WHATWG_HTML_Attributes
 
-extension HTML.View {
+extension WHATWG.HTML.View {
     package func attribute(
         _ value: String,
         _ condition: @autoclosure () -> Bool?
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(value, condition() == true ? "" : String?.none)
     }
 
-    package func attribute<Attribute: HTML.BooleanAttribute>(
+    package func attribute<Attribute: WHATWG.HTML.BooleanAttribute>(
         boolean value: Attribute?
-    ) -> HTML._Attributes<Self> {
+    ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(Attribute.attribute, value == true)
     }
 }
 
-extension HTML._Attributes {
+extension WHATWG.HTML._Attributes {
     package func attribute(
         _ name: String,
         _ value: (some CustomStringConvertible)? = ""
-    ) -> HTML._Attributes<Content> {
+    ) -> WHATWG.HTML._Attributes<Content> {
         self.attribute(name, value?.description)
     }
 }

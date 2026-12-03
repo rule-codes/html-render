@@ -36,7 +36,7 @@ extension `Performance Tests` {
         @Test(.timed(iterations: 3))
         func `indirect tag creation 100K`() {
             for _ in 0..<100_000 {
-                let t = HTML.Tag.Element<String>(
+                let t = WHATWG.HTML.Tag.Element<String>(
                     tag: "div"
                 ) { "Hello" }
                 blackHole(t)
@@ -60,7 +60,7 @@ extension `Performance Tests` {
 
         @Test(.timed(iterations: 3))
         func `indirect tag copy 100K`() {
-            let source = HTML.Tag.Element<String>(
+            let source = WHATWG.HTML.Tag.Element<String>(
                 tag: "div"
             ) { "Hello" }
             for _ in 0..<100_000 {
@@ -104,7 +104,7 @@ extension `Performance Tests` {
         func `small document 1K renders`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             tag("h1") { "Title" }
                             tag("p") { "Paragraph one." }
@@ -119,7 +119,7 @@ extension `Performance Tests` {
         func `table document 100 renders - 6 rows`() throws {
             for _ in 0..<100 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("table") {
                             tag("tbody") {
                                 (0..<6).forEach { i in
@@ -139,7 +139,7 @@ extension `Performance Tests` {
         func `table document 100 renders - 20 rows`() throws {
             for _ in 0..<100 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("table") {
                             tag("tbody") {
                                 (0..<20).forEach { i in
@@ -159,7 +159,7 @@ extension `Performance Tests` {
         func `nested sections 50 renders - register-like`() throws {
             for _ in 0..<50 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("section") {
                             tag("h1") { "GEGEVENS PER AANDEELHOUDER" }
                             tag("h3") { "AANDEELHOUDER" }
@@ -259,7 +259,7 @@ extension `Performance Tests` {
         func `wide flat document 50 renders - 100 elements`() throws {
             for _ in 0..<50 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             (0..<100).forEach { i in
                                 tag("p") { "Paragraph \(i)" }

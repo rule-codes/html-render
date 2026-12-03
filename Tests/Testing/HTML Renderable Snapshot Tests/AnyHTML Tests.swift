@@ -8,8 +8,8 @@ struct `AnyHTML Tests` {
 
     @Test
     func `AnyHTML wraps HTML.Text`() throws {
-        let text = HTML.Text("Hello")
-        let anyHTML: HTML.AnyView = .init(text)
+        let text = WHATWG.HTML.Text("Hello")
+        let anyHTML: WHATWG.HTML.AnyView = .init(text)
         let rendered = try String(anyHTML)
         #expect(rendered == "Hello")
     }
@@ -17,9 +17,9 @@ struct `AnyHTML Tests` {
     @Test
     func `AnyHTML wraps HTML.Element`() throws {
         let element = tag("div") {
-            HTML.Text("Content")
+            WHATWG.HTML.Text("Content")
         }
-        let anyHTML: HTML.AnyView = .init(element)
+        let anyHTML: WHATWG.HTML.AnyView = .init(element)
         let rendered = try String(anyHTML)
         #expect(rendered.contains("<div>"))
         #expect(rendered.contains("Content"))
@@ -28,17 +28,17 @@ struct `AnyHTML Tests` {
 
     @Test
     func `AnyHTML wraps Empty`() throws {
-        let empty = HTML.Empty()
-        let anyHTML: HTML.AnyView = .init(empty)
+        let empty = WHATWG.HTML.Empty()
+        let anyHTML: WHATWG.HTML.AnyView = .init(empty)
         let rendered = try String(anyHTML)
         #expect(rendered.isEmpty)
     }
 
     @Test
     func `AnyHTML closure initializer`() throws {
-        let anyHTML = HTML.AnyView {
+        let anyHTML = WHATWG.HTML.AnyView {
             tag("span") {
-                HTML.Text("From closure")
+                WHATWG.HTML.Text("From closure")
             }
         }
         let rendered = try String(anyHTML)
@@ -48,16 +48,16 @@ struct `AnyHTML Tests` {
 
     @Test
     func `AnyHTML enables heterogeneous collections`() throws {
-        let text = HTML.Text("Text")
-        let div = tag("div") { HTML.Text("Div") }
-        let span = tag("span") { HTML.Text("Span") }
-        let elements: [HTML.AnyView] = [
+        let text = WHATWG.HTML.Text("Text")
+        let div = tag("div") { WHATWG.HTML.Text("Div") }
+        let span = tag("span") { WHATWG.HTML.Text("Span") }
+        let elements: [WHATWG.HTML.AnyView] = [
             .init(text),
             .init(div),
             .init(span),
         ]
 
-        let html = HTML.Group {
+        let html = WHATWG.HTML.Group {
             for element in elements {
                 element
             }
@@ -72,13 +72,13 @@ struct `AnyHTML Tests` {
     @Test
     func `AnyHTML preserves attributes`() throws {
         let element = tag("a") {
-            HTML.Text("Link")
+            WHATWG.HTML.Text("Link")
         }
         .attribute("href", "/page")
         .attribute("class", "nav-link")
 
-        let anyHTML: HTML.AnyView = .init(element)
-        let rendered = try String(HTML.Document { anyHTML })
+        let anyHTML: WHATWG.HTML.AnyView = .init(element)
+        let rendered = try String(WHATWG.HTML.Document { anyHTML })
         #expect(rendered.contains("href=\"/page\""))
         #expect(rendered.contains("class=\"nav-link\""))
     }
@@ -86,20 +86,20 @@ struct `AnyHTML Tests` {
     @Test
     func `AnyHTML preserves styles`() throws {
         let element = tag("div") {
-            HTML.Text("Styled")
+            WHATWG.HTML.Text("Styled")
         }
         .inlineStyle("color", "red")
 
-        let anyHTML: HTML.AnyView = .init(element)
-        let rendered = try String(HTML.Document { anyHTML })
+        let anyHTML: WHATWG.HTML.AnyView = .init(element)
+        let rendered = try String(WHATWG.HTML.Document { anyHTML })
         #expect(rendered.contains("color:red"))
     }
 
     @Test
     func `AnyHTML can wrap AnyHTML`() throws {
-        let text = HTML.Text("Inner")
-        let inner: HTML.AnyView = .init(text)
-        let outer: HTML.AnyView = .init(inner)
+        let text = WHATWG.HTML.Text("Inner")
+        let inner: WHATWG.HTML.AnyView = .init(text)
+        let outer: WHATWG.HTML.AnyView = .init(inner)
         let rendered = try String(outer)
         #expect(rendered == "Inner")
     }
@@ -108,14 +108,14 @@ struct `AnyHTML Tests` {
     func `AnyHTML with nested elements`() throws {
         let article = tag("article") {
             tag("h1") {
-                HTML.Text("Title")
+                WHATWG.HTML.Text("Title")
             }
             tag("p") {
-                HTML.Text("Content")
+                WHATWG.HTML.Text("Content")
             }
         }
 
-        let anyHTML: HTML.AnyView = .init(article)
+        let anyHTML: WHATWG.HTML.AnyView = .init(article)
         let rendered = try String(anyHTML)
         #expect(rendered.contains("<article>"))
         #expect(rendered.contains("<h1>"))
@@ -124,18 +124,18 @@ struct `AnyHTML Tests` {
 
     @Test
     func `AnyHTML for dynamic content selection`() throws {
-        func createContent(type: String) -> HTML.AnyView {
+        func createContent(type: String) -> WHATWG.HTML.AnyView {
             switch type {
             case "header":
-                let h1 = tag("h1") { HTML.Text("Header") }
+                let h1 = tag("h1") { WHATWG.HTML.Text("Header") }
                 return .init(h1)
 
             case "paragraph":
-                let p = tag("p") { HTML.Text("Paragraph") }
+                let p = tag("p") { WHATWG.HTML.Text("Paragraph") }
                 return .init(p)
 
             default:
-                let text = HTML.Text("Default")
+                let text = WHATWG.HTML.Text("Default")
                 return .init(text)
             }
         }
@@ -155,17 +155,17 @@ extension `Snapshot Tests` {
     struct `Any HTMLSnapshot Tests` {
         @Test
         func `AnyHTML type erasure snapshot`() {
-            let h1 = tag("h1") { HTML.Text("Title") }
-            let p1 = tag("p") { HTML.Text("First paragraph") }
-            let p2 = tag("p") { HTML.Text("Second paragraph") }
-            let elements: [HTML.AnyView] = [
+            let h1 = tag("h1") { WHATWG.HTML.Text("Title") }
+            let p1 = tag("p") { WHATWG.HTML.Text("First paragraph") }
+            let p2 = tag("p") { WHATWG.HTML.Text("Second paragraph") }
+            let elements: [WHATWG.HTML.AnyView] = [
                 .init(h1),
                 .init(p1),
                 .init(p2),
             ]
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("article") {
                         for element in elements {
                             element

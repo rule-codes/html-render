@@ -7,10 +7,10 @@ struct `Group Tests` {
 
     @Test
     func `Group with multiple elements`() throws {
-        let group = HTML.Group {
-            HTML.Text("first")
-            HTML.Text("second")
-            HTML.Text("third")
+        let group = WHATWG.HTML.Group {
+            WHATWG.HTML.Text("first")
+            WHATWG.HTML.Text("second")
+            WHATWG.HTML.Text("third")
         }
 
         let rendered = try String(group)
@@ -19,15 +19,15 @@ struct `Group Tests` {
 
     @Test
     func `Group with mixed content types`() throws {
-        let group = HTML.Group {
-            HTML.Text("text")
+        let group = WHATWG.HTML.Group {
+            WHATWG.HTML.Text("text")
             tag("span") {
-                HTML.Text("span content")
+                WHATWG.HTML.Text("span content")
             }
-            HTML.Text("more text")
+            WHATWG.HTML.Text("more text")
         }
 
-        let rendered = try String(HTML.Document { group })
+        let rendered = try String(WHATWG.HTML.Document { group })
         #expect(rendered.contains("text"))
         #expect(rendered.contains("<span>"))
         #expect(rendered.contains("span content"))
@@ -37,8 +37,8 @@ struct `Group Tests` {
 
     @Test
     func `Empty Group`() throws {
-        let group = HTML.Group {
-            HTML.Empty()
+        let group = WHATWG.HTML.Group {
+            WHATWG.HTML.Empty()
         }
 
         let rendered = try String(group)
@@ -47,13 +47,13 @@ struct `Group Tests` {
 
     @Test
     func `Nested Groups`() throws {
-        let outerGroup = HTML.Group {
-            HTML.Text("outer start")
-            HTML.Group {
-                HTML.Text("inner1")
-                HTML.Text("inner2")
+        let outerGroup = WHATWG.HTML.Group {
+            WHATWG.HTML.Text("outer start")
+            WHATWG.HTML.Group {
+                WHATWG.HTML.Text("inner1")
+                WHATWG.HTML.Text("inner2")
             }
-            HTML.Text("outer end")
+            WHATWG.HTML.Text("outer end")
         }
 
         let rendered = try String(outerGroup)
@@ -62,19 +62,19 @@ struct `Group Tests` {
 
     @Test
     func `Group with conditionals`() throws {
-        struct TestHTML: HTML.View {
+        struct TestHTML: WHATWG.HTML.View {
             let showFirst = true
             let showSecond = false
 
-            var body: some HTML.View {
-                HTML.Group {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Group {
                     if showFirst {
-                        HTML.Text("first")
+                        WHATWG.HTML.Text("first")
                     }
                     if showSecond {
-                        HTML.Text("second")
+                        WHATWG.HTML.Text("second")
                     }
-                    HTML.Text("always")
+                    WHATWG.HTML.Text("always")
                 }
             }
         }
@@ -87,9 +87,9 @@ struct `Group Tests` {
     @Test
     func `Group as transparent container`() throws {
         let element = tag("div") {
-            HTML.Group {
-                tag("p") { HTML.Text("paragraph 1") }
-                tag("p") { HTML.Text("paragraph 2") }
+            WHATWG.HTML.Group {
+                tag("p") { WHATWG.HTML.Text("paragraph 1") }
+                tag("p") { WHATWG.HTML.Text("paragraph 2") }
             }
         }
 
@@ -108,24 +108,24 @@ extension `Snapshot Tests` {
         @Test
         func `Group transparent container snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
-                        HTML.Group {
+                        WHATWG.HTML.Group {
                             tag("h2") {
-                                HTML.Text("Section Title")
+                                WHATWG.HTML.Text("Section Title")
                             }
                             tag("p") {
-                                HTML.Text("First paragraph in the group.")
+                                WHATWG.HTML.Text("First paragraph in the group.")
                             }
                             tag("p") {
-                                HTML.Text("Second paragraph in the group.")
+                                WHATWG.HTML.Text("Second paragraph in the group.")
                             }
                             tag("ul") {
                                 tag("li") {
-                                    HTML.Text("List item 1")
+                                    WHATWG.HTML.Text("List item 1")
                                 }
                                 tag("li") {
-                                    HTML.Text("List item 2")
+                                    WHATWG.HTML.Text("List item 2")
                                 }
                             }
                         }

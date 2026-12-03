@@ -9,17 +9,17 @@ public import WHATWG_HTML_Shared
 #if !hasFeature(Embedded)
     extension Async_Primitive::Async.Channel<ArraySlice<Byte>>.Bounded {
 
-        public init<View: HTML.View & Sendable>(
+        public init<View: WHATWG.HTML.View & Sendable>(
             chunkSize: Int = 4096,
-            configuration: HTML.Context.Configuration? = nil,
-            @HTML.Builder _ view: () -> View
+            configuration: WHATWG.HTML.Context.Configuration? = nil,
+            @WHATWG.HTML.Builder _ view: () -> View
         ) {
             self.init(capacity: Index<ArraySlice<Byte>>.Count(UInt(1)))
             let view = view()
             let config = configuration ?? .current
             let sender = self.sender
             Task.detached {
-                let state = Ownership.Mutable(HTML.Context(config))
+                let state = Ownership.Mutable(WHATWG.HTML.Context(config))
                 var context = Renderer.Document.Context.html(state: state)
                 context.render(view)
 
@@ -41,17 +41,17 @@ public import WHATWG_HTML_Shared
 
     extension Async_Primitive::Async.Channel<ArraySlice<Byte>>.Bounded {
 
-        public init<Document: HTML.Document.`Protocol` & Sendable>(
+        public init<Document: WHATWG.HTML.Document.`Protocol` & Sendable>(
             chunkSize: Int = 4096,
-            configuration: HTML.Context.Configuration? = nil,
-            @HTML.Builder _ document: () -> Document
+            configuration: WHATWG.HTML.Context.Configuration? = nil,
+            @WHATWG.HTML.Builder _ document: () -> Document
         ) {
             self.init(capacity: Index<ArraySlice<Byte>>.Count(UInt(1)))
             let document = document()
             let config = configuration ?? .current
             let sender = self.sender
             Task.detached {
-                var context = HTML.Context(config)
+                var context = WHATWG.HTML.Context(config)
                 Document._renderHTMLDocument(document, context: &context)
                 let allBytes = context.bytes
                 var offset = 0

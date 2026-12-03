@@ -3,9 +3,9 @@ public import Renderer
 public import Renderer_Document
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
-    public struct Text: HTML.View, Sendable {
+    public struct Text: WHATWG.HTML.View, Sendable {
 
         public let text: String
 
@@ -15,7 +15,7 @@ extension HTML {
     }
 }
 
-extension HTML.Text {
+extension WHATWG.HTML.Text {
     public typealias Body = Never
     public var body: Never { Self.unrendered }
 
@@ -27,14 +27,14 @@ extension HTML.Text {
     }
 
     public static func + (lhs: Self, rhs: Self) -> Self {
-        HTML.Text(lhs.text + rhs.text)
+        WHATWG.HTML.Text(lhs.text + rhs.text)
     }
 }
 
-extension HTML.Text: ExpressibleByStringLiteral {
+extension WHATWG.HTML.Text: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.init(value)
     }
 }
 
-extension HTML.Text: ExpressibleByStringInterpolation {}
+extension WHATWG.HTML.Text: ExpressibleByStringInterpolation {}

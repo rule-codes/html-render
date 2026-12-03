@@ -7,17 +7,17 @@ struct `Empty Tests` {
 
     @Test
     func `Empty renders nothing`() throws {
-        let empty = HTML.Empty()
+        let empty = WHATWG.HTML.Empty()
         let rendered = try String(empty)
         #expect(rendered.isEmpty)
     }
 
     @Test
     func `Empty in composition`() throws {
-        let group = HTML.Group {
-            HTML.Text("before")
-            HTML.Empty()
-            HTML.Text("after")
+        let group = WHATWG.HTML.Group {
+            WHATWG.HTML.Text("before")
+            WHATWG.HTML.Empty()
+            WHATWG.HTML.Text("after")
         }
 
         let rendered = try String(group)
@@ -26,7 +26,7 @@ struct `Empty Tests` {
 
     @Test
     func `Empty with attributes does nothing`() throws {
-        let empty = HTML.Empty()
+        let empty = WHATWG.HTML.Empty()
             .attribute("class", "test")
             .attribute("id", "empty")
 
@@ -36,14 +36,14 @@ struct `Empty Tests` {
 
     @Test
     func `Empty in conditional rendering`() throws {
-        struct TestHTML: HTML.View {
+        struct TestHTML: WHATWG.HTML.View {
             let showContent = false
 
-            var body: some HTML.View {
+            var body: some WHATWG.HTML.View {
                 if showContent {
-                    HTML.Text("visible")
+                    WHATWG.HTML.Text("visible")
                 } else {
-                    HTML.Empty()
+                    WHATWG.HTML.Empty()
                 }
             }
         }
@@ -55,10 +55,10 @@ struct `Empty Tests` {
 
     @Test
     func `Multiple Empty elements`() throws {
-        let group = HTML.Group {
-            HTML.Empty()
-            HTML.Empty()
-            HTML.Empty()
+        let group = WHATWG.HTML.Group {
+            WHATWG.HTML.Empty()
+            WHATWG.HTML.Empty()
+            WHATWG.HTML.Empty()
         }
 
         let rendered = try String(group)
@@ -75,30 +75,30 @@ extension `Snapshot Tests` {
             let showAlternate = true
 
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div") {
                         tag("h1") {
-                            HTML.Text("Content Display")
+                            WHATWG.HTML.Text("Content Display")
                         }
 
                         if showContent {
                             tag("section") {
-                                HTML.Text("Main content here")
+                                WHATWG.HTML.Text("Main content here")
                             }
                         } else {
-                            HTML.Empty()
+                            WHATWG.HTML.Empty()
                         }
 
                         if showAlternate {
                             tag("aside") {
-                                HTML.Text("Alternate content")
+                                WHATWG.HTML.Text("Alternate content")
                             }
                         } else {
-                            HTML.Empty()
+                            WHATWG.HTML.Empty()
                         }
 
                         tag("footer") {
-                            HTML.Text("Footer always shows")
+                            WHATWG.HTML.Text("Footer always shows")
                         }
                     }
                     .attribute("class", "container")
@@ -127,25 +127,25 @@ extension `Snapshot Tests` {
         @Test
         func `Empty mixed with content snapshot`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("article") {
                         tag("h1") {
-                            HTML.Text("Article Title")
+                            WHATWG.HTML.Text("Article Title")
                         }
 
-                        HTML.Empty()
+                        WHATWG.HTML.Empty()
 
                         tag("p") {
-                            HTML.Text("First paragraph of content.")
+                            WHATWG.HTML.Text("First paragraph of content.")
                         }
 
-                        HTML.Empty()
+                        WHATWG.HTML.Empty()
 
                         tag("p") {
-                            HTML.Text("Second paragraph of content.")
+                            WHATWG.HTML.Text("Second paragraph of content.")
                         }
 
-                        HTML.Empty()
+                        WHATWG.HTML.Empty()
                     }
                 }
             } matches: {

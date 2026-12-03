@@ -1,4 +1,4 @@
 public import Renderer
 public import WHATWG_HTML_Shared
 
-extension Array: HTML.View where Element: HTML.View {}
+extension Array: WHATWG.HTML.View where Element: WHATWG.HTML.View {}

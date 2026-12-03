@@ -4,9 +4,9 @@ public import Renderer
 public import Renderer_Document
 public import WHATWG_HTML_Shared
 
-extension HTML {
+extension WHATWG.HTML {
 
-    public struct Raw: HTML.View, Sendable {
+    public struct Raw: WHATWG.HTML.View, Sendable {
 
         public let bytes: [Byte]
 
@@ -20,7 +20,7 @@ extension HTML {
     }
 }
 
-extension HTML.Raw {
+extension WHATWG.HTML.Raw {
     public typealias Body = Never
     public var body: Never { Self.unrendered }
 
