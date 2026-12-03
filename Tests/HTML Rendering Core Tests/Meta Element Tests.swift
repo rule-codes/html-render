@@ -1,7 +1,7 @@
 import HTML_Rendering
 import HTML_Rendering_Core
-import WHATWG_HTML
 import Testing
+import WHATWG_HTML
 
 @Suite struct `Meta Element Tests` {
     @Test func `an Open Graph tag writes its key into property`() throws {

@@ -1,10 +1,10 @@
 import HTML_Rendering
-import WHATWG_HTML
 import Optic
 import Renderer
 import Renderer_Document
 import Testing
 import WHATWG_DOM
+import WHATWG_HTML
 
 @testable import HTML_Rendering_Core
 

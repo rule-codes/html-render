@@ -1,7 +1,7 @@
 import HTML_Rendering
 import HTML_Rendering_Core
-import WHATWG_HTML
 import Testing
+import WHATWG_HTML
 
 extension WHATWG.HTML.Class.Name {
     fileprivate static let row: Self = "row"

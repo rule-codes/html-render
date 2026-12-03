@@ -1,7 +1,7 @@
 import HTML_Rendering
 import HTML_Rendering_Core
-import WHATWG_HTML
 import Testing
+import WHATWG_HTML
 
 @Suite struct `Source Element Tests` {
     @Test func `a source writes its candidates as srcset`() throws {

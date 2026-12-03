@@ -1,6 +1,6 @@
 import HTML_Rendering_Core
-import WHATWG_HTML_Attributes
 public import RFC_5646
+import WHATWG_HTML_Attributes
 private import WHATWG_HTML_FormAttributes
 private import WHATWG_HTML_ScriptAttributes
 import WHATWG_HTML_TableAttributes

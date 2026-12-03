@@ -1,9 +1,9 @@
 import Byte
 import HTML_Rendering
 import HTML_Rendering_Core
-import WHATWG_HTML
 import RFC_8259
 import Testing
+import WHATWG_HTML
 
 @Suite struct `Script Element Tests` {
     @Test func `a script keeps its text and its attributes`() throws {
@@ -28,7 +28,7 @@ import Testing
     @Test func `scripts made in a loop are a view`() throws {
         let html = tag("head") {
             for text in ["a", "b"] {
-                WHATWG.HTML.Script.Element() { try! WHATWG.HTML.Script.Text(validating: text) }
+                WHATWG.HTML.Script.Element { try! WHATWG.HTML.Script.Text(validating: text) }
             }
         }
         #expect(try String(html) == "<head><script>a</script><script>b</script></head>")
@@ -36,7 +36,7 @@ import Testing
 
     @Test func `text is written as it is, never rewritten`() throws {
         let text = try WHATWG.HTML.Script.Text(validating: "a = '<!-- x -->' + '</scriptx>'")
-        let html = WHATWG.HTML.Script.Element() { text }
+        let html = WHATWG.HTML.Script.Element { text }
         #expect(try String(html) == "<script>a = '<!-- x -->' + '</scriptx>'</script>")
     }
 }
