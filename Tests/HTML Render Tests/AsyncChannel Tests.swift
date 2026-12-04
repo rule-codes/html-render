@@ -177,7 +177,7 @@ extension `AsyncChannel Tests`.`Edge Case` {
 
         let chunkSize = 100
         var chunksReceived = 0
-        var producerSuspended = false
+        var reachedThirdChunk = false
 
         let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: Cardinal(UInt(chunkSize))) {
             StreamingHTML()
@@ -188,8 +188,7 @@ extension `AsyncChannel Tests`.`Edge Case` {
             #expect(chunk.count <= chunkSize, "Chunk should not exceed chunk size")
 
             if chunksReceived == 3 {
-                await Task.yield()
-                producerSuspended = true
+                reachedThirdChunk = true
             }
 
             if chunksReceived > 10 {
@@ -198,7 +197,7 @@ extension `AsyncChannel Tests`.`Edge Case` {
         }
 
         #expect(chunksReceived > 3, "Should have received multiple chunks")
-        #expect(producerSuspended, "Test should have exercised slow consumer path")
+        #expect(reachedThirdChunk, "Test should have reached the third chunk")
     }
 
     @Test

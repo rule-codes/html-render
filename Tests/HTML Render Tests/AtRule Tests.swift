@@ -86,22 +86,22 @@ extension `HTML.AtRule Tests`.Test.Unit {
     @Test
     func `prefers-color-scheme dark`() {
         let atRule = WHATWG.HTML.AtRule(rawValue: "@media (prefers-color-scheme: dark)")
-        #expect(atRule.rawValue.contains("prefers-color-scheme"))
-        #expect(atRule.rawValue.contains("dark"))
+        #expect(atRule.description.contains("prefers-color-scheme"))
+        #expect(atRule.description.contains("dark"))
     }
 
     @Test
     func `prefers-reduced-motion`() {
         let atRule = WHATWG.HTML.AtRule(rawValue: "@media (prefers-reduced-motion: reduce)")
-        #expect(atRule.rawValue.contains("prefers-reduced-motion"))
+        #expect(atRule.description.contains("prefers-reduced-motion"))
     }
 
     @Test
     func `orientation`() {
         let landscape = WHATWG.HTML.AtRule(rawValue: "@media (orientation: landscape)")
         let portrait = WHATWG.HTML.AtRule(rawValue: "@media (orientation: portrait)")
-        #expect(landscape.rawValue.contains("landscape"))
-        #expect(portrait.rawValue.contains("portrait"))
+        #expect(landscape.description.contains("landscape"))
+        #expect(portrait.description.contains("portrait"))
     }
 
     @Test
@@ -119,8 +119,8 @@ extension `HTML.AtRule Tests`.Test.Unit {
     @Test
     func `combined breakpoints`() {
         let atRule = WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px) and (max-width: 991px)")
-        #expect(atRule.rawValue.contains("min-width"))
-        #expect(atRule.rawValue.contains("max-width"))
+        #expect(atRule.description.contains("min-width"))
+        #expect(atRule.description.contains("max-width"))
     }
 }
 

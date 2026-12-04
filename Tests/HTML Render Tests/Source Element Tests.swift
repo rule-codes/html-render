@@ -3,7 +3,7 @@ import HTML_Rendering_Core
 import Testing
 import WHATWG_HTML
 
-@Suite struct `Source Element Tests` {
+@Suite struct `Source Tests` {
     @Test func `a source writes its candidates as srcset`() throws {
         let html = WHATWG.HTML.Source.Element(type: "image/avif", srcset: .init(value: "a.avif 640w"), sizes: .init(value: "640px"))
         let text = try String(html)

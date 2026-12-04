@@ -115,10 +115,9 @@ extension `Async Tests`.Unit {
             }
         }
 
-        for i in 1...5 {
-            let html = TestHTML(id: i)
+        for html in (1...5).map(TestHTML.init(id:)) {
             let result = await String(html)
-            #expect(result.contains("ID: \(i)"))
+            #expect(result.contains("ID: \(html.id)"))
         }
     }
 }
@@ -142,8 +141,8 @@ extension `Async Tests`.`Edge Case` {
 extension `Async Tests`.Integration {
     @Test
     func `concurrent renders are isolated`() async throws {
-        let results = await withTaskGroup(of: String.self) { group in
-            for i in 0..<10 {
+        let results = try await withThrowingTaskGroup(of: String.self) { group in
+            (0..<10).forEach { i in
                 group.addTask {
                     let html = WHATWG.HTML.Document {
                         tag("div") {
@@ -151,12 +150,12 @@ extension `Async Tests`.Integration {
                         }
                         .inline(style: "order", "\(i)")
                     }
-                    return (try? String(html)) ?? ""
+                    return try String(html)
                 }
             }
 
             var collected: [String] = []
-            for await result in group {
+            for try await result in group {
                 collected.append(result)
             }
             return collected

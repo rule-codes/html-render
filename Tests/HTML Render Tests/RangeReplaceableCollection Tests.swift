@@ -4,18 +4,14 @@ import HTML_Rendering_Core
 import Testing
 import WHATWG_HTML
 
-enum `RangeReplaceableCollection UInt8 +HTML Tests` {}
-
-extension `RangeReplaceableCollection UInt8 +HTML Tests` {
-    @Suite
-    struct `RangeReplaceableCollection Byte HTML Tests` {
-        @Suite struct Unit {}
-        @Suite struct `Edge Case` {}
-        @Suite struct Integration {}
-    }
+@Suite
+struct `RangeReplaceableCollection Tests` {
+    @Suite struct Unit {}
+    @Suite struct `Edge Case` {}
+    @Suite struct Integration {}
 }
 
-extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollection Byte HTML Tests`.Unit {
+extension `RangeReplaceableCollection Tests`.Unit {
 
     @Test
     func `Array Byte renders HTML view`() {
@@ -102,7 +98,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
     }
 }
 
-extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollection Byte HTML Tests`.`Edge Case` {
+extension `RangeReplaceableCollection Tests`.`Edge Case` {
 
     @Test
     func `Array Byte renders empty HTML`() {
@@ -126,7 +122,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
     }
 }
 
-extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollection Byte HTML Tests`.Integration {
+extension `RangeReplaceableCollection Tests`.Integration {
 
     @Test
     func `Array Byte renders HTML document`() {
@@ -153,7 +149,7 @@ extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollec
     }
 }
 
-extension `RangeReplaceableCollection UInt8 +HTML Tests`.`RangeReplaceableCollection Byte HTML Tests`.Integration {
+extension `RangeReplaceableCollection Tests`.Integration {
     @Test
     func `raw rendering preserves every byte pattern`() {
         let input = (UInt8.min...UInt8.max).map(Byte.init(bitPattern:))

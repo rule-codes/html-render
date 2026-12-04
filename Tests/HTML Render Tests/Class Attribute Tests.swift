@@ -10,7 +10,7 @@ extension WHATWG.HTML.Class.Name {
     fileprivate static let open: Self = "open"
 }
 
-@Suite struct `Class Attribute Tests` {
+@Suite struct `Class Tests` {
     @Test func `class names become the class attribute`() throws {
         let html = tag("div") { WHATWG.HTML.Text("x") }.class(.row, .on)
         #expect(try String(html) == #"<div class="row on">x</div>"#)

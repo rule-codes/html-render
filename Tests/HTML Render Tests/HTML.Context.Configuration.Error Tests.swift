@@ -58,10 +58,10 @@ extension `HTML.Context.Configuration.Error Tests`.Test.Unit {
     func `can be handled with do-catch`() {
         let error = WHATWG.HTML.Context.Configuration.Error(message: "Test")
 
-        do {
+        do throws(WHATWG.HTML.Context.Configuration.Error) {
             throw error
         } catch {
-            #expect(error is WHATWG.HTML.Context.Configuration.Error)
+            #expect(error.message == "Test")
         }
     }
 

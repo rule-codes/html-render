@@ -4,12 +4,12 @@ import Testing
 @testable import HTML_Rendering_Core
 
 @Suite
-struct NeverHTMLTests {
+struct `Never Tests` {
     @Suite struct Unit {}
     @Suite struct Integration {}
 }
 
-extension NeverHTMLTests.Unit {
+extension `Never Tests`.Unit {
 
     @Test
     func `conforms to HTML.View`() {
@@ -54,7 +54,7 @@ extension NeverHTMLTests.Unit {
     }
 }
 
-extension NeverHTMLTests.Integration {
+extension `Never Tests`.Integration {
 
     @Test
     func `HTML.Text body is Never`() throws {

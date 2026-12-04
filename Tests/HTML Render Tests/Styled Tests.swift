@@ -4,13 +4,13 @@ import Testing
 import WHATWG_HTML
 
 @Suite
-struct HTMLStyledTests {
+struct `Styled Tests` {
     @Suite struct Unit {}
     @Suite struct `Edge Case` {}
     @Suite struct Integration {}
 }
 
-extension HTMLStyledTests.Unit {
+extension `Styled Tests`.Unit {
 
     @Test
     func `inlineStyle creates styled element`() throws {
@@ -151,7 +151,7 @@ extension HTMLStyledTests.Unit {
     }
 }
 
-extension HTMLStyledTests.`Edge Case` {
+extension `Styled Tests`.`Edge Case` {
 
     @Test
     func `empty style value`() throws {
@@ -165,7 +165,7 @@ extension HTMLStyledTests.`Edge Case` {
     }
 }
 
-extension HTMLStyledTests.Integration {
+extension `Styled Tests`.Integration {
 
     @Test
     func `conditional content with styles`() throws {

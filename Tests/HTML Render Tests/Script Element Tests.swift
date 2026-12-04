@@ -5,7 +5,7 @@ import RFC_8259
 import Testing
 import WHATWG_HTML
 
-@Suite struct `Script Element Tests` {
+@Suite struct `Script Tests` {
     @Test func `a script keeps its text and its attributes`() throws {
         let html = WHATWG.HTML.Script.Element(type: "module") { "let a = 1 < 2" }
         #expect(try String(html) == #"<script type="module">let a = 1 < 2</script>"#)
@@ -20,8 +20,8 @@ import WHATWG_HTML
     @Test func `the JSON text of a data block is the same JSON value`() throws {
         let value: IETF.RFC.`8259`.Value = .object(["a": .string("<b>"), "c": ["</script>", nil]])
         let text = WHATWG.HTML.Script.Text(json: value)
-        #expect(!text.rawValue.contains("<"))
-        let parsed = try IETF.RFC.`8259`.Decode.parse(text.rawValue.utf8.map { Byte(bitPattern: $0) })
+        #expect(!text.description.contains("<"))
+        let parsed = try IETF.RFC.`8259`.Decode.parse(text.description.utf8.map { Byte(bitPattern: $0) })
         #expect(parsed == value)
     }
 
