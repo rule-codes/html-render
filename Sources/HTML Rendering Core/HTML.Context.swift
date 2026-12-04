@@ -1,6 +1,7 @@
 import ASCII
 public import Buffer
 public import Buffer_Linear
+public import Buffer_Shared
 public import Byte
 import Dictionary
 public import Dictionary_Ordered
@@ -8,7 +9,6 @@ public import Hash_Indexed_Primitive
 public import Hash_Table_Primitive
 public import Memory
 public import Memory_Allocator
-public import Buffer_Shared
 public import Renderer
 public import Renderer_Document
 public import Storage
@@ -373,6 +373,7 @@ extension WHATWG.HTML.Context {
                 case 0x3E: entity = .html.greaterThan
                 case 0x22 where quotes: entity = .html.doubleQuotationMark
                 case 0x27 where quotes: entity = .html.apostrophe
+
                 default:
                     index += 1
                     continue

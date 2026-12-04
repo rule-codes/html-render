@@ -1,5 +1,6 @@
 import Buffer
 import Buffer_Linear
+import Buffer_Shared
 public import Byte
 import Dictionary_Ordered
 import Hash_Indexed_Primitive
@@ -7,7 +8,6 @@ import Hash_Table_Primitive
 import Memory
 import Memory_Allocator
 import Ownership
-import Buffer_Shared
 import Renderer
 import Renderer_Document
 import Storage

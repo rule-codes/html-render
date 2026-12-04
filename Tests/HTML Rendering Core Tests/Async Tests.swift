@@ -63,7 +63,7 @@ extension `Async Tests`.Unit {
         let bytes = [Byte](html)
         let result = String(decoding: bytes, as: UTF8.self)
 
-        for i in 1...5 {
+        (1...5).forEach { i in
             #expect(result.contains("Item \(i)"))
         }
     }
