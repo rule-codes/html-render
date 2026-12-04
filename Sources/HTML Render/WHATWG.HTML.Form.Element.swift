@@ -19,11 +19,3 @@ extension WHATWG.HTML.Form.Element {
             .target(self.target)
     }
 }
-
-// WHATWG HTML deprecates `accept` on a form, but a form that sets it still renders it.
-// Read through this requirement, the property gives no deprecation warning.
-private protocol Accepting {
-    var accept: WHATWG.HTML.Accept.Attribute? { get }
-}
-
-extension WHATWG.HTML.Form.Element: Accepting {}

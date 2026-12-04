@@ -12,15 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "HTML Rendering Core", targets: ["HTML Rendering Core"]),
-        .library(name: "HTML Attributes Rendering", targets: ["HTML Attributes Rendering"]),
-        .library(name: "HTML Elements Rendering", targets: ["HTML Elements Rendering"]),
-        .library(name: "HTML Rendering", targets: ["HTML Rendering"]),
-        .library(
-            name: "HTML Rendering Core Test Support",
-            targets: ["HTML Rendering Core Test Support"]
-        ),
-
+        .library(name: "HTML Render", targets: ["HTML Render"]),
+        .library(name: "HTML Render Test Support", targets: ["HTML Render Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -57,11 +50,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor"]),
         .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
         .package(url: "https://github.com/rule-codes/store", branch: "main"),
-        .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Carrier", "Map"]),
-        .package(url: "https://github.com/rule-codes/ratio", branch: "main", traits: ["Ordinal", "Difference"]),
-        .package(url: "https://github.com/rule-codes/span", branch: "main", traits: ["Iterator"]),
-        .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/affine", branch: "main", traits: ["Tagged", "Vector"]),
     ],
     targets: [
 
@@ -76,6 +64,7 @@ let package = Package(
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Shared", package: "whatwg-html"),
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(name: "Dictionary Ordered", package: "dictionary"),
                 .product(name: "Buffer Shared", package: "buffer"),
@@ -106,52 +95,46 @@ let package = Package(
                 .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Rendering Core"),
                 .product(name: "WHATWG HTML Attributes", package: "whatwg-html"),
+                .product(name: "WHATWG HTML FormAttributes", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Metadata", package: "whatwg-html"),
+                .product(name: "WHATWG HTML ScriptAttributes", package: "whatwg-html"),
+                .product(name: "WHATWG HTML TableAttributes", package: "whatwg-html"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
 
         .target(
-            name: "HTML Elements Rendering",
+            name: "HTML Render",
             dependencies: [
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Attributes Rendering"),
                 .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
+                .product(name: "WHATWG HTML Embedded", package: "whatwg-html"),
+                .product(name: "WHATWG HTML FormAttributes", package: "whatwg-html"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),
 
         .target(
-            name: "HTML Rendering",
+            name: "HTML Render Test Support",
             dependencies: [
-                .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
-                .target(name: "HTML Attributes Rendering"),
-                .target(name: "HTML Elements Rendering"),
-            ]
-        ),
-
-        .target(
-            name: "HTML Rendering Core Test Support",
-            dependencies: [
-                .target(name: "HTML Rendering Core"),
-                .product(name: "W3C CSS Shared", package: "w3c-css"),
+                .target(name: "HTML Render")
             ],
             path: "Tests/Support"
         ),
 
         .testTarget(
-            name: "HTML Rendering Core Tests",
+            name: "HTML Render Tests",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .target(name: "HTML Rendering Core"),
-                .target(name: "HTML Rendering"),
-                .target(name: "HTML Rendering Core Test Support"),
+                .target(name: "HTML Render"),
+                .target(name: "HTML Render Test Support"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
             ],
-            path: "Tests/HTML Rendering Core Tests"
+            path: "Tests/HTML Render Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

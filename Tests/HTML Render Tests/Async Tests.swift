@@ -1,5 +1,5 @@
 import Byte
-import HTML_Rendering
+import HTML_Render
 import Testing
 import WHATWG_HTML
 

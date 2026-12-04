@@ -1,6 +1,6 @@
 import ASCII
 import Byte
-import HTML_Rendering
+import HTML_Render
 import Renderer
 import Testing
 import WHATWG_HTML

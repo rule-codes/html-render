@@ -153,9 +153,6 @@ extension WHATWG.HTML.Tag.Element where Content: WHATWG.HTML.View {
         case "center": return WHATWG.HTML.Center.Element.self
         case "tt": return WHATWG.HTML.TeletypeText.Element.self
         case "frame": return WHATWG.HTML.Frame.Element.self
-        // The obsolete elements `font`, `big`, `strike`, `marquee`, `frameset`, `nobr` and
-        // `dir` are deprecated in WHATWG HTML. Each has no content category and the flow
-        // content model, which is what an unknown tag gets: a block that is not void.
         default: return nil
         }
     }
