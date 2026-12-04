@@ -1,5 +1,5 @@
 import Renderer
-public import W3C_CSS_MediaQueries
+public import W3C_CSS_Media_Queries
 public import WHATWG_HTML_Shared
 
 extension WHATWG.HTML {
@@ -12,7 +12,7 @@ extension WHATWG.HTML {
     public struct AtRule: RawRepresentable, Hashable, Sendable {
 
         /// The media query list, for a `@media` rule made from one.
-        public let media: W3C_CSS_MediaQueries.Media?
+        public let media: W3C.CSS.Media?
 
         public let rawValue: String
 
@@ -21,7 +21,7 @@ extension WHATWG.HTML {
             self.rawValue = rawValue
         }
 
-        public init(_ media: W3C_CSS_MediaQueries.Media) {
+        public init(_ media: W3C.CSS.Media) {
             self.media = media
             self.rawValue = media.rawValue
         }

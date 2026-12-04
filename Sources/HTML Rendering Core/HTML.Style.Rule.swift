@@ -14,7 +14,7 @@ extension WHATWG.HTML.Style {
 
         public let pseudo: WHATWG.HTML.Pseudo?
 
-        public init<P: W3C_CSS_Shared::Property>(
+        public init<P: W3C.CSS.Property>(
             _ property: P,
             atRule: WHATWG.HTML.AtRule? = nil,
             selector: WHATWG.HTML.Selector? = nil,

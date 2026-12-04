@@ -72,7 +72,7 @@ let package = Package(
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
-                .product(name: "W3C CSS MediaQueries", package: "w3c-css"),
+                .product(name: "W3C CSS Media Queries", package: "w3c-css"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .product(name: "Dictionary", package: "dictionary"),
@@ -148,7 +148,7 @@ let package = Package(
                 .target(name: "HTML Rendering"),
                 .target(name: "HTML Rendering Core Test Support"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
-                .product(name: "W3C CSS MediaQueries", package: "w3c-css"),
+                .product(name: "W3C CSS Media Queries", package: "w3c-css"),
             ],
             path: "Tests/HTML Rendering Core Tests"
         ),

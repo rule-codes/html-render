@@ -1,5 +1,5 @@
 import Testing
-import W3C_CSS_MediaQueries
+import W3C_CSS_Media_Queries
 
 @testable import HTML_Rendering_Core
 

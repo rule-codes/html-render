@@ -5,7 +5,7 @@ public import WHATWG_HTML_Shared
 
 extension WHATWG.HTML {
 
-    public struct Styled<Content, P: W3C_CSS_Shared::Property> {
+    public struct Styled<Content, P: W3C.CSS.Property> {
 
         public let content: Renderer.Document.Indirect<Content>
 
@@ -71,7 +71,7 @@ extension WHATWG.HTML.Styled: Sendable where Content: Sendable, P: Sendable {}
 
 extension WHATWG.HTML.View {
 
-    public func inlineStyle<P: W3C_CSS_Shared::Property>(
+    public func inlineStyle<P: W3C.CSS.Property>(
         _ property: P?
     ) -> WHATWG.HTML.Styled<Self, P> {
         let ctx = WHATWG.HTML.Style.Rule.Context.current

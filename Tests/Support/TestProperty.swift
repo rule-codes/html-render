@@ -1,4 +1,4 @@
-public struct TestProperty: W3C_CSS_Shared.Property, GlobalConvertible {
+public struct TestProperty: W3C.CSS.Property, W3C.CSS.GlobalConvertible {
     public static var property: String { "" }
     public let name: String
     public let value: String
@@ -8,7 +8,7 @@ public struct TestProperty: W3C_CSS_Shared.Property, GlobalConvertible {
         self.value = value
     }
 
-    public static func global(_ global: Global) -> Self {
+    public static func global(_ global: W3C.CSS.Global) -> Self {
         Self("", global.description)
     }
 
@@ -16,8 +16,8 @@ public struct TestProperty: W3C_CSS_Shared.Property, GlobalConvertible {
         value
     }
 
-    public var declaration: Declaration {
-        Declaration(name: .init(name), value: value)
+    public var declaration: W3C.CSS.Declaration {
+        W3C.CSS.Declaration(name: .init(name), value: value)
     }
 }
 
