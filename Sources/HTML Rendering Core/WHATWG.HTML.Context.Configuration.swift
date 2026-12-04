@@ -1,5 +1,6 @@
 import ASCII
 public import Byte
+public import Cardinal
 import Renderer
 public import WHATWG_HTML_Shared
 
@@ -19,13 +20,36 @@ extension WHATWG.HTML.Context {
             forceImportant: Bool,
             indentation: [Byte],
             newline: [Byte],
-            reservedCapacity: Int
+            reservedCapacity: Cardinal
         ) {
             self.forceImportant = forceImportant
             self.indentation = indentation
             self.newline = newline
-            self.reservedCapacity = reservedCapacity
+            self.reservedCapacity = Int(clamping: reservedCapacity)
         }
+    }
+}
+
+extension WHATWG.HTML.Context.Configuration {
+
+    @available(
+        *,
+        deprecated,
+        message: "rewrite: init(forceImportant: $0, indentation: $1, newline: $2, reservedCapacity: Cardinal(UInt(clamping: $3)))"
+    )
+    @_disfavoredOverload
+    public init(
+        forceImportant: Bool,
+        indentation: [Byte],
+        newline: [Byte],
+        reservedCapacity: some BinaryInteger
+    ) {
+        self.init(
+            forceImportant: forceImportant,
+            indentation: indentation,
+            newline: newline,
+            reservedCapacity: Cardinal(UInt(clamping: reservedCapacity))
+        )
     }
 }
 

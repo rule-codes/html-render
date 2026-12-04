@@ -17,6 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/optic", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-wai-aria", branch: "main"),
@@ -57,6 +58,7 @@ let package = Package(
             name: "HTML Rendering Core",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "ASCII", package: "ascii"),

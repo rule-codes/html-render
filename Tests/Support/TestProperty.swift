@@ -22,8 +22,19 @@ public struct TestProperty: W3C.CSS.Property, W3C.CSS.GlobalConvertible {
 }
 
 extension WHATWG.HTML.View {
+    @available(*, deprecated, renamed: "inline(style:_:atRule:selector:pseudo:)")
     public func inlineStyle(
         _ property: String,
+        _ value: String,
+        atRule: WHATWG.HTML.AtRule? = nil,
+        selector: WHATWG.HTML.Selector? = nil,
+        pseudo: WHATWG.HTML.Pseudo? = nil
+    ) -> WHATWG.HTML.Styled<Self, TestProperty> {
+        inline(style: property, value, atRule: atRule, selector: selector, pseudo: pseudo)
+    }
+
+    public func inline(
+        style property: String,
         _ value: String,
         atRule: WHATWG.HTML.AtRule? = nil,
         selector: WHATWG.HTML.Selector? = nil,

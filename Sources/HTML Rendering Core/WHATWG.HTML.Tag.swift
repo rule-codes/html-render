@@ -52,56 +52,36 @@ extension WHATWG.HTML.Tag {
     }
 
     @inlinable
-    public static var headOpen: [Byte] {
-        [
-            .ascii.lessThanSign,
-            .ascii.h, .ascii.e, .ascii.a, .ascii.d,
-            .ascii.greaterThanSign,
-        ]
+    public static func open(_ name: String) -> [Byte] {
+        [.ascii.lessThanSign] + name.utf8.map(Byte.init(bitPattern:)) + [.ascii.greaterThanSign]
     }
 
     @inlinable
-    public static var headClose: [Byte] {
-        [
-            .ascii.lessThanSign, .ascii.slant,
-            .ascii.h, .ascii.e, .ascii.a, .ascii.d,
-            .ascii.greaterThanSign,
-        ]
+    public static func close(_ name: String) -> [Byte] {
+        [.ascii.lessThanSign, .ascii.slant] + name.utf8.map(Byte.init(bitPattern:)) + [.ascii.greaterThanSign]
     }
 
+    @available(*, deprecated, message: "rewrite: open(\"head\")")
     @inlinable
-    public static var bodyOpen: [Byte] {
-        [
-            .ascii.lessThanSign,
-            .ascii.b, .ascii.o, .ascii.d, .ascii.y,
-            .ascii.greaterThanSign,
-        ]
-    }
+    public static var headOpen: [Byte] { open("head") }
 
+    @available(*, deprecated, message: "rewrite: close(\"head\")")
     @inlinable
-    public static var bodyClose: [Byte] {
-        [
-            .ascii.lessThanSign, .ascii.slant,
-            .ascii.b, .ascii.o, .ascii.d, .ascii.y,
-            .ascii.greaterThanSign,
-        ]
-    }
+    public static var headClose: [Byte] { close("head") }
 
+    @available(*, deprecated, message: "rewrite: open(\"body\")")
     @inlinable
-    public static var styleOpen: [Byte] {
-        [
-            .ascii.lessThanSign,
-            .ascii.s, .ascii.t, .ascii.y, .ascii.l, .ascii.e,
-            .ascii.greaterThanSign,
-        ]
-    }
+    public static var bodyOpen: [Byte] { open("body") }
 
+    @available(*, deprecated, message: "rewrite: close(\"body\")")
     @inlinable
-    public static var styleClose: [Byte] {
-        [
-            .ascii.lessThanSign, .ascii.slant,
-            .ascii.s, .ascii.t, .ascii.y, .ascii.l, .ascii.e,
-            .ascii.greaterThanSign,
-        ]
-    }
+    public static var bodyClose: [Byte] { close("body") }
+
+    @available(*, deprecated, message: "rewrite: open(\"style\")")
+    @inlinable
+    public static var styleOpen: [Byte] { open("style") }
+
+    @available(*, deprecated, message: "rewrite: close(\"style\")")
+    @inlinable
+    public static var styleClose: [Byte] { close("style") }
 }

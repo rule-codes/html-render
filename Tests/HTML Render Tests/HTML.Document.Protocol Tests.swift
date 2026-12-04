@@ -46,12 +46,12 @@ extension `HTML.__DocumentProtocol._render Tests` {
             tag("div") {
                 WHATWG.HTML.Text("BODY_MARKER")
             }
-            .inlineStyle("color", "red")
+            .inline(style: "color", "red")
         } head: {
             tag("title") {
                 WHATWG.HTML.Text("HEAD_MARKER")
             }
-            .inlineStyle("color", "blue")
+            .inline(style: "color", "blue")
         }
 
         let rendered = try String(document)

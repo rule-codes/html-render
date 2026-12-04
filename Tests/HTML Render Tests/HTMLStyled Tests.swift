@@ -17,7 +17,7 @@ extension HTMLStyledTests.Unit {
         let html = tag("div") {
             WHATWG.HTML.Text("Styled content")
         }
-        .inlineStyle("color", "red")
+        .inline(style: "color", "red")
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:red"))
@@ -28,9 +28,9 @@ extension HTMLStyledTests.Unit {
         let html = tag("div") {
             WHATWG.HTML.Text("Content")
         }
-        .inlineStyle("color", "red")
-        .inlineStyle("margin", "10px")
-        .inlineStyle("padding", "5px")
+        .inline(style: "color", "red")
+        .inline(style: "margin", "10px")
+        .inline(style: "padding", "5px")
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:red"))
@@ -43,7 +43,7 @@ extension HTMLStyledTests.Unit {
         let html = tag("span") {
             WHATWG.HTML.Text("Original content")
         }
-        .inlineStyle("font-weight", "bold")
+        .inline(style: "font-weight", "bold")
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("Original content"))
@@ -57,7 +57,7 @@ extension HTMLStyledTests.Unit {
                 WHATWG.HTML.Text("Paragraph")
             }
         }
-        .inlineStyle("background", "white")
+        .inline(style: "background", "white")
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<div"))
@@ -70,9 +70,9 @@ extension HTMLStyledTests.Unit {
         let html = tag("div") {
             WHATWG.HTML.Text("Multi-styled")
         }
-        .inlineStyle("color", "blue")
-        .inlineStyle("background-color", "yellow")
-        .inlineStyle("border", "1px solid black")
+        .inline(style: "color", "blue")
+        .inline(style: "background-color", "yellow")
+        .inline(style: "border", "1px solid black")
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("color:blue"))
@@ -85,8 +85,8 @@ extension HTMLStyledTests.Unit {
         let html = tag("div") {
             WHATWG.HTML.Text("Responsive")
         }
-        .inlineStyle(
-            "display",
+        .inline(
+            style: "display",
             "none",
             atRule: .init(rawValue: "@media print"),
             selector: nil,
@@ -103,15 +103,15 @@ extension HTMLStyledTests.Unit {
         let html = tag("div") {
             WHATWG.HTML.Text("Content")
         }
-        .inlineStyle(
-            "width",
+        .inline(
+            style: "width",
             "100%",
             atRule: .init(rawValue: "@media (max-width: 768px)"),
             selector: nil,
             pseudo: nil
         )
-        .inlineStyle(
-            "width",
+        .inline(
+            style: "width",
             "50%",
             atRule: .init(rawValue: "@media (min-width: 769px)"),
             selector: nil,
@@ -129,7 +129,7 @@ extension HTMLStyledTests.Unit {
             WHATWG.HTML.Text("Hover me")
         }
         .attribute("href", "#")
-        .inlineStyle("color", "red", pseudo: .hover)
+        .inline(style: "color", "red", pseudo: .hover)
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains(":hover"))
@@ -141,7 +141,7 @@ extension HTMLStyledTests.Unit {
         let original = tag("div") {
             WHATWG.HTML.Text("Erased")
         }
-        .inlineStyle("color", "green")
+        .inline(style: "color", "green")
 
         let erased: WHATWG.HTML.AnyView = .init(original)
         let rendered = try String(WHATWG.HTML.Document { erased })
@@ -158,7 +158,7 @@ extension HTMLStyledTests.`Edge Case` {
         let html = tag("div") {
             WHATWG.HTML.Text("Content")
         }
-        .inlineStyle("color", "")
+        .inline(style: "color", "")
 
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<div"))
@@ -175,12 +175,12 @@ extension HTMLStyledTests.Integration {
                 tag("div") {
                     WHATWG.HTML.Text("First")
                 }
-                .inlineStyle("color", "red")
+                .inline(style: "color", "red")
             } else {
                 tag("div") {
                     WHATWG.HTML.Text("Second")
                 }
-                .inlineStyle("color", "blue")
+                .inline(style: "color", "blue")
             }
         }
 
@@ -197,7 +197,7 @@ extension HTMLStyledTests.Integration {
                 tag("span") {
                     WHATWG.HTML.Text(color)
                 }
-                .inlineStyle("color", color)
+                .inline(style: "color", color)
             }
         }
 

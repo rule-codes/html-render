@@ -4,6 +4,8 @@ extension WHATWG.HTML.Style.Rule {
 
     public struct Context: Sendable, Hashable {
 
+        // swift-linter:disable:next compound identifier
+        // REASON: `atRule` names the CSS at-rule (CSS Syntax Level 3) under which the rule applies, the same word as the `atRule:` labels of this package
         public let atRule: WHATWG.HTML.AtRule?
 
         public let selector: WHATWG.HTML.Selector?

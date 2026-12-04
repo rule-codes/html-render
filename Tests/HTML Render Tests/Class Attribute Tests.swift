@@ -35,7 +35,7 @@ extension WHATWG.HTML.Class.Name {
     }
 
     @Test func `a class set on a styled element keeps the generated class`() throws {
-        let html = tag("div") { WHATWG.HTML.Text("x") }.class(.row).inlineStyle("color", "red")
+        let html = tag("div") { WHATWG.HTML.Text("x") }.class(.row).inline(style: "color", "red")
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("row"))
         #expect(rendered.contains("color-0"))

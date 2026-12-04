@@ -71,8 +71,15 @@ extension WHATWG.HTML.Styled: Sendable where Content: Sendable, P: Sendable {}
 
 extension WHATWG.HTML.View {
 
+    @available(*, deprecated, renamed: "inline(style:)")
     public func inlineStyle<P: W3C.CSS.Property>(
         _ property: P?
+    ) -> WHATWG.HTML.Styled<Self, P> {
+        inline(style: property)
+    }
+
+    public func inline<P: W3C.CSS.Property>(
+        style property: P?
     ) -> WHATWG.HTML.Styled<Self, P> {
         let ctx = WHATWG.HTML.Style.Rule.Context.current
         return WHATWG.HTML.Styled(

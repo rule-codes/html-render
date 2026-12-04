@@ -29,6 +29,8 @@ extension WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " > " + self.rawValue)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name of the next-sibling combinator `+` in Selectors Level 4
     public func nextSibling(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " + " + self.rawValue)
     }
@@ -37,6 +39,8 @@ extension WHATWG.HTML.Selector {
         nextSibling(of: other)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the name of the subsequent-sibling combinator `~` in Selectors Level 4
     public func subsequentSibling(of other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
         .init(rawValue: other.rawValue + " ~ " + self.rawValue)
     }
@@ -68,20 +72,40 @@ extension WHATWG.HTML.Selector {
 
 extension WHATWG.HTML.Selector {
 
-    public func withClass(_ className: String) -> WHATWG.HTML.Selector {
+    public func and(class className: String) -> WHATWG.HTML.Selector {
         self.and(.class(className))
     }
 
-    public func withId(_ idName: String) -> WHATWG.HTML.Selector {
+    public func and(id idName: String) -> WHATWG.HTML.Selector {
         self.and(.id(idName))
     }
 
-    public func withAttribute(_ name: String, equals value: String) -> WHATWG.HTML.Selector {
+    public func and(attribute name: String, equals value: String) -> WHATWG.HTML.Selector {
         self.and(.attribute(name, equals: value))
     }
 
-    public func withPseudo(_ pseudo: WHATWG.HTML.Pseudo) -> WHATWG.HTML.Selector {
+    public func and(pseudo: WHATWG.HTML.Pseudo) -> WHATWG.HTML.Selector {
         .init(rawValue: self.rawValue + pseudo.rawValue)
+    }
+
+    @available(*, deprecated, renamed: "and(class:)")
+    public func withClass(_ className: String) -> WHATWG.HTML.Selector {
+        self.and(class: className)
+    }
+
+    @available(*, deprecated, renamed: "and(id:)")
+    public func withId(_ idName: String) -> WHATWG.HTML.Selector {
+        self.and(id: idName)
+    }
+
+    @available(*, deprecated, renamed: "and(attribute:equals:)")
+    public func withAttribute(_ name: String, equals value: String) -> WHATWG.HTML.Selector {
+        self.and(attribute: name, equals: value)
+    }
+
+    @available(*, deprecated, renamed: "and(pseudo:)")
+    public func withPseudo(_ pseudo: WHATWG.HTML.Pseudo) -> WHATWG.HTML.Selector {
+        self.and(pseudo: pseudo)
     }
 }
 
@@ -142,29 +166,79 @@ extension WHATWG.HTML.Selector {
 
 extension WHATWG.HTML.Selector {
 
-    public static func inputType(_ type: String) -> Self {
+    public static func input(type: String) -> Self {
         "input[type=\"\(type)\"]"
     }
 
-    public static let inputText: Self = "input[type=\"text\"]"
-    public static let inputPassword: Self = "input[type=\"password\"]"
-    public static let inputEmail: Self = "input[type=\"email\"]"
-    public static let inputNumber: Self = "input[type=\"number\"]"
-    public static let inputTel: Self = "input[type=\"tel\"]"
-    public static let inputUrl: Self = "input[type=\"url\"]"
-    public static let inputSearch: Self = "input[type=\"search\"]"
-    public static let inputDate: Self = "input[type=\"date\"]"
-    public static let inputTime: Self = "input[type=\"time\"]"
-    public static let inputDatetime: Self = "input[type=\"datetime-local\"]"
-    public static let inputMonth: Self = "input[type=\"month\"]"
-    public static let inputWeek: Self = "input[type=\"week\"]"
-    public static let inputColor: Self = "input[type=\"color\"]"
-    public static let inputRange: Self = "input[type=\"range\"]"
-    public static let inputFile: Self = "input[type=\"file\"]"
-    public static let inputCheckbox: Self = "input[type=\"checkbox\"]"
-    public static let inputRadio: Self = "input[type=\"radio\"]"
-    public static let inputSubmit: Self = "input[type=\"submit\"]"
-    public static let inputReset: Self = "input[type=\"reset\"]"
-    public static let inputButton: Self = "input[type=\"button\"]"
-    public static let inputHidden: Self = "input[type=\"hidden\"]"
+    public static func input(_ type: WHATWG.HTML.Input.`Type`.Attribute) -> Self {
+        input(type: type.description)
+    }
+
+    @available(*, deprecated, renamed: "input(type:)")
+    public static func inputType(_ type: String) -> Self {
+        input(type: type)
+    }
+
+    @available(*, deprecated, message: "rewrite: input(.text)")
+    public static var inputText: Self { input(.text) }
+
+    @available(*, deprecated, message: "rewrite: input(.password)")
+    public static var inputPassword: Self { input(.password) }
+
+    @available(*, deprecated, message: "rewrite: input(.email)")
+    public static var inputEmail: Self { input(.email) }
+
+    @available(*, deprecated, message: "rewrite: input(.number)")
+    public static var inputNumber: Self { input(.number) }
+
+    @available(*, deprecated, message: "rewrite: input(.tel)")
+    public static var inputTel: Self { input(.tel) }
+
+    @available(*, deprecated, message: "rewrite: input(.url)")
+    public static var inputUrl: Self { input(.url) }
+
+    @available(*, deprecated, message: "rewrite: input(.search)")
+    public static var inputSearch: Self { input(.search) }
+
+    @available(*, deprecated, message: "rewrite: input(.date)")
+    public static var inputDate: Self { input(.date) }
+
+    @available(*, deprecated, message: "rewrite: input(.time)")
+    public static var inputTime: Self { input(.time) }
+
+    @available(*, deprecated, message: "rewrite: input(.datetimeLocal)")
+    public static var inputDatetime: Self { input(.datetimeLocal) }
+
+    @available(*, deprecated, message: "rewrite: input(.month)")
+    public static var inputMonth: Self { input(.month) }
+
+    @available(*, deprecated, message: "rewrite: input(.week)")
+    public static var inputWeek: Self { input(.week) }
+
+    @available(*, deprecated, message: "rewrite: input(.color)")
+    public static var inputColor: Self { input(.color) }
+
+    @available(*, deprecated, message: "rewrite: input(.range)")
+    public static var inputRange: Self { input(.range) }
+
+    @available(*, deprecated, message: "rewrite: input(.file)")
+    public static var inputFile: Self { input(.file) }
+
+    @available(*, deprecated, message: "rewrite: input(.checkbox)")
+    public static var inputCheckbox: Self { input(.checkbox) }
+
+    @available(*, deprecated, message: "rewrite: input(.radio)")
+    public static var inputRadio: Self { input(.radio) }
+
+    @available(*, deprecated, message: "rewrite: input(.submit)")
+    public static var inputSubmit: Self { input(.submit) }
+
+    @available(*, deprecated, message: "rewrite: input(.reset)")
+    public static var inputReset: Self { input(.reset) }
+
+    @available(*, deprecated, message: "rewrite: input(.button)")
+    public static var inputButton: Self { input(.button) }
+
+    @available(*, deprecated, message: "rewrite: input(.hidden)")
+    public static var inputHidden: Self { input(.hidden) }
 }

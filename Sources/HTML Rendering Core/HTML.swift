@@ -28,6 +28,8 @@ extension WHATWG.HTML {
         .ascii.semicolon,
     ]
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the escape of U+003C LESS-THAN SIGN, named as its siblings are for the Unicode name of their character
     public static let lessThan: [Byte] = [
         .ascii.ampersand,
         .ascii.l,
@@ -35,6 +37,8 @@ extension WHATWG.HTML {
         .ascii.semicolon,
     ]
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the escape of U+003E GREATER-THAN SIGN, named as its siblings are for the Unicode name of their character
     public static let greaterThan: [Byte] = [
         .ascii.ampersand,
         .ascii.g,

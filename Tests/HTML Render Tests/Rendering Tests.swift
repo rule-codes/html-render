@@ -68,7 +68,7 @@ extension `Rendering Tests`.Unit {
         var context = WHATWG.HTML.Context(.pretty)
 
         let style = WHATWG.HTML.Style.Rule(declaration: "color:red;font-size:16px")
-        _ = context.pushStyle(style)
+        _ = context.register(style)
 
         let stylesheet = context.stylesheet
         #expect(stylesheet.contains("color:red"))

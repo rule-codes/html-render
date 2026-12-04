@@ -228,7 +228,7 @@ extension WHATWG.HTML.Context {
         _popBlock(&context)
     }
 
-    public mutating func lineBreak() {
+    public mutating func `break`(_ kind: Renderer.Document.Action.Break) {
         let isPrettyPrinting = !configuration.newline.isEmpty
         if isPrettyPrinting {
             if !bytes.isEmpty {
@@ -236,18 +236,21 @@ extension WHATWG.HTML.Context {
             }
             bytes.append(contentsOf: currentIndentation)
         }
-        write(utf8: "<br>")
+        switch kind {
+        case .line: write(utf8: "<br>")
+        case .thematic: write(utf8: "<hr>")
+        case .page: write(utf8: "<div style=\"page-break-after:always\"></div>")
+        }
     }
 
+    @available(*, deprecated, message: "rewrite: break(.line)")
+    public mutating func lineBreak() {
+        self.break(.line)
+    }
+
+    @available(*, deprecated, message: "rewrite: break(.thematic)")
     public mutating func thematicBreak() {
-        let isPrettyPrinting = !configuration.newline.isEmpty
-        if isPrettyPrinting {
-            if !bytes.isEmpty {
-                bytes.append(contentsOf: configuration.newline)
-            }
-            bytes.append(contentsOf: currentIndentation)
-        }
-        write(utf8: "<hr>")
+        self.break(.thematic)
     }
 
     public mutating func image(source: String, alt: String) {
@@ -294,15 +297,9 @@ extension WHATWG.HTML.Context {
         context.writeClosingTag("a")
     }
 
+    @available(*, deprecated, message: "rewrite: break(.page)")
     public mutating func pageBreak() {
-        let isPrettyPrinting = !configuration.newline.isEmpty
-        if isPrettyPrinting {
-            if !bytes.isEmpty {
-                bytes.append(contentsOf: configuration.newline)
-            }
-            bytes.append(contentsOf: currentIndentation)
-        }
-        write(utf8: "<div style=\"page-break-after:always\"></div>")
+        self.break(.page)
     }
 }
 
@@ -470,8 +467,14 @@ extension WHATWG.HTML.Context {
     public static func _pushElement(
         _ context: inout Self,
         tagName: String,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the parameters are the arguments of renderer's `Renderer.Document.Push` and `Renderer.Document.Pop` closures, which this hook receives as they are
         isBlock: Bool,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the parameters are the arguments of renderer's `Renderer.Document.Push` and `Renderer.Document.Pop` closures, which this hook receives as they are
         isVoid: Bool,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the parameters are the arguments of renderer's `Renderer.Document.Push` and `Renderer.Document.Pop` closures, which this hook receives as they are
         isPreElement: Bool
     ) {
         let isPrettyPrinting = !context.configuration.newline.isEmpty
@@ -521,6 +524,8 @@ extension WHATWG.HTML.Context {
         )
     }
 
+    // swift-linter:disable:next bool public parameter
+    // REASON: the parameters are the arguments of renderer's `Renderer.Document.Push` and `Renderer.Document.Pop` closures, which this hook receives as they are
     public static func _popElement(_ context: inout Self, isBlock: Bool) {
         guard let state = context.stateStack.popLast() else { return }
 
@@ -549,13 +554,20 @@ extension WHATWG.HTML.Context {
             selector: selector.map { WHATWG.HTML.Selector(rawValue: $0) },
             pseudo: pseudo.map { WHATWG.HTML.Pseudo(rawValue: $0) }
         )
-        return pushStyle(style)
+        return register(style)
     }
 }
 
 extension WHATWG.HTML.Context {
 
+    @available(*, deprecated, renamed: "register(_:)")
     public mutating func pushStyle(
+        _ style: WHATWG.HTML.Style.Rule
+    ) -> String {
+        register(style)
+    }
+
+    public mutating func register(
         _ style: WHATWG.HTML.Style.Rule
     ) -> String {
         if let existing = styles[style] {
@@ -570,7 +582,12 @@ extension WHATWG.HTML.Context {
 
 extension WHATWG.HTML.Context {
 
-    public func stylesheetBytes(baseIndentation: [Byte] = []) -> ContiguousArray<Byte> {
+    @available(*, deprecated, renamed: "stylesheet(baseIndentation:)")
+    public func stylesheetBytes(baseIndentation: [Byte]) -> ContiguousArray<Byte> {
+        stylesheet(baseIndentation: baseIndentation)
+    }
+
+    public func stylesheet(baseIndentation: [Byte] = []) -> ContiguousArray<Byte> {
 
         var grouped: [WHATWG.HTML.AtRule?: [(style: WHATWG.HTML.Style.Rule, className: String)]] = [:]
         var groupOrder: [WHATWG.HTML.AtRule?] = []
@@ -632,12 +649,13 @@ extension WHATWG.HTML.Context {
         return sheet
     }
 
+    @available(*, deprecated, message: "rewrite: stylesheet()")
     public var stylesheetBytes: ContiguousArray<Byte> {
-        stylesheetBytes(baseIndentation: [])
+        stylesheet(baseIndentation: [])
     }
 
     public var stylesheet: String {
-        String(decoding: stylesheetBytes, as: UTF8.self)
+        String(decoding: stylesheet(baseIndentation: []), as: UTF8.self)
     }
 }
 

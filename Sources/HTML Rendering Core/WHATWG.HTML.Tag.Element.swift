@@ -7,7 +7,7 @@ extension WHATWG.HTML.Tag {
 
     public struct Element<Content> {
 
-        public let tagName: String
+        public let name: String
 
         public let isBlock: Bool
 
@@ -161,7 +161,7 @@ extension WHATWG.HTML.Tag.Element where Content: WHATWG.HTML.View {
         for tagType: Tag.Type,
         @WHATWG.HTML.Builder content: () -> Content? = { Never?.none }
     ) {
-        self.tagName = Tag.tag
+        self.name = Tag.tag
         self.isBlock = !Tag.categories.contains(.phrasing)
         self.isVoid = Tag.content.model == .nothing
         self.isPreElement = Tag.tag == "pre"
@@ -181,10 +181,16 @@ extension WHATWG.HTML.Tag.Element where Content: WHATWG.HTML.View {
             self.isBlock = true
             self.isVoid = false
         }
-        self.tagName = tag
+        self.name = tag
         self.isPreElement = tag == "pre"
         self.content = content()
     }
+}
+
+extension WHATWG.HTML.Tag.Element {
+
+    @available(*, deprecated, renamed: "name")
+    public var tagName: String { name }
 }
 
 extension WHATWG.HTML.Tag.Element: Renderer.Document.View where Content: WHATWG.HTML.View {
@@ -197,7 +203,7 @@ extension WHATWG.HTML.Tag.Element: Renderer.Document.View where Content: WHATWG.
     ) {
         context.open(
             push: .element(
-                tagName: view.tagName,
+                tagName: view.name,
                 isBlock: view.isBlock,
                 isVoid: view.isVoid,
                 isPreElement: view.isPreElement

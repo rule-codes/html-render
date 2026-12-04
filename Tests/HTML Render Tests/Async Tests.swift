@@ -75,8 +75,8 @@ extension `Async Tests`.Unit {
                 tag("div") {
                     WHATWG.HTML.Text("Styled")
                 }
-                .inlineStyle("color", "red")
-                .inlineStyle("font-size", "16px")
+                .inline(style: "color", "red")
+                .inline(style: "font-size", "16px")
             }
         }
 
@@ -149,7 +149,7 @@ extension `Async Tests`.Integration {
                         tag("div") {
                             WHATWG.HTML.Text("Item \(i)")
                         }
-                        .inlineStyle("order", "\(i)")
+                        .inline(style: "order", "\(i)")
                     }
                     return (try? String(html)) ?? ""
                 }
@@ -200,7 +200,7 @@ extension `Async Tests`.Integration {
                 tag("main") {
                     WHATWG.HTML.Text("Body content")
                 }
-                .inlineStyle("color", "blue")
+                .inline(style: "color", "blue")
             }
         }
 

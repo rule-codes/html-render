@@ -50,6 +50,8 @@ extension WHATWG.HTML.Context.Attributes {
         }
     }
 
+    // swift-linter:disable:next bool public parameter
+    // REASON: the spelling of the standard library's `RangeReplaceableCollection.removeAll(keepingCapacity:)`, which this forwards to
     public mutating func removeAll(keepingCapacity: Bool = false) {
         entries.removeAll(keepingCapacity: keepingCapacity)
     }

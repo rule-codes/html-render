@@ -1029,7 +1029,7 @@ extension WHATWG.HTML.View {
 
     @discardableResult
     public func tabindex(
-        _ value: Int
+        _ value: some BinaryInteger
     ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.Tabindex.Attribute.attribute, String(value))
     }
@@ -1120,11 +1120,12 @@ extension WHATWG.HTML.View {
 
 extension WHATWG.HTML.View {
 
+    @available(*, deprecated, message: "rewrite: writingsuggestions($0 ? .true : .false)")
     @discardableResult
     public func writingsuggestions(
         _ enabled: Bool
     ) -> WHATWG.HTML._Attributes<Self> {
-        self.attribute(WHATWG.HTML.Writingsuggestions.Attribute.attribute, enabled ? "true" : "false")
+        self.writingsuggestions(enabled ? .true : .false)
     }
 
     @discardableResult
@@ -1912,9 +1913,19 @@ extension WHATWG.HTML.View {
     }
 
     @discardableResult
+    public func openInNewTab() -> some WHATWG.HTML.View {
+        self.target(anchor: .blank).rel(.noopener)
+    }
+
+    @available(
+        *,
+        deprecated,
+        message: "Use openInNewTab() for a new tab without the opener, or target(anchor: .blank) for one with it."
+    )
+    @discardableResult
     @WHATWG.HTML.Builder
     public func openInNewTab(
-        withOpener: Bool = false
+        withOpener: Bool
     ) -> some WHATWG.HTML.View {
         let result = self.target(anchor: .blank)
 

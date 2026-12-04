@@ -9,9 +9,9 @@ extension Renderer.Document.Context {
         .init(
             text: { state.value.text($0) },
             break: Renderer.Document.Break(
-                line: { state.value.lineBreak() },
-                thematic: { state.value.thematicBreak() },
-                page: { state.value.pageBreak() }
+                line: { state.value.break(.line) },
+                thematic: { state.value.break(.thematic) },
+                page: { state.value.break(.page) }
             ),
             image: { state.value.image(source: $0, alt: $1) },
             push: Renderer.Document.Push(

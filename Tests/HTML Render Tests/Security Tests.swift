@@ -126,7 +126,7 @@ extension `Security Tests`.`Edge Case` {
     func `style expression injection`() throws {
         let malicious = "expression(alert('XSS'))"
         let html = tag("div") { WHATWG.HTML.Text("Content") }
-            .inlineStyle("color", malicious)
+            .inline(style: "color", malicious)
         let rendered = try String(WHATWG.HTML.Document { html })
 
         #expect(rendered.contains("expression"))
@@ -136,7 +136,7 @@ extension `Security Tests`.`Edge Case` {
     func `URL function in style`() throws {
         let malicious = "url(javascript:alert('XSS'))"
         let html = tag("div") { WHATWG.HTML.Text("Content") }
-            .inlineStyle("background", malicious)
+            .inline(style: "background", malicious)
         let rendered = try String(WHATWG.HTML.Document { html })
 
         #expect(rendered.contains("background:"))

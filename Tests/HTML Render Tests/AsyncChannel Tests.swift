@@ -107,7 +107,7 @@ extension `AsyncChannel Tests`.Unit {
                 tag("div") {
                     WHATWG.HTML.Text("Content")
                 }
-                .inlineStyle("color", "red")
+                .inline(style: "color", "red")
             }
         }
 
@@ -179,7 +179,7 @@ extension `AsyncChannel Tests`.`Edge Case` {
         var chunksReceived = 0
         var producerSuspended = false
 
-        let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: chunkSize) {
+        let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: Cardinal(UInt(chunkSize))) {
             StreamingHTML()
         }
 
@@ -216,7 +216,7 @@ extension `AsyncChannel Tests`.`Edge Case` {
         var totalBytes = 0
         var chunkCount = 0
 
-        let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: chunkSize) {
+        let channel = Async.Channel<ArraySlice<Byte>>.Bounded(chunkSize: Cardinal(UInt(chunkSize))) {
             VeryLargeHTML()
         }
         for try await chunk in channel.receiver.elements {

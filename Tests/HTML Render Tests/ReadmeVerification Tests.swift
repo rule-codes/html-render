@@ -66,8 +66,8 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Unit {
     @Test
     func `inline style method`() throws {
         let element = tag("div") { "Styled" }
-            .inlineStyle("color", "red")
-            .inlineStyle("font-size", "16px")
+            .inline(style: "color", "red")
+            .inline(style: "font-size", "16px")
 
         let html = try String(element)
         #expect(html.contains("Styled"))
@@ -129,9 +129,9 @@ extension `ReadmeVerification Tests`.`README Verification Tests`.Integration {
                 tag("div") {
                     tag("a") { "Styled Heading" }
                         .attribute("href", "#")
-                        .inlineStyle("color", "blue")
-                        .inlineStyle("font-size", "24px")
-                        .inlineStyle("margin-bottom", "16px")
+                        .inline(style: "color", "blue")
+                        .inline(style: "font-size", "24px")
+                        .inline(style: "margin-bottom", "16px")
                 }
             }
         }
