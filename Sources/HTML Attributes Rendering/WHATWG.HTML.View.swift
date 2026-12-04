@@ -95,7 +95,7 @@ extension WHATWG.HTML.View {
     package func `as`(
         _ value: WHATWG.HTML.As.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
-        self.attribute(WHATWG.HTML.As.Attribute.attribute, value?.rawValue)
+        self.attribute(WHATWG.HTML.As.Attribute.attribute, value?.description)
     }
 }
 
@@ -166,7 +166,7 @@ extension WHATWG.HTML.View {
         _ value: WHATWG.HTML.Button.`Type`.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
         typealias Value = WHATWG.HTML.Button.`Type`.Attribute
-        return self.attribute(Value.attribute, value?.rawValue)
+        return self.attribute(Value.attribute, value?.description)
     }
 }
 
@@ -567,7 +567,7 @@ extension WHATWG.HTML.View {
     public func `class`(
         _ names: [WHATWG.HTML.Class.Name]
     ) -> WHATWG.HTML._Attributes<Self> {
-        self.attribute(WHATWG.HTML.Class.Attribute.attribute, WHATWG.HTML.Class.Attribute(names).rawValue)
+        self.attribute(WHATWG.HTML.Class.Attribute.attribute, WHATWG.HTML.Class.Attribute(names).description)
     }
 }
 
@@ -1311,7 +1311,7 @@ extension WHATWG.HTML.View {
     package func decoding(
         _ value: WHATWG.HTML.Decoding.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
-        self.attribute(WHATWG.HTML.Decoding.Attribute.attribute, value?.rawValue)
+        self.attribute(WHATWG.HTML.Decoding.Attribute.attribute, value?.description)
     }
 }
 
@@ -1321,7 +1321,7 @@ extension WHATWG.HTML.View {
     package func loading(
         _ value: WHATWG.HTML.Loading.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
-        self.attribute(WHATWG.HTML.Loading.Attribute.attribute, value?.rawValue)
+        self.attribute(WHATWG.HTML.Loading.Attribute.attribute, value?.description)
     }
 }
 
@@ -1748,7 +1748,7 @@ extension WHATWG.HTML.View {
     package func scrolling(
         _ value: WHATWG.HTML.Scrolling.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
-        self.attribute(WHATWG.HTML.Scrolling.Attribute.attribute, value?.rawValue)
+        self.attribute(WHATWG.HTML.Scrolling.Attribute.attribute, value?.description)
     }
 }
 
@@ -2008,5 +2008,20 @@ extension WHATWG.HTML.View {
         _ value: WHATWG.HTML.Xmlns.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.Xmlns.Attribute.attribute, value?.description)
+    }
+}
+
+extension WHATWG.HTML.View {
+    package func attribute(
+        _ value: String,
+        _ condition: @autoclosure () -> Bool?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(value, condition() == true ? "" : String?.none)
+    }
+
+    package func attribute<Attribute: WHATWG.HTML.BooleanAttribute>(
+        boolean value: Attribute?
+    ) -> WHATWG.HTML._Attributes<Self> {
+        self.attribute(Attribute.attribute, value == true)
     }
 }

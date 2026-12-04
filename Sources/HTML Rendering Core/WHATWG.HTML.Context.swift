@@ -30,19 +30,7 @@ extension WHATWG.HTML {
 
         private var styleCounter: Int
 
-        var stateStack: [SavedState]
-    }
-}
-
-extension WHATWG.HTML.Context {
-
-    struct SavedState {
-        let tag: String
-        let isVoid: Bool
-        let isBlock: Bool
-        let isPreElement: Bool
-        let savedAttributes: WHATWG.HTML.Context.Attributes
-        let savedIndentation: [Byte]
+        var stateStack: [State]
     }
 }
 
@@ -98,7 +86,7 @@ extension WHATWG.HTML.Context {
         }
 
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: tag,
                 isVoid: false,
                 isBlock: true,
@@ -137,7 +125,7 @@ extension WHATWG.HTML.Context {
         context.attributes.removeAll()
 
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: tag,
                 isVoid: false,
                 isBlock: false,
@@ -177,7 +165,7 @@ extension WHATWG.HTML.Context {
         }
 
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: tag,
                 isVoid: false,
                 isBlock: true,
@@ -213,7 +201,7 @@ extension WHATWG.HTML.Context {
         }
 
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: "li",
                 isVoid: false,
                 isBlock: true,
@@ -279,7 +267,7 @@ extension WHATWG.HTML.Context {
         context.attributes.removeAll()
 
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: "a",
                 isVoid: false,
                 isBlock: false,
@@ -444,7 +432,7 @@ extension WHATWG.HTML.Context {
 
     public static func _pushAttributes(_ context: inout Self) {
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: "",
                 isVoid: false,
                 isBlock: false,
@@ -496,7 +484,7 @@ extension WHATWG.HTML.Context {
         if isVoid {
 
             context.stateStack.append(
-                SavedState(
+                State(
                     tag: tagName,
                     isVoid: true,
                     isBlock: isBlock,
@@ -513,7 +501,7 @@ extension WHATWG.HTML.Context {
         }
 
         context.stateStack.append(
-            SavedState(
+            State(
                 tag: tagName,
                 isVoid: false,
                 isBlock: isBlock,
@@ -608,19 +596,19 @@ extension WHATWG.HTML.Context {
             if let atRule {
                 sheet.append(contentsOf: configuration.newline)
                 sheet.append(contentsOf: baseIndentation)
-                sheet.append(contentsOf: atRule.rawValue.utf8.lazy.map(Byte.init(bitPattern:)))
+                sheet.append(contentsOf: atRule.description.utf8.lazy.map(Byte.init(bitPattern:)))
                 sheet.append(.ascii.leftBrace)
             }
 
             for (style, className) in stylesForAtRule {
                 var selector = ""
-                if let pre = style.selector?.rawValue {
+                if let pre = style.selector.map(String.init) {
                     selector.append(pre)
                     selector.append(" ")
                 }
                 selector.append(".")
                 selector.append(className)
-                if let pseudo = style.pseudo?.rawValue {
+                if let pseudo = style.pseudo.map(String.init) {
                     selector.append(pseudo)
                 }
 

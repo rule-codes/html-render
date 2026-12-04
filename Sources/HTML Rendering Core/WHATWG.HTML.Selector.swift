@@ -62,7 +62,7 @@ extension WHATWG.HTML.Selector {
 
     public func or(_ others: WHATWG.HTML.Selector...) -> WHATWG.HTML.Selector {
         let allSelectors = [self] + others
-        return .init(rawValue: allSelectors.map({ $0.rawValue }).joined(separator: ", "))
+        return .init(rawValue: allSelectors.map({ String($0) }).joined(separator: ", "))
     }
 
     public func and(_ other: WHATWG.HTML.Selector) -> WHATWG.HTML.Selector {
@@ -85,7 +85,7 @@ extension WHATWG.HTML.Selector {
     }
 
     public func and(pseudo: WHATWG.HTML.Pseudo) -> WHATWG.HTML.Selector {
-        .init(rawValue: self.rawValue + pseudo.rawValue)
+        .init(rawValue: self.rawValue + String(pseudo))
     }
 
     @available(*, deprecated, renamed: "and(class:)")

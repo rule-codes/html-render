@@ -59,7 +59,7 @@ extension WHATWG.HTML.Script.Text {
 extension WHATWG.HTML.Script.Element.Filled {
     public var body: some WHATWG.HTML.View {
         WHATWG.HTML.Tag.Element(for: WHATWG.HTML.Script.Element.self) {
-            if text.rawValue.isEmpty { WHATWG.HTML.Empty() } else { WHATWG.HTML.Raw(text.rawValue) }
+            if text == .empty { WHATWG.HTML.Empty() } else { WHATWG.HTML.Raw(text.description) }
         }
         .src(element.src)
         .`async`(element.`async`)

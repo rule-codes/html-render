@@ -25,14 +25,22 @@ extension WHATWG.HTML {
             self.media = media
             self.rawValue = media.rawValue
         }
+    }
+}
 
-        public static func == (lhs: Self, rhs: Self) -> Bool {
-            lhs.rawValue == rhs.rawValue
-        }
+extension WHATWG.HTML.AtRule: CustomStringConvertible {
 
-        public func hash(into hasher: inout Hasher) {
-            hasher.combine(rawValue)
-        }
+    public var description: String { rawValue }
+}
+
+extension WHATWG.HTML.AtRule {
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.rawValue == rhs.rawValue
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(rawValue)
     }
 }
 
