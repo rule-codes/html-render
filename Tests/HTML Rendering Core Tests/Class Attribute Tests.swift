@@ -16,10 +16,11 @@ extension WHATWG.HTML.Class.Name {
         #expect(try String(html) == #"<div class="row on">x</div>"#)
     }
 
-    @Test func `a list of class names chosen at run time becomes the class attribute`() throws {
-        let chosen = true
+    @Test(arguments: [true, false])
+    func `a list of class names chosen at run time becomes the class attribute`(chosen: Bool) throws {
         let html = tag("div") { WHATWG.HTML.Text("x") }.class(chosen ? [.row, .on] : [.row])
-        #expect(try String(html) == #"<div class="row on">x</div>"#)
+        let expected = chosen ? #"<div class="row on">x</div>"# : #"<div class="row">x</div>"#
+        #expect(try String(html) == expected)
     }
 
     @Test func `names given in two calls join into one class attribute`() throws {

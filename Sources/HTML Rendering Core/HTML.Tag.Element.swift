@@ -150,16 +150,12 @@ extension WHATWG.HTML.Tag.Element where Content: WHATWG.HTML.View {
         case "template": return WHATWG.HTML.ContentTemplate.Element.self
         case "slot": return WHATWG.HTML.WebComponentSlot.Element.self
 
-        case "font": return WHATWG.HTML.Font.Element.self
         case "center": return WHATWG.HTML.Center.Element.self
-        case "big": return WHATWG.HTML.Big.Element.self
-        case "strike": return WHATWG.HTML.Strike.Element.self
         case "tt": return WHATWG.HTML.TeletypeText.Element.self
-        case "marquee": return WHATWG.HTML.Marquee.Element.self
-        case "frameset": return WHATWG.HTML.Frameset.Element.self
         case "frame": return WHATWG.HTML.Frame.Element.self
-        case "nobr": return WHATWG.HTML.NoBr.Element.self
-        case "dir": return WHATWG.HTML.Directory.Element.self
+        // The obsolete elements `font`, `big`, `strike`, `marquee`, `frameset`, `nobr` and
+        // `dir` are deprecated in WHATWG HTML. Each has no content category and the flow
+        // content model, which is what an unknown tag gets: a block that is not void.
         default: return nil
         }
     }

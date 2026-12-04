@@ -242,6 +242,7 @@ extension WHATWG.HTML.View {
     }
 }
 
+@available(*, deprecated)
 extension WHATWG.HTML.View {
 
     @discardableResult

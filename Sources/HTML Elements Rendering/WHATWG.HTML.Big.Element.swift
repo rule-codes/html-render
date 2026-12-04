@@ -1,6 +1,7 @@
 import HTML_Attributes_Rendering
 import WHATWG_HTML_Elements
 
+@available(*, deprecated, message: "Use CSS for styling instead")
 extension WHATWG.HTML.Big.Element {
     public func callAsFunction<Content: WHATWG.HTML.View>(
         @WHATWG.HTML.Builder _ content: () -> Content

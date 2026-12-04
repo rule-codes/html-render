@@ -1,5 +1,5 @@
 import ASCII
-public import Byte
+import Byte
 import Renderer
 public import WHATWG_HTML_Shared
 

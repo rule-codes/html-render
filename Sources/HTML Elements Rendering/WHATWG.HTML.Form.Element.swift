@@ -6,7 +6,7 @@ extension WHATWG.HTML.Form.Element {
         @WHATWG.HTML.Builder _ content: () -> some WHATWG.HTML.View
     ) -> some WHATWG.HTML.View {
         WHATWG.HTML.Tag.Element(for: Self.self) { content() }
-            .accept(self.accept)
+            .accept((self as any Accepting).accept)
             .acceptCharset(self.acceptCharset)
             .autocapitalize(self.autocapitalize)
             .autocomplete(self.autocomplete)
@@ -19,3 +19,11 @@ extension WHATWG.HTML.Form.Element {
             .target(self.target)
     }
 }
+
+// WHATWG HTML deprecates `accept` on a form, but a form that sets it still renders it.
+// Read through this requirement, the property gives no deprecation warning.
+private protocol Accepting {
+    var accept: WHATWG.HTML.Accept.Attribute? { get }
+}
+
+extension WHATWG.HTML.Form.Element: Accepting {}
