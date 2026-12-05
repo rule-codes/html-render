@@ -17,6 +17,6 @@ extension WHATWG.HTML.Tag.Element where Content == WHATWG.HTML.Empty {
     public func callAsFunction<T: WHATWG.HTML.View>(
         @WHATWG.HTML.Builder _ content: () -> T
     ) -> WHATWG.HTML.Tag.Element<T> {
-        WHATWG.HTML.Tag.Element<T>(tag: self.tagName, content: content)
+        WHATWG.HTML.Tag.Element<T>(tag: self.name, content: content)
     }
 }

@@ -1,12 +1,12 @@
 import Buffer
 import Buffer_Linear
+import Buffer_Sharing
 public import Byte
 import Dictionary_Ordered
 import Hash_Table_Indexed
 import Hash_Table
 import Memory
 import Ownership
-import Buffer_Sharing
 import Renderer
 import Renderer_Document
 import Storage
@@ -56,7 +56,7 @@ extension WHATWG.HTML.__DocumentProtocol {
 
         context.bytes.append(contentsOf: newline)
         context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.headOpen)
+        context.bytes.append(contentsOf: [Byte].html.tag.open("head"))
 
         bodyState.value.bytes = ContiguousArray<Byte>()
         bodyState.value.currentIndentation = indent + indent
@@ -72,26 +72,26 @@ extension WHATWG.HTML.__DocumentProtocol {
         }
 
         let styleContentIndent = indent + indent + indent
-        let stylesheetBytes = bodyState.value.stylesheetBytes(baseIndentation: styleContentIndent)
+        let stylesheetBytes = bodyState.value.stylesheet(baseIndentation: styleContentIndent)
         if !bodyState.value.styles.isEmpty {
             context.bytes.append(contentsOf: newline)
             context.bytes.append(contentsOf: indent)
             context.bytes.append(contentsOf: indent)
-            context.bytes.append(contentsOf: [Byte].html.tag.styleOpen)
+            context.bytes.append(contentsOf: [Byte].html.tag.open("style"))
             context.bytes.append(contentsOf: stylesheetBytes)
             context.bytes.append(contentsOf: newline)
             context.bytes.append(contentsOf: indent)
             context.bytes.append(contentsOf: indent)
-            context.bytes.append(contentsOf: [Byte].html.tag.styleClose)
+            context.bytes.append(contentsOf: [Byte].html.tag.close("style"))
         }
 
         context.bytes.append(contentsOf: newline)
         context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.headClose)
+        context.bytes.append(contentsOf: [Byte].html.tag.close("head"))
 
         context.bytes.append(contentsOf: newline)
         context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.bodyOpen)
+        context.bytes.append(contentsOf: [Byte].html.tag.open("body"))
 
         if bodyBytes.starts(with: contentIndent) {
             context.bytes.append(contentsOf: newline)
@@ -100,7 +100,7 @@ extension WHATWG.HTML.__DocumentProtocol {
 
         context.bytes.append(contentsOf: newline)
         context.bytes.append(contentsOf: indent)
-        context.bytes.append(contentsOf: [Byte].html.tag.bodyClose)
+        context.bytes.append(contentsOf: [Byte].html.tag.close("body"))
 
         context.bytes.append(contentsOf: newline)
         context.bytes.append(contentsOf: [Byte].html.tag.close)
@@ -110,16 +110,44 @@ extension WHATWG.HTML.__DocumentProtocol {
 extension WHATWG.HTML.__DocumentProtocol {
 
     @inlinable
-    public func asyncDocumentBytes(
+    public func bytes(
         configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async -> [Byte] {
         await [Byte](self, configuration: configuration)
     }
 
     @inlinable
-    public func asyncDocumentString(
+    public func string(
         configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async -> String {
         await String(self, configuration: configuration)
+    }
+
+    @available(*, deprecated, renamed: "bytes(configuration:)")
+    @inlinable
+    public func asyncDocumentBytes(
+        configuration: WHATWG.HTML.Context.Configuration?
+    ) async -> [Byte] {
+        await bytes(configuration: configuration)
+    }
+
+    @available(*, deprecated, message: "rewrite: bytes()")
+    @inlinable
+    public func asyncDocumentBytes() async -> [Byte] {
+        await bytes(configuration: nil)
+    }
+
+    @available(*, deprecated, renamed: "string(configuration:)")
+    @inlinable
+    public func asyncDocumentString(
+        configuration: WHATWG.HTML.Context.Configuration?
+    ) async -> String {
+        await string(configuration: configuration)
+    }
+
+    @available(*, deprecated, message: "rewrite: string()")
+    @inlinable
+    public func asyncDocumentString() async -> String {
+        await string(configuration: nil)
     }
 }

@@ -23,7 +23,6 @@ extension RangeReplaceableCollection<Byte> {
         _ view: View,
         configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async {
-        await Task.yield()
         let state = Ownership.Mutable(WHATWG.HTML.Context(configuration ?? .current))
         var context = Renderer.Document.Context.html(state: state)
         context.render(view)
@@ -51,7 +50,6 @@ extension RangeReplaceableCollection<Byte> {
         _ document: Document,
         configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async {
-        await Task.yield()
         var context = WHATWG.HTML.Context(configuration ?? .current)
         Document._renderHTMLDocument(document, context: &context)
         self.init(context.bytes)

@@ -98,7 +98,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .milliseconds(3500)))
         func `mixed - 80 percent fast path 20 percent slow path`() throws {
-            for i in 0..<10_000 {
+            try (0..<10_000).forEach { i in
                 if i % 5 < 4 {
 
                     _ = try String(
