@@ -2,12 +2,11 @@ import Buffer
 import Buffer_Linear
 public import Byte
 import Dictionary_Ordered
-import Hash_Indexed_Primitive
-import Hash_Table_Primitive
+import Hash_Table_Indexed
+import Hash_Table
 import Memory
-import Memory_Allocator
 import Ownership
-import Buffer_Shared
+import Buffer_Sharing
 import Renderer
 import Renderer_Document
 import Storage
