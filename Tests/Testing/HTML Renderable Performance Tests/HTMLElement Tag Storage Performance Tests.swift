@@ -1,6 +1,6 @@
 import HTML_Snapshot_Test_Support
 import Testing
-import Tests_Performance
+import Tests
 
 @testable import HTML_Rendering_Core
 

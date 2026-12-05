@@ -3,7 +3,7 @@ public import Buffer
 public import Buffer_Linear
 public import Buffer_Sharing
 public import Byte
-import Dictionary
+public import Dictionary
 public import Dictionary_Ordered
 public import Hash_Table_Indexed
 public import Hash_Table
@@ -11,7 +11,7 @@ public import Memory
 public import Renderer
 public import Renderer_Document
 public import Storage
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML {
 
@@ -664,6 +664,6 @@ extension WHATWG.HTML {
 extension WHATWG.HTML.Context {
 
     public typealias Styles = __DictionaryOrdered<
-        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<WHATWG.HTML.Style.Rule, String>>>.Linear>>.Shared
+        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<__DictionaryEntry<WHATWG.HTML.Style.Rule, String>>>.Linear>>.Shared
     >
 }

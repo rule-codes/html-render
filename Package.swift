@@ -65,8 +65,6 @@ let package = Package(
                 .product(name: "W3C CSS Shared", package: "w3c-css"),
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Shared", package: "whatwg-html"),
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(name: "Dictionary Ordered", package: "dictionary"),
                 .product(name: "Buffer Sharing", package: "buffer"),
@@ -75,7 +73,7 @@ let package = Package(
                 .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Async Channel", package: "async"),
-                .product(name: "Async Primitive", package: "async"),
+                .product(name: "Async", package: "async"),
                 .product(name: "Buffer", package: "buffer"),
                 .product(name: "Buffer Ring", package: "buffer"),
                 .product(name: "Memory", package: "memory"),
@@ -91,14 +89,8 @@ let package = Package(
             name: "HTML Attributes Rendering",
             dependencies: [
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Rendering Core"),
-                .product(name: "WHATWG HTML Attributes", package: "whatwg-html"),
-                .product(name: "WHATWG HTML FormAttributes", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Metadata", package: "whatwg-html"),
-                .product(name: "WHATWG HTML ScriptAttributes", package: "whatwg-html"),
-                .product(name: "WHATWG HTML TableAttributes", package: "whatwg-html"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
 
@@ -106,12 +98,8 @@ let package = Package(
             name: "HTML Render",
             dependencies: [
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Forms", package: "whatwg-html"),
                 .target(name: "HTML Attributes Rendering"),
-                .product(name: "WHATWG HTML Elements", package: "whatwg-html"),
-                .product(name: "WHATWG HTML Embedded", package: "whatwg-html"),
-                .product(name: "WHATWG HTML FormAttributes", package: "whatwg-html"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),
 
@@ -130,7 +118,7 @@ let package = Package(
                 .target(name: "HTML Rendering Core"),
                 .target(name: "HTML Render"),
                 .target(name: "HTML Render Test Support"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
             ],
             path: "Tests/HTML Render Tests"

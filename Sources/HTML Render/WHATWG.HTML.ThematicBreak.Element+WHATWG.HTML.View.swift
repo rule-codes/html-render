@@ -1,5 +1,5 @@
 import HTML_Attributes_Rendering
-import WHATWG_HTML_Elements
+import WHATWG_HTML
 
 extension WHATWG.HTML.ThematicBreak.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {
     public var body: WHATWG.HTML.Tag.Element<WHATWG.HTML.Empty> {

@@ -1,6 +1,6 @@
 import HTML_Attributes_Rendering
-public import RFC_8259
-import WHATWG_HTML_Elements
+public import IETF_RFC_8259
+import WHATWG_HTML
 
 extension WHATWG.HTML.Script.Element {
     /// A script element with its text, written as it is.

@@ -10,7 +10,7 @@ import Ownership
 import Renderer
 import Renderer_Document
 import Storage
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML {
 

@@ -1,9 +1,6 @@
 import HTML_Rendering_Core
-public import RFC_5646
-import WHATWG_HTML_Attributes
-private import WHATWG_HTML_FormAttributes
-private import WHATWG_HTML_ScriptAttributes
-import WHATWG_HTML_TableAttributes
+public import IETF_RFC_5646
+import WHATWG_HTML
 
 extension WHATWG.HTML.View {
 
@@ -1526,7 +1523,7 @@ extension WHATWG.HTML.View {
 
     @discardableResult
     package func form(
-        _ value: WHATWG.HTML.Form.Attribute.ID?
+        _ value: WHATWG.HTML.Id.Attribute?
     ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute("form", value?.description)
     }

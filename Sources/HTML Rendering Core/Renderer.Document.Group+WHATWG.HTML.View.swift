@@ -1,5 +1,5 @@
 import Renderer
 public import Renderer_Document
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension Renderer.Document.Group: WHATWG.HTML.View where Content: WHATWG.HTML.View {}

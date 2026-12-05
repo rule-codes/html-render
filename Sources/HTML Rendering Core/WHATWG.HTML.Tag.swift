@@ -1,6 +1,6 @@
 public import Byte
 import Renderer
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML {
     public static var tag: WHATWG.HTML.Tag.Type {

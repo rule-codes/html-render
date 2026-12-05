@@ -4,7 +4,7 @@
     #endif
     public import SwiftUI
     public import WebKit
-    public import WHATWG_HTML_Shared
+    public import WHATWG_HTML
 
     extension WHATWG.HTML.Document {
         @MainActor

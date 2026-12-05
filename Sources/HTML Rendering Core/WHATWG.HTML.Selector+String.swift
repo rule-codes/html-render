@@ -1,4 +1,4 @@
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension String {
     public init(_ selector: WHATWG.HTML.Selector) {

@@ -1,2 +1,2 @@
-@_exported import HTML_Rendering_Core_Test_Support
+@_exported import HTML_Render_Test_Support
 @_exported import WHATWG_HTML

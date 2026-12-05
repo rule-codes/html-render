@@ -1,7 +1,7 @@
 import Byte
 import HTML_Render
 import HTML_Rendering_Core
-import RFC_8259
+import IETF_RFC_8259
 import Testing
 import WHATWG_HTML
 

@@ -1,5 +1,5 @@
 import HTML_Attributes_Rendering
-import WHATWG_HTML_Elements
+import WHATWG_HTML
 
 @available(*, deprecated, message: "Use CSS property 'white-space: nowrap' instead.")
 extension WHATWG.HTML.NoBr.Element {

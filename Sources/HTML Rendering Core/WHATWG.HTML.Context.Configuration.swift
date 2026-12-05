@@ -2,7 +2,7 @@ import ASCII
 public import Byte
 public import Cardinal
 import Renderer
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML.Context {
 

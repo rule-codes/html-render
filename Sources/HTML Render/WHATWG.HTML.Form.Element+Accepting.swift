@@ -1,3 +1,3 @@
-import WHATWG_HTML_Elements
+import WHATWG_HTML
 
 extension WHATWG.HTML.Form.Element: Accepting {}

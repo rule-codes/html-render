@@ -1,5 +1,5 @@
 import HTML_Attributes_Rendering
-import WHATWG_HTML_Embedded
+import WHATWG_HTML
 
 extension WHATWG.HTML.Area.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {
     public var body: some WHATWG.HTML.View {

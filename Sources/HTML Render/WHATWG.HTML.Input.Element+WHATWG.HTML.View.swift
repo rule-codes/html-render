@@ -1,6 +1,5 @@
 import HTML_Attributes_Rendering
 public import WHATWG_HTML
-import WHATWG_HTML_Elements
 
 extension WHATWG.HTML.Input.Element: WHATWG.HTML.View, @retroactive Renderer.Document.View {}
 

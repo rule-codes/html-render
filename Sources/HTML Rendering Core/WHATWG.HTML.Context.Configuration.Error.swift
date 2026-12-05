@@ -1,7 +1,7 @@
 import ASCII
 import Byte
 import Renderer
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML.Context.Configuration {
     public struct Error: Swift.Error {

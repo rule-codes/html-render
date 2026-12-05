@@ -1,5 +1,5 @@
 import HTML_Attributes_Rendering
-import WHATWG_HTML_Elements
+import WHATWG_HTML
 
 extension WHATWG.HTML.Data.Element {
     public func callAsFunction(

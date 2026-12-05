@@ -1,6 +1,6 @@
 import Renderer
 public import W3C_CSS_Media_Queries
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML {
 

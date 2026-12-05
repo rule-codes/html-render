@@ -1,5 +1,5 @@
 import HTML_Attributes_Rendering
-import WHATWG_HTML_Elements
+import WHATWG_HTML
 
 @available(*, deprecated, message: "The <noembed> element is deprecated. Modern browsers support <embed>.")
 extension WHATWG.HTML.EmbedFallback.Element {

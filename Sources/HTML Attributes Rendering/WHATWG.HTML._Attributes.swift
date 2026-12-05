@@ -1,5 +1,5 @@
 import HTML_Rendering_Core
-import WHATWG_HTML_Attributes
+import WHATWG_HTML
 
 extension WHATWG.HTML._Attributes {
     package func attribute(

@@ -1,14 +1,14 @@
 public import Async_Channel
-public import Async_Primitive
+public import Async
 public import Byte
 public import Cardinal
 import Ownership
 import Renderer
 import Renderer_Document
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 #if !hasFeature(Embedded)
-    extension Async_Primitive::Async.Channel<ArraySlice<Byte>>.Bounded {
+    extension Async::Async.Channel<ArraySlice<Byte>>.Bounded {
 
         public init<View: WHATWG.HTML.View & Sendable>(
             chunkSize: Cardinal = 4096,
@@ -28,7 +28,7 @@ public import WHATWG_HTML_Shared
                 var offset = 0
                 while offset < allBytes.count {
                     let end = min(offset + Int(clamping: chunkSize), allBytes.count)
-                    do throws(Async_Primitive::Async.Channel<ArraySlice<Byte>>.Error) {
+                    do throws(Async::Async.Channel<ArraySlice<Byte>>.Error) {
                         try await sender.send(ArraySlice(allBytes[offset..<end]))
                     } catch {
 
@@ -40,7 +40,7 @@ public import WHATWG_HTML_Shared
         }
     }
 
-    extension Async_Primitive::Async.Channel<ArraySlice<Byte>>.Bounded {
+    extension Async::Async.Channel<ArraySlice<Byte>>.Bounded {
 
         public init<Document: WHATWG.HTML.Document.`Protocol` & Sendable>(
             chunkSize: Cardinal = 4096,
@@ -58,7 +58,7 @@ public import WHATWG_HTML_Shared
                 var offset = 0
                 while offset < allBytes.count {
                     let end = min(offset + Int(clamping: chunkSize), allBytes.count)
-                    do throws(Async_Primitive::Async.Channel<ArraySlice<Byte>>.Error) {
+                    do throws(Async::Async.Channel<ArraySlice<Byte>>.Error) {
                         try await sender.send(ArraySlice(allBytes[offset..<end]))
                     } catch {
 
@@ -70,7 +70,7 @@ public import WHATWG_HTML_Shared
         }
     }
 
-    extension Async_Primitive::Async.Channel<ArraySlice<Byte>>.Bounded {
+    extension Async::Async.Channel<ArraySlice<Byte>>.Bounded {
 
         @available(*, deprecated, message: "chunkSize takes a Cardinal: write Cardinal(UInt(clamping: chunkSize)).")
         @_disfavoredOverload
