@@ -137,7 +137,7 @@ extension `Snapshot Tests` {
             snapshot(as: .html) {
                 WHATWG.HTML.Document {
                     tag("div")
-                        .inlineStyle("align-content", "space-between", pseudo: .after)
+                        .inline(style: "align-content", "space-between", pseudo: .after)
                 }
             } matches: {
                 """

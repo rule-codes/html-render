@@ -106,7 +106,7 @@ struct `Optional Tests` {
         let styledDiv = tag("div") {
             WHATWG.HTML.Text("Styled")
         }
-        .inlineStyle("color", "blue")
+        .inline(style: "color", "blue")
         let optionalElement: WHATWG.HTML.AnyView? = .init(styledDiv)
 
         if let element = optionalElement {

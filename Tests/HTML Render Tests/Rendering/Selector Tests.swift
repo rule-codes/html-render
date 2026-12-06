@@ -217,18 +217,18 @@ struct `Selector Tests` {
 
     @Test
     func `Generic input type selector`() {
-        let result = WHATWG.HTML.Selector.inputType("email")
+        let result = WHATWG.HTML.Selector.input(type: "email")
         #expect(result.rawValue == "input[type=\"email\"]")
     }
 
     @Test
     func `Predefined input type selectors`() {
-        let inputText = WHATWG.HTML.Selector.inputText
-        let inputPassword = WHATWG.HTML.Selector.inputPassword
-        let inputEmail = WHATWG.HTML.Selector.inputEmail
-        let inputSubmit = WHATWG.HTML.Selector.inputSubmit
-        let inputCheckbox = WHATWG.HTML.Selector.inputCheckbox
-        let inputRadio = WHATWG.HTML.Selector.inputRadio
+        let inputText = WHATWG.HTML.Selector.input(.text)
+        let inputPassword = WHATWG.HTML.Selector.input(.password)
+        let inputEmail = WHATWG.HTML.Selector.input(.email)
+        let inputSubmit = WHATWG.HTML.Selector.input(.submit)
+        let inputCheckbox = WHATWG.HTML.Selector.input(.checkbox)
+        let inputRadio = WHATWG.HTML.Selector.input(.radio)
 
         #expect(inputText.rawValue == "input[type=\"text\"]")
         #expect(inputPassword.rawValue == "input[type=\"password\"]")
@@ -241,35 +241,35 @@ struct `Selector Tests` {
     @Test
     func `withClass convenience method`() {
         let div: WHATWG.HTML.Selector = "div"
-        let result = div.withClass("container")
+        let result = div.and(class: "container")
         #expect(result.rawValue == "div.container")
     }
 
     @Test
     func `withId convenience method`() {
         let div: WHATWG.HTML.Selector = "div"
-        let result = div.withId("main")
+        let result = div.and(id: "main")
         #expect(result.rawValue == "div#main")
     }
 
     @Test
     func `withAttribute convenience method`() {
         let input: WHATWG.HTML.Selector = "input"
-        let result = input.withAttribute("type", equals: "submit")
+        let result = input.and(attribute: "type", equals: "submit")
         #expect(result.rawValue == "input[type=\"submit\"]")
     }
 
     @Test
     func `withPseudo convenience method`() {
         let a: WHATWG.HTML.Selector = "a"
-        let result = a.withPseudo(.hover)
+        let result = a.and(pseudo: .hover)
         #expect(result.rawValue == "a:hover")
     }
 
     @Test
     func `Chained convenience methods`() {
         let div: WHATWG.HTML.Selector = "div"
-        let result = div.withClass("card").withId("header").withAttribute("role", equals: "banner")
+        let result = div.and(class: "card").and(id: "header").and(attribute: "role", equals: "banner")
         #expect(result.rawValue == "div.card#header[role=\"banner\"]")
     }
 
@@ -295,7 +295,7 @@ struct `Selector Tests` {
     @Test
     func `Complex attribute and pseudo combinations`() {
 
-        let focusedEnabledInput = WHATWG.HTML.Selector.inputText.withPseudo(.not(.disabled)).withPseudo(
+        let focusedEnabledInput = WHATWG.HTML.Selector.input(.text).and(pseudo: .not(.disabled)).and(pseudo: 
             .focus
         )
         #expect(focusedEnabledInput.rawValue == "input[type=\"text\"]:not(:disabled):focus")
@@ -418,7 +418,7 @@ extension `Snapshot Tests` {
             snapshot(as: .html) {
                 WHATWG.HTML.Document {
                     tag("div")
-                        .inlineStyle("align-content", "space-between", selector: "my-component")
+                        .inline(style: "align-content", "space-between", selector: "my-component")
                 }
             } matches: {
                 """

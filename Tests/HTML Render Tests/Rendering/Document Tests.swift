@@ -40,7 +40,7 @@ struct `Document Tests` {
             tag("div") {
                 WHATWG.HTML.Text("Content")
             }
-            .inlineStyle("color", "red")
+            .inline(style: "color", "red")
         }
 
         let rendered = try String(document)
@@ -102,8 +102,8 @@ struct `Document Tests` {
             tag("div") {
                 WHATWG.HTML.Text("Styled")
             }
-            .inlineStyle("color", "red")
-            .inlineStyle("margin", "10px")
+            .inline(style: "color", "red")
+            .inline(style: "margin", "10px")
         }
 
         let rendered = try String(document)
@@ -118,12 +118,12 @@ struct `Document Tests` {
             tag("div") {
                 WHATWG.HTML.Text("First")
             }
-            .inlineStyle("color", "red")
+            .inline(style: "color", "red")
 
             tag("span") {
                 WHATWG.HTML.Text("Second")
             }
-            .inlineStyle("color", "blue")
+            .inline(style: "color", "blue")
         }
 
         let rendered = try String(document)
@@ -142,10 +142,10 @@ struct `Document Tests` {
 
         let rendered = try String(document)
 
-        let doctypeIndex = rendered.range(of: "<!doctype html>")?.lowerBound
-        let htmlIndex = rendered.range(of: "<html>")?.lowerBound
-        let headIndex = rendered.range(of: "<head>")?.lowerBound
-        let bodyIndex = rendered.range(of: "<body>")?.lowerBound
+        let doctypeIndex = rendered.firstRange(of: "<!doctype html>")?.lowerBound
+        let htmlIndex = rendered.firstRange(of: "<html>")?.lowerBound
+        let headIndex = rendered.firstRange(of: "<head>")?.lowerBound
+        let bodyIndex = rendered.firstRange(of: "<body>")?.lowerBound
 
         #expect(doctypeIndex != nil)
         #expect(htmlIndex != nil)
@@ -223,8 +223,8 @@ struct `Document Tests` {
             tag("div") {
                 WHATWG.HTML.Text("Responsive")
             }
-            .inlineStyle(
-                "width",
+            .inline(
+                style: "width",
                 "100%",
                 atRule: .init(rawValue: "@media (min-width: 768px)"),
                 selector: nil,

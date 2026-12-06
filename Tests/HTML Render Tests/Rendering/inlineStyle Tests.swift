@@ -10,7 +10,7 @@ struct `inlineStyle Tests` {
         let styledElement = tag("div") {
             WHATWG.HTML.Text("styled content")
         }
-        .inlineStyle("color", "red")
+        .inline(style: "color", "red")
 
         let rendered = try String(WHATWG.HTML.Document { styledElement })
         #expect(rendered.contains("color:red"))
@@ -22,9 +22,9 @@ struct `inlineStyle Tests` {
         let styledElement = tag("div") {
             WHATWG.HTML.Text("content")
         }
-        .inlineStyle("color", "red")
-        .inlineStyle("background-color", "blue")
-        .inlineStyle("font-size", "16px")
+        .inline(style: "color", "red")
+        .inline(style: "background-color", "blue")
+        .inline(style: "font-size", "16px")
 
         let rendered = try String(WHATWG.HTML.Document { styledElement })
         #expect(rendered.contains("color:red"))
@@ -37,8 +37,8 @@ struct `inlineStyle Tests` {
         let styledElement = tag("p") {
             WHATWG.HTML.Text("paragraph")
         }
-        .inlineStyle("margin", "10px")
-        .inlineStyle("padding", "5px")
+        .inline(style: "margin", "10px")
+        .inline(style: "padding", "5px")
 
         let rendered = try String(WHATWG.HTML.Document { styledElement })
         #expect(rendered.contains("margin:10px"))
@@ -51,10 +51,10 @@ struct `inlineStyle Tests` {
             WHATWG.HTML.Text("content")
         }
         .attribute("class", "test-class")
-        .inlineStyle("display", "flex")
+        .inline(style: "display", "flex")
 
         let rendered = try String(WHATWG.HTML.Document { element })
-        #expect(rendered.contains("class=\"test-class\""))
+        #expect(rendered.contains("class=\"display-0 test-class\""))
         #expect(rendered.contains("display:flex"))
     }
 
@@ -63,7 +63,7 @@ struct `inlineStyle Tests` {
         let styledElement = tag("div") {
             WHATWG.HTML.Text("content")
         }
-        .inlineStyle("color", "")
+        .inline(style: "color", "")
 
         let rendered = try String(WHATWG.HTML.Document { styledElement })
 
@@ -81,8 +81,8 @@ extension `Snapshot Tests` {
                     tag("div") {
                         WHATWG.HTML.Text("Styled content")
                     }
-                    .inlineStyle("color", "red")
-                    .inlineStyle("font-size", "18px")
+                    .inline(style: "color", "red")
+                    .inline(style: "font-size", "18px")
                 }
             } matches: {
                 """
@@ -111,15 +111,15 @@ extension `Snapshot Tests` {
                         tag("h1") {
                             WHATWG.HTML.Text("Welcome")
                         }
-                        .inlineStyle("color", "navy")
-                        .inlineStyle("font-family", "Arial, sans-serif")
+                        .inline(style: "color", "navy")
+                        .inline(style: "font-family", "Arial, sans-serif")
 
                         tag("p") {
                             WHATWG.HTML.Text("This paragraph has styling.")
                         }
-                        .inlineStyle("color", "#333")
-                        .inlineStyle("padding", "10px")
-                        .inlineStyle("background-color", "#f5f5f5")
+                        .inline(style: "color", "#333")
+                        .inline(style: "padding", "10px")
+                        .inline(style: "background-color", "#f5f5f5")
                     }
                     .attribute("class", "container")
                 }
@@ -158,10 +158,10 @@ extension `Snapshot Tests` {
                             WHATWG.HTML.Text("Styled link")
                         }
                         .attribute("href", "https://example.com")
-                        .inlineStyle("color", "#007bff")
-                        .inlineStyle("text-decoration", "none")
+                        .inline(style: "color", "#007bff")
+                        .inline(style: "text-decoration", "none")
                     }
-                    .inlineStyle("padding", "20px")
+                    .inline(style: "padding", "20px")
                 }
             } matches: {
                 """

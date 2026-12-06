@@ -125,7 +125,7 @@ extension `HTML.Context.Attributes Tests`.Integration {
         let html = tag("a") { WHATWG.HTML.Text("x") }
             .attribute("href", "/a")
             .attribute("class", "row")
-            .attribute("href", nil)
+            .attribute("href", String?.none)
 
         #expect(try String(html) == "<a class=\"row\">x</a>")
     }

@@ -85,7 +85,7 @@ struct `HTML.Context.Configuration Tests` {
         let html = tag("div") {
             WHATWG.HTML.Text("Content")
         }
-        .inlineStyle("color", "red")
+        .inline(style: "color", "red")
 
         let defaultRendered = try String(WHATWG.HTML.Document { html })
         #expect(defaultRendered.contains("color:red}"))
@@ -141,7 +141,7 @@ struct `HTML.Context.Configuration Tests` {
         let html = tag("div") {
             WHATWG.HTML.Text("Content")
         }
-        .inlineStyle("color", "blue")
+        .inline(style: "color", "blue")
 
         let rendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.email) {
             try String(WHATWG.HTML.Document { html })

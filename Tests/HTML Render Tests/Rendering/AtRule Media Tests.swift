@@ -75,13 +75,13 @@ extension `Snapshot Tests` {
                     tag("div") {
                         "Mobile content"
                     }
-                    .inlineStyle(
-                        "color",
+                    .inline(
+                        style: "color",
                         "blue",
                         atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 768px)")
                     )
-                    .inlineStyle(
-                        "font-size",
+                    .inline(
+                        style: "font-size",
                         "14px",
                         atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 768px)")
                     )
@@ -114,8 +114,8 @@ extension `Snapshot Tests` {
                     tag("div") {
                         "Print content"
                     }
-                    .inlineStyle("display", "none", atRule: WHATWG.HTML.AtRule(rawValue: "@media print"))
-                    .inlineStyle("color", "black", atRule: WHATWG.HTML.AtRule(rawValue: "@media print"))
+                    .inline(style: "display", "none", atRule: WHATWG.HTML.AtRule(rawValue: "@media print"))
+                    .inline(style: "color", "black", atRule: WHATWG.HTML.AtRule(rawValue: "@media print"))
                 }
             } matches: {
                 """
@@ -144,30 +144,30 @@ extension `Snapshot Tests` {
                 WHATWG.HTML.Document {
                     tag("div") {
                         tag("h1") { "Responsive Title" }
-                            .inlineStyle(
-                                "font-size",
+                            .inline(
+                                style: "font-size",
                                 "24px",
                                 atRule: WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px)")
                             )
-                            .inlineStyle(
-                                "font-size",
+                            .inline(
+                                style: "font-size",
                                 "18px",
                                 atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 767px)")
                             )
 
                         tag("p") { "This paragraph adapts to different screen sizes" }
-                            .inlineStyle(
-                                "margin",
+                            .inline(
+                                style: "margin",
                                 "1rem",
                                 atRule: WHATWG.HTML.AtRule(rawValue: "@media (min-width: 768px)")
                             )
-                            .inlineStyle(
-                                "margin",
+                            .inline(
+                                style: "margin",
                                 "0.5rem",
                                 atRule: WHATWG.HTML.AtRule(rawValue: "@media (max-width: 767px)")
                             )
-                            .inlineStyle(
-                                "display",
+                            .inline(
+                                style: "display",
                                 "none",
                                 atRule: WHATWG.HTML.AtRule(rawValue: "@media print")
                             )
@@ -212,8 +212,8 @@ extension `Snapshot Tests` {
                     tag("div") {
                         "Regular content without media queries"
                     }
-                    .inlineStyle("color", "red")
-                    .inlineStyle("padding", "1rem")
+                    .inline(style: "color", "red")
+                    .inline(style: "padding", "1rem")
                 }
             } matches: {
                 """

@@ -137,6 +137,8 @@ let package = Package(
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Optic", package: "optic"),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
             ],
             path: "Tests/HTML Render Tests"
         ),

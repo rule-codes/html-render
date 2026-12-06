@@ -135,7 +135,7 @@ extension `_HTMLArray Tests` {
                     tag("span") {
                         WHATWG.HTML.Text(item)
                     }
-                    .inlineStyle("color", item.lowercased())
+                    .inline(style: "color", item.lowercased())
                 }
             }
 

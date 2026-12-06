@@ -1,3 +1,5 @@
+import Cardinal
+import Dictionary_Ordered
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -33,7 +35,7 @@ struct `HTML.Context Tests` {
     func `HTML.Context stylesheet with styles`() {
         var context = WHATWG.HTML.Context()
         let style = WHATWG.HTML.Style.Rule(declaration: "color:red")
-        _ = context.pushStyle(style)
+        _ = context.register(style)
 
         let stylesheet = context.stylesheet
         #expect(stylesheet.contains("color:red"))
@@ -44,7 +46,7 @@ struct `HTML.Context Tests` {
         var context = WHATWG.HTML.Context()
         let atRule = WHATWG.HTML.AtRule(rawValue: "@media (max-width: 768px)")
         let style = WHATWG.HTML.Style.Rule(declaration: "display:none", atRule: atRule)
-        _ = context.pushStyle(style)
+        _ = context.register(style)
 
         let stylesheet = context.stylesheet
         #expect(stylesheet.contains("@media (max-width: 768px)"))
@@ -58,11 +60,11 @@ struct `HTML.Context Tests` {
             forceImportant: true,
             indentation: config.indentation,
             newline: config.newline,
-            reservedCapacity: config.reservedCapacity
+            reservedCapacity: Cardinal(UInt(clamping: config.reservedCapacity))
         )
         var context = WHATWG.HTML.Context(config)
         let style = WHATWG.HTML.Style.Rule(declaration: "color:blue")
-        _ = context.pushStyle(style)
+        _ = context.register(style)
 
         let stylesheet = context.stylesheet
         #expect(stylesheet.contains("!important"))
@@ -112,8 +114,8 @@ extension `Snapshot Tests` {
                     tag("div") {
                         WHATWG.HTML.Text("Styled content")
                     }
-                    .inlineStyle("color", "red")
-                    .inlineStyle("padding", "10px")
+                    .inline(style: "color", "red")
+                    .inline(style: "padding", "10px")
                 }
             } matches: {
                 """

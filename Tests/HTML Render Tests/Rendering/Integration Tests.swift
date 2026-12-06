@@ -104,16 +104,16 @@ struct `Integration Tests` {
         let html = tag("div") {
             tag("p") { WHATWG.HTML.Text("Responsive text") }
         }
-        .inlineStyle("width", "100%")
-        .inlineStyle(
-            "width",
+        .inline(style: "width", "100%")
+        .inline(
+            style: "width",
             "50%",
             atRule: .init(rawValue: "@media (min-width: 768px)"),
             selector: nil,
             pseudo: nil
         )
-        .inlineStyle(
-            "width",
+        .inline(
+            style: "width",
             "33%",
             atRule: .init(rawValue: "@media (min-width: 1024px)"),
             selector: nil,
@@ -133,9 +133,9 @@ struct `Integration Tests` {
             WHATWG.HTML.Text("Hover me")
         }
         .attribute("href", "#")
-        .inlineStyle("color", "blue")
-        .inlineStyle("color", "red", pseudo: .hover)
-        .inlineStyle("text-decoration", "underline", pseudo: .hover)
+        .inline(style: "color", "blue")
+        .inline(style: "color", "red", pseudo: .hover)
+        .inline(style: "text-decoration", "underline", pseudo: .hover)
 
         let rendered = try String(WHATWG.HTML.Document { html })
 
@@ -300,9 +300,9 @@ struct `Integration Tests` {
         let document = WHATWG.HTML.Document {
             tag("div") {
                 tag("p") { WHATWG.HTML.Text("Email content") }
-                    .inlineStyle("color", "black")
+                    .inline(style: "color", "black")
             }
-            .inlineStyle("max-width", "600px")
+            .inline(style: "max-width", "600px")
         }
 
         let rendered: String = try WHATWG.HTML.Context.Configuration.$current.withValue(.email) {

@@ -33,7 +33,7 @@ struct `_HTMLAttributes Tests` {
     func `Nil attribute value omits attribute`() throws {
         let element = tag("div") {
             WHATWG.HTML.Text("content")
-        }.attribute("class", nil)
+        }.attribute("class", String?.none)
 
         let rendered = try String(WHATWG.HTML.Document { element })
         #expect(!rendered.contains("class="))

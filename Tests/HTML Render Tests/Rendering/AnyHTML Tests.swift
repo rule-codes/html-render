@@ -87,7 +87,7 @@ struct `AnyHTML Tests` {
         let element = tag("div") {
             WHATWG.HTML.Text("Styled")
         }
-        .inlineStyle("color", "red")
+        .inline(style: "color", "red")
 
         let anyHTML: WHATWG.HTML.AnyView = .init(element)
         let rendered = try String(WHATWG.HTML.Document { anyHTML })

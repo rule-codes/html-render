@@ -87,7 +87,7 @@ struct `HTML.Document Tests` {
             tag("div") {
                 WHATWG.HTML.Text("Content")
             }
-            .inlineStyle("color", "red")
+            .inline(style: "color", "red")
         }
 
         let rendered = try String(document)

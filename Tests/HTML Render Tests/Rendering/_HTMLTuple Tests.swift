@@ -71,10 +71,10 @@ extension `_HTMLTuple Tests` {
             #expect(rendered.contains("class=\"first\""))
             #expect(rendered.contains("class=\"second\""))
 
-            let firstDivRange = rendered.range(of: "First div")!
-            let secondDivRange = rendered.range(of: "Second div")!
-            let firstClassRange = rendered.range(of: "class=\"first\"")!
-            let secondClassRange = rendered.range(of: "class=\"second\"")!
+            let firstDivRange = rendered.firstRange(of: "First div")!
+            let secondDivRange = rendered.firstRange(of: "Second div")!
+            let firstClassRange = rendered.firstRange(of: "class=\"first\"")!
+            let secondClassRange = rendered.firstRange(of: "class=\"second\"")!
             #expect(firstClassRange.lowerBound < firstDivRange.lowerBound)
             #expect(secondClassRange.lowerBound < secondDivRange.lowerBound)
         }
@@ -149,12 +149,12 @@ extension `_HTMLTuple Tests` {
                 tag("div") {
                     WHATWG.HTML.Text("First")
                 }
-                .inlineStyle("color", "red")
+                .inline(style: "color", "red")
 
                 tag("div") {
                     WHATWG.HTML.Text("Second")
                 }
-                .inlineStyle("color", "blue")
+                .inline(style: "color", "blue")
             }
 
             let rendered = try String(html)

@@ -153,7 +153,7 @@ extension `_HTMLConditional Tests` {
                         tag("span") {
                             WHATWG.HTML.Text("Highlighted")
                         }
-                        .inlineStyle("background-color", "yellow")
+                        .inline(style: "background-color", "yellow")
                     } else {
                         tag("span") {
                             WHATWG.HTML.Text("Normal")

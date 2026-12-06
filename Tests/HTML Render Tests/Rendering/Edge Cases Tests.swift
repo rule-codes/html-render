@@ -123,7 +123,7 @@ struct `Edge Cases Tests` {
     @Test
     func `Empty style value`() throws {
         let html = tag("div") { WHATWG.HTML.Text("Content") }
-            .inlineStyle("color", "")
+            .inline(style: "color", "")
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("<div"))
     }
@@ -131,7 +131,7 @@ struct `Edge Cases Tests` {
     @Test
     func `Style with special CSS value`() throws {
         let html = tag("div") { WHATWG.HTML.Text("Content") }
-            .inlineStyle("content", "'Hello'")
+            .inline(style: "content", "'Hello'")
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("content:"))
     }
@@ -140,7 +140,7 @@ struct `Edge Cases Tests` {
     func `Very long style value`() throws {
         let longValue = String(repeating: "a", count: 10_000)
         let html = tag("div") { WHATWG.HTML.Text("Content") }
-            .inlineStyle("--custom-prop", longValue)
+            .inline(style: "--custom-prop", longValue)
         let rendered = try String(WHATWG.HTML.Document { html })
         #expect(rendered.contains("--custom-prop"))
     }
@@ -228,7 +228,7 @@ struct `Edge Cases Tests` {
     @Test
     func `Type erasure with styles`() throws {
         let styled = tag("div") { WHATWG.HTML.Text("Styled") }
-            .inlineStyle("color", "red")
+            .inline(style: "color", "red")
         let erased: WHATWG.HTML.AnyView = .init(styled)
         let rendered = try String(WHATWG.HTML.Document { erased })
         #expect(rendered.contains("color:red"))
