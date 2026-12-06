@@ -24,6 +24,7 @@ func snapshot<Document: WHATWG.HTML.Document.`Protocol`>(
     switch result {
     case .success(let rendered):
         #expect(rendered == expected(), sourceLocation: sourceLocation)
+
     case .failure(let error):
         Issue.record(error, sourceLocation: sourceLocation)
     }
