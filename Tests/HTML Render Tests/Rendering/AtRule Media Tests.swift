@@ -23,9 +23,9 @@ extension `AtRule Media Tests` {
             )
             let desktopQuery = WHATWG.HTML.AtRule(rawValue: "screen and (min-width: 1025px)")
 
-            #expect(mobileQuery.rawValue.contains("max-width: 480px"))
-            #expect(tabletQuery.rawValue.contains("min-width: 481px"))
-            #expect(desktopQuery.rawValue.contains("min-width: 1025px"))
+            #expect(mobileQuery.rawValue == "screen and (max-width: 480px)")
+            #expect(tabletQuery.rawValue == "screen and (min-width: 481px) and (max-width: 1024px)")
+            #expect(desktopQuery.rawValue == "screen and (min-width: 1025px)")
         }
 
         @Test
@@ -40,8 +40,8 @@ extension `AtRule Media Tests` {
             let portraitQuery = WHATWG.HTML.AtRule(rawValue: "screen and (orientation: portrait)")
             let landscapeQuery = WHATWG.HTML.AtRule(rawValue: "screen and (orientation: landscape)")
 
-            #expect(portraitQuery.rawValue.contains("portrait"))
-            #expect(landscapeQuery.rawValue.contains("landscape"))
+            #expect(portraitQuery.rawValue == "screen and (orientation: portrait)")
+            #expect(landscapeQuery.rawValue == "screen and (orientation: landscape)")
         }
 
         @Test
@@ -49,8 +49,8 @@ extension `AtRule Media Tests` {
             let retinaQuery = WHATWG.HTML.AtRule(rawValue: "screen and (-webkit-min-device-pixel-ratio: 2)")
             let hoverQuery = WHATWG.HTML.AtRule(rawValue: "screen and (hover: hover)")
 
-            #expect(retinaQuery.rawValue.contains("device-pixel-ratio"))
-            #expect(hoverQuery.rawValue.contains("hover: hover"))
+            #expect(retinaQuery.rawValue == "screen and (-webkit-min-device-pixel-ratio: 2)")
+            #expect(hoverQuery.rawValue == "screen and (hover: hover)")
         }
 
         @Test

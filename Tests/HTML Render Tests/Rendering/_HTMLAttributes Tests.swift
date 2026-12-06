@@ -3,7 +3,7 @@ import Testing
 @testable import HTML_Rendering_Core
 
 @Suite
-struct `_HTMLAttributes Tests` {
+struct `Attributes Tests` {
 
     @Test
     func `Single attribute`() throws {

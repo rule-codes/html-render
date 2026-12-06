@@ -3,7 +3,7 @@ import Testing
 @testable import HTML_Rendering_Core
 
 @Suite
-struct `inlineStyle Tests` {
+struct `Inline Tests` {
 
     @Test
     func `Basic inline style`() throws {

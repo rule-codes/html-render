@@ -3,7 +3,7 @@ import Testing
 @testable import HTML_Rendering_Core
 
 @Suite
-struct `Edge Cases Tests` {
+struct `Boundary Tests` {
 
     @Test
     func `Empty HTML.Text renders nothing`() throws {

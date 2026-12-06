@@ -295,9 +295,7 @@ struct `Selector Tests` {
     @Test
     func `Complex attribute and pseudo combinations`() {
 
-        let focusedEnabledInput = WHATWG.HTML.Selector.input(.text).and(pseudo: .not(.disabled)).and(pseudo: 
-            .focus
-        )
+        let focusedEnabledInput = WHATWG.HTML.Selector.input(.text).and(pseudo: .not(.disabled)).and(pseudo: .focus)
         #expect(focusedEnabledInput.rawValue == "input[type=\"text\"]:not(:disabled):focus")
     }
 }

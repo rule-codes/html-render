@@ -16,8 +16,12 @@ func snapshot<Document: WHATWG.HTML.Document.`Protocol`>(
     matches expected: () -> String,
     sourceLocation: SourceLocation = #_sourceLocation
 ) {
-    let rendered = WHATWG.HTML.Context.Configuration.$current.withValue(configuration) {
-        (try? String(document())) ?? "HTML rendering failed"
+    do {
+        let rendered = try WHATWG.HTML.Context.Configuration.$current.withValue(configuration) {
+            try String(document())
+        }
+        #expect(rendered == expected(), sourceLocation: sourceLocation)
+    } catch {
+        Issue.record(error, sourceLocation: sourceLocation)
     }
-    #expect(rendered == expected(), sourceLocation: sourceLocation)
 }
