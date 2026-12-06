@@ -1,5 +1,4 @@
 import HTML_Rendering_Core
-import HTML_Snapshot_Test_Support
 import Testing
 
 enum `_HTMLArray Tests` {}

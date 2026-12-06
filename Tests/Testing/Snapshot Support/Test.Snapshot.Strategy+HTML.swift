@@ -1,5 +1,5 @@
 public import HTML_Rendering_Core
-public import Test_Snapshot
+public import Tests
 public import WHATWG_HTML
 
 extension Test_Core.Test.Snapshot.Strategy

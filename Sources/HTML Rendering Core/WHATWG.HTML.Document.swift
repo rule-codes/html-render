@@ -2,22 +2,9 @@ public import Renderer
 public import Renderer_Document
 public import WHATWG_HTML
 
-#if canImport(SwiftUI)
-    @unsafe @preconcurrency import SwiftUI
-#endif
-
 extension WHATWG.HTML {
 
-    public struct Document<Body: WHATWG.HTML.View, Head: WHATWG.HTML.View>: WHATWG.HTML.__DocumentProtocol {
-
-        @_implements(Renderer.Document.View,Body)
-        public typealias _RenderingBody = Body
-
-        #if canImport(SwiftUI) && canImport(WebKit) && (os(macOS) || os(iOS))
-            @_implements(SwiftUI.View,Body)
-            public typealias _SwiftUIBody = Never
-        #endif
-
+    public struct Document<Body: WHATWG.HTML.View, Head: WHATWG.HTML.View> {
         public let head: Head
         public let body: Body
 
@@ -29,6 +16,11 @@ extension WHATWG.HTML {
             self.head = head()
         }
     }
+}
+
+extension WHATWG.HTML.Document: WHATWG.HTML.__DocumentProtocol {
+    @_implements(Renderer.Document.View,Body)
+    public typealias _RenderingBody = Body
 }
 
 extension WHATWG.HTML.Document {

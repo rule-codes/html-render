@@ -187,13 +187,7 @@ extension WHATWG.HTML.Tag.Element where Content: WHATWG.HTML.View {
     }
 }
 
-extension WHATWG.HTML.Tag.Element {
-
-    @available(*, deprecated, renamed: "name")
-    public var tagName: String { name }
-}
-
-extension WHATWG.HTML.Tag.Element: Renderer.Document.View where Content: WHATWG.HTML.View {
+extension WHATWG.HTML.Tag.Element: Renderer.Document.View where Content: WHATWG.HTML.View, Content: Copyable {
     public typealias Body = Never
     public var body: Never { Self.unrendered }
 

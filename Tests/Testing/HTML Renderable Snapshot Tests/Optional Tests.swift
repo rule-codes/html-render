@@ -1,4 +1,3 @@
-import HTML_Snapshot_Test_Support
 import Testing
 
 @testable import HTML_Rendering_Core

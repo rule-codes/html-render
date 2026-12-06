@@ -1,7 +1,5 @@
 #if canImport(SwiftUI) && canImport(WebKit)
-    #if os(macOS)
-        import AppKit
-    #endif
+    public import HTML_Rendering_Core
     public import SwiftUI
     public import WebKit
     public import WHATWG_HTML
@@ -37,36 +35,42 @@
     }
 
     #if os(macOS)
-        extension WHATWG.HTML.Document: SwiftUI.View {}
+        extension WHATWG.HTML.Document: SwiftUI.View {
+            @_implements(SwiftUI.View,Body)
+            public typealias _SwiftUIBody = Never
+        }
 
         extension WHATWG.HTML.Document: SwiftUI.NSViewRepresentable {
             public typealias NSViewType = WKWebView
 
-            public func makeNSView(context: NSViewRepresentableContext<Self>) -> WKWebView {
+            public func makeNSView(context: Context) -> WKWebView {
                 makeWebView()
             }
 
             public func updateNSView(
                 _ webView: WKWebView,
-                context: NSViewRepresentableContext<Self>
+                context: Context
             ) {
                 loadHTML(into: webView)
             }
         }
 
     #elseif os(iOS)
-        extension WHATWG.HTML.Document: SwiftUI.View {}
+        extension WHATWG.HTML.Document: SwiftUI.View {
+            @_implements(SwiftUI.View,Body)
+            public typealias _SwiftUIBody = Never
+        }
 
         extension WHATWG.HTML.Document: SwiftUI.UIViewRepresentable {
             public typealias UIViewType = WKWebView
 
-            public func makeUIView(context: UIViewRepresentableContext<Self>) -> WKWebView {
+            public func makeUIView(context: Context) -> WKWebView {
                 makeWebView()
             }
 
             public func updateUIView(
                 _ webView: WKWebView,
-                context: UIViewRepresentableContext<Self>
+                context: Context
             ) {
                 loadHTML(into: webView)
             }

@@ -1,5 +1,5 @@
-public import Async_Channel
 public import Async
+public import Async_Channel
 public import Byte
 public import Cardinal
 import Ownership
@@ -10,63 +10,44 @@ public import WHATWG_HTML
 #if !hasFeature(Embedded)
     extension Async::Async.Channel<ArraySlice<Byte>>.Bounded {
 
+        /// A channel that holds a view's bytes, rendered at once, in chunks of `chunkSize` bytes.
         public init<View: WHATWG.HTML.View & Sendable>(
             chunkSize: Cardinal = 4096,
             configuration: WHATWG.HTML.Context.Configuration? = nil,
             @WHATWG.HTML.Builder _ view: () -> View
         ) {
-            self.init(capacity: Index<ArraySlice<Byte>>.Count(UInt(1)))
-            let view = view()
-            let config = configuration ?? .current
-            let sender = self.sender
-            Task.detached {
-                let state = Ownership.Mutable(WHATWG.HTML.Context(config))
-                var context = Renderer.Document.Context.html(state: state)
-                context.render(view)
-
-                let allBytes = state.value.bytes
-                var offset = 0
-                while offset < allBytes.count {
-                    let end = min(offset + Int(clamping: chunkSize), allBytes.count)
-                    do throws(Async::Async.Channel<ArraySlice<Byte>>.Error) {
-                        try await sender.send(ArraySlice(allBytes[offset..<end]))
-                    } catch {
-
-                    }
-                    offset = end
-                }
-                sender.close()
-            }
+            let state = Ownership.Mutable(WHATWG.HTML.Context(configuration ?? .current))
+            var context = Renderer.Document.Context.html(state: state)
+            context.render(view())
+            self.init(bytes: state.value.bytes, chunkSize: chunkSize)
         }
-    }
 
-    extension Async::Async.Channel<ArraySlice<Byte>>.Bounded {
-
+        /// A channel that holds a document's bytes, rendered at once, in chunks of `chunkSize` bytes.
         public init<Document: WHATWG.HTML.Document.`Protocol` & Sendable>(
             chunkSize: Cardinal = 4096,
             configuration: WHATWG.HTML.Context.Configuration? = nil,
             @WHATWG.HTML.Builder _ document: () -> Document
         ) {
-            self.init(capacity: Index<ArraySlice<Byte>>.Count(UInt(1)))
-            let document = document()
-            let config = configuration ?? .current
-            let sender = self.sender
-            Task.detached {
-                var context = WHATWG.HTML.Context(config)
-                Document._renderHTMLDocument(document, context: &context)
-                let allBytes = context.bytes
-                var offset = 0
-                while offset < allBytes.count {
-                    let end = min(offset + Int(clamping: chunkSize), allBytes.count)
-                    do throws(Async::Async.Channel<ArraySlice<Byte>>.Error) {
-                        try await sender.send(ArraySlice(allBytes[offset..<end]))
-                    } catch {
+            var context = WHATWG.HTML.Context(configuration ?? .current)
+            Document._renderHTMLDocument(document(), context: &context)
+            self.init(bytes: context.bytes, chunkSize: chunkSize)
+        }
 
-                    }
-                    offset = end
+        /// A closed channel with room for every chunk of `bytes`, each already sent.
+        private init(bytes: ContiguousArray<Byte>, chunkSize: Cardinal) {
+            let size = Swift.max(Int(clamping: chunkSize), 1)
+            let chunks = Swift.max((bytes.count + size - 1) / size, 1)
+            self.init(capacity: Index<ArraySlice<Byte>>.Count(UInt(chunks)))
+            var offset = 0
+            while offset < bytes.count {
+                let end = Swift.min(offset + size, bytes.count)
+                do throws(Async::Async.Channel<ArraySlice<Byte>>.Error) {
+                    try self.sender.send.immediate(ArraySlice(bytes[offset..<end]))
+                } catch {
                 }
-                sender.close()
+                offset = end
             }
+            self.sender.close()
         }
     }
 

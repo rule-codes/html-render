@@ -63,7 +63,7 @@ extension `Async Tests`.Unit {
         let bytes = [Byte](html)
         let result = String(decoding: bytes, as: UTF8.self)
 
-        (1...5).forEach { i in
+        for i in 1...5 {
             #expect(result.contains("Item \(i)"))
         }
     }
@@ -142,7 +142,7 @@ extension `Async Tests`.Integration {
     @Test
     func `concurrent renders are isolated`() async throws {
         let results = try await withThrowingTaskGroup(of: String.self) { group in
-            (0..<10).forEach { i in
+            for i in 0..<10 {
                 group.addTask {
                     let html = WHATWG.HTML.Document {
                         tag("div") {

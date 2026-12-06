@@ -1,4 +1,3 @@
-import HTML_Snapshot_Test_Support
 import Testing
 import Tests
 
@@ -122,7 +121,7 @@ extension `Performance Tests` {
                     WHATWG.HTML.Document {
                         tag("table") {
                             tag("tbody") {
-                                (0..<6).forEach { i in
+                                for i in 0..<6 {
                                     tag("tr") {
                                         tag("td") { "Label \(i)" }
                                         tag("td") { "Value \(i)" }
@@ -142,7 +141,7 @@ extension `Performance Tests` {
                     WHATWG.HTML.Document {
                         tag("table") {
                             tag("tbody") {
-                                (0..<20).forEach { i in
+                                for i in 0..<20 {
                                     tag("tr") {
                                         tag("td") { "Label \(i)" }
                                         tag("td") { ": Value \(i)" }
@@ -261,7 +260,7 @@ extension `Performance Tests` {
                 _ = try String(
                     WHATWG.HTML.Document {
                         tag("div") {
-                            (0..<100).forEach { i in
+                            for i in 0..<100 {
                                 tag("p") { "Paragraph \(i)" }
                             }
                         }

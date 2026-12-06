@@ -1,4 +1,3 @@
-import HTML_Snapshot_Test_Support
 import Testing
 import Tests
 
@@ -45,7 +44,7 @@ extension `Performance Tests` {
                 _ = try String(
                     WHATWG.HTML.Document {
                         tag("div") {
-                            (0..<100).forEach { i in
+                            for i in 0..<100 {
                                 tag("div")
                                     .attribute("id", "item-\(i)")
                                     .attribute("class", "list-item")
@@ -98,7 +97,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .milliseconds(3500)))
         func `mixed - 80 percent fast path 20 percent slow path`() throws {
-            try (0..<10_000).forEach { i in
+            for i in 0..<10_000 {
                 if i % 5 < 4 {
 
                     _ = try String(
@@ -176,7 +175,7 @@ extension `Performance Tests` {
                 _ = try String(
                     WHATWG.HTML.Document {
                         tag("table") {
-                            (0..<50).forEach { i in
+                            for i in 0..<50 {
                                 tag("tr") {
                                     tag("td") { "Item \(i)" }
                                     tag("td") {

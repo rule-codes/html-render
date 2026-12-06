@@ -5,8 +5,8 @@ public import Buffer_Sharing
 public import Byte
 public import Dictionary
 public import Dictionary_Ordered
-public import Hash_Table_Indexed
 public import Hash_Table
+public import Hash_Table_Indexed
 public import Memory
 public import Renderer
 public import Renderer_Document
@@ -142,7 +142,7 @@ extension WHATWG.HTML.Context {
         context.writeClosingTag(state.tag)
     }
 
-    public static func _pushList(_ context: inout Self, kind: Renderer.Document.Semantic.List, start: Int?) {
+    static func _pushList(_ context: inout Self, kind: Renderer.Document.Semantic.List, start: Int?) {
         let tag = kind == .ordered ? "ol" : "ul"
         let isPrettyPrinting = !context.configuration.newline.isEmpty
 
@@ -230,16 +230,6 @@ extension WHATWG.HTML.Context {
         }
     }
 
-    @available(*, deprecated, message: "rewrite: break(.line)")
-    public mutating func lineBreak() {
-        self.break(.line)
-    }
-
-    @available(*, deprecated, message: "rewrite: break(.thematic)")
-    public mutating func thematicBreak() {
-        self.break(.thematic)
-    }
-
     public mutating func image(source: String, alt: String) {
         let isPrettyPrinting = !configuration.newline.isEmpty
         if isPrettyPrinting {
@@ -282,11 +272,6 @@ extension WHATWG.HTML.Context {
         context.attributes = state.savedAttributes
         context.currentIndentation = state.savedIndentation
         context.writeClosingTag("a")
-    }
-
-    @available(*, deprecated, message: "rewrite: break(.page)")
-    public mutating func pageBreak() {
-        self.break(.page)
     }
 }
 
@@ -547,13 +532,6 @@ extension WHATWG.HTML.Context {
 
 extension WHATWG.HTML.Context {
 
-    @available(*, deprecated, renamed: "register(_:)")
-    public mutating func pushStyle(
-        _ style: WHATWG.HTML.Style.Rule
-    ) -> String {
-        register(style)
-    }
-
     public mutating func register(
         _ style: WHATWG.HTML.Style.Rule
     ) -> String {
@@ -568,11 +546,6 @@ extension WHATWG.HTML.Context {
 }
 
 extension WHATWG.HTML.Context {
-
-    @available(*, deprecated, renamed: "stylesheet(baseIndentation:)")
-    public func stylesheetBytes(baseIndentation: [Byte]) -> ContiguousArray<Byte> {
-        stylesheet(baseIndentation: baseIndentation)
-    }
 
     public func stylesheet(baseIndentation: [Byte] = []) -> ContiguousArray<Byte> {
 
@@ -634,11 +607,6 @@ extension WHATWG.HTML.Context {
             }
         }
         return sheet
-    }
-
-    @available(*, deprecated, message: "rewrite: stylesheet()")
-    public var stylesheetBytes: ContiguousArray<Byte> {
-        stylesheet(baseIndentation: [])
     }
 
     public var stylesheet: String {

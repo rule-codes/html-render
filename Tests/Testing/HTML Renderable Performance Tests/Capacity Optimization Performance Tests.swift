@@ -1,4 +1,3 @@
-import HTML_Snapshot_Test_Support
 import Testing
 import Tests
 
@@ -31,7 +30,7 @@ extension `Performance Tests` {
                     _ = try String(
                         WHATWG.HTML.Document {
                             tag("div") {
-                                (0..<20).forEach { i in
+                                for i in 0..<20 {
                                     tag("section")
                                         .attribute("id", "section-\(i)")
                                         .attribute("class", "content-block")
@@ -66,7 +65,7 @@ extension `Performance Tests` {
                     _ = try String(
                         WHATWG.HTML.Document {
                             tag("div") {
-                                (0..<20).forEach { i in
+                                for i in 0..<20 {
                                     tag("section")
                                         .attribute("id", "section-\(i)")
                                         .attribute("class", "content-block")
@@ -111,7 +110,7 @@ extension `Performance Tests` {
                     _ = try String(
                         WHATWG.HTML.Document {
                             tag("div") {
-                                (0..<50).forEach { i in
+                                for i in 0..<50 {
                                     tag("article")
                                         .attribute("id", "article-\(i)")
                                         .attribute("class", "post-content")

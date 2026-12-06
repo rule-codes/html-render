@@ -26,9 +26,13 @@ import WHATWG_HTML
     }
 
     @Test func `scripts made in a loop are a view`() throws {
+        let texts = [
+            try WHATWG.HTML.Script.Text(validating: "a"),
+            try WHATWG.HTML.Script.Text(validating: "b"),
+        ]
         let html = tag("head") {
-            for text in ["a", "b"] {
-                WHATWG.HTML.Script.Element { try! WHATWG.HTML.Script.Text(validating: text) }
+            for text in texts {
+                WHATWG.HTML.Script.Element { text }
             }
         }
         #expect(try String(html) == "<head><script>a</script><script>b</script></head>")

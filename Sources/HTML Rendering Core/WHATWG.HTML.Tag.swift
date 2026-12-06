@@ -60,28 +60,4 @@ extension WHATWG.HTML.Tag {
     public static func close(_ name: String) -> [Byte] {
         [.ascii.lessThanSign, .ascii.slant] + name.utf8.map(Byte.init(bitPattern:)) + [.ascii.greaterThanSign]
     }
-
-    @available(*, deprecated, message: "rewrite: open(\"head\")")
-    @inlinable
-    public static var headOpen: [Byte] { open("head") }
-
-    @available(*, deprecated, message: "rewrite: close(\"head\")")
-    @inlinable
-    public static var headClose: [Byte] { close("head") }
-
-    @available(*, deprecated, message: "rewrite: open(\"body\")")
-    @inlinable
-    public static var bodyOpen: [Byte] { open("body") }
-
-    @available(*, deprecated, message: "rewrite: close(\"body\")")
-    @inlinable
-    public static var bodyClose: [Byte] { close("body") }
-
-    @available(*, deprecated, message: "rewrite: open(\"style\")")
-    @inlinable
-    public static var styleOpen: [Byte] { open("style") }
-
-    @available(*, deprecated, message: "rewrite: close(\"style\")")
-    @inlinable
-    public static var styleClose: [Byte] { close("style") }
 }

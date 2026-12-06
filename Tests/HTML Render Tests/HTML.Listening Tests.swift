@@ -57,9 +57,13 @@ extension `HTML.Listening Tests`.`Listeners and bindings add nothing to the serv
     @Test
     func `ForEach renders each row in order`() throws {
         let view = tag("ul") {
-            WHATWG.HTML.ForEach([3, 1, 2], id: { $0 }) { number in
-                tag("li") { WHATWG.HTML.Text("\(number)") }
-            }
+            WHATWG.HTML.ForEach(
+                [3, 1, 2],
+                id: { $0 },
+                content: { number in
+                    tag("li") { WHATWG.HTML.Text("\(number)") }
+                }
+            )
         }
         #expect(try String(view) == "<ul><li>3</li><li>1</li><li>2</li></ul>")
     }
@@ -145,7 +149,7 @@ extension `HTML.Listening Tests`.`Listeners reach the renderer and write back` {
     func `ForEach wraps each row in its identity`() {
         let log = Log()
         var context = Self.context(log)
-        context.render(WHATWG.HTML.ForEach(["b"], id: { $0 }) { row in tag("li") { WHATWG.HTML.Text(row) } })
+        context.render(WHATWG.HTML.ForEach(["b"], id: { $0 }, content: { row in tag("li") { WHATWG.HTML.Text(row) } }))
         #expect(log.events == ["row b", "open li", "text b", "close", "end row"])
     }
 }

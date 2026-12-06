@@ -13,6 +13,7 @@ let package = Package(
     ],
     products: [
         .library(name: "HTML Render", targets: ["HTML Render"]),
+        .library(name: "HTML Render SwiftUI WebKit", targets: ["HTML Render SwiftUI WebKit"]),
         .library(name: "HTML Render Test Support", targets: ["HTML Render Test Support"]),
     ],
     dependencies: [
@@ -104,6 +105,14 @@ let package = Package(
         ),
 
         .target(
+            name: "HTML Render SwiftUI WebKit",
+            dependencies: [
+                .target(name: "HTML Rendering Core"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+            ]
+        ),
+
+        .target(
             name: "HTML Render Test Support",
             dependencies: [
                 .target(name: "HTML Render")
@@ -120,6 +129,14 @@ let package = Package(
                 .target(name: "HTML Render Test Support"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "WHATWG DOM", package: "whatwg-dom"),
+                .product(name: "Async Channel", package: "async"),
+                .product(name: "Renderer", package: "renderer"),
+                .product(name: "Renderer Document", package: "renderer"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Optic", package: "optic"),
+                .product(name: "ASCII", package: "ascii"),
             ],
             path: "Tests/HTML Render Tests"
         ),

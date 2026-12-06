@@ -1,4 +1,3 @@
-import HTML_Snapshot_Test_Support
 import Testing
 
 @testable import HTML_Rendering_Core
@@ -79,7 +78,7 @@ struct `Edge Cases Tests` {
     @Test
     func `Many sibling elements`() throws {
         let html = WHATWG.HTML.Group {
-            (0..<1000).forEach { i in
+            for i in 0..<1000 {
                 tag("span") { WHATWG.HTML.Text("Item \(i)") }
             }
         }

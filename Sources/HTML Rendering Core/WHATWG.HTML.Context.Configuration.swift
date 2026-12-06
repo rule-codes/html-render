@@ -32,29 +32,6 @@ extension WHATWG.HTML.Context {
 
 extension WHATWG.HTML.Context.Configuration {
 
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: init(forceImportant: $0, indentation: $1, newline: $2, reservedCapacity: Cardinal(UInt(clamping: $3)))"
-    )
-    @_disfavoredOverload
-    public init(
-        forceImportant: Bool,
-        indentation: [Byte],
-        newline: [Byte],
-        reservedCapacity: some BinaryInteger
-    ) {
-        self.init(
-            forceImportant: forceImportant,
-            indentation: indentation,
-            newline: newline,
-            reservedCapacity: Cardinal(UInt(clamping: reservedCapacity))
-        )
-    }
-}
-
-extension WHATWG.HTML.Context.Configuration {
-
     public static let `default` = Self(
         forceImportant: false,
         indentation: [],
@@ -87,7 +64,4 @@ extension WHATWG.HTML.Context.Configuration {
 extension WHATWG.HTML.Context.Configuration {
 
     @TaskLocal public static var current: Self = .default
-}
-
-extension WHATWG.HTML.Context.Configuration {
 }

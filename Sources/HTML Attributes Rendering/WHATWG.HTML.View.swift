@@ -288,7 +288,6 @@ extension WHATWG.HTML.View {
     ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.Crossorigin.Attribute.attribute, value?.description)
     }
-
 }
 
 extension WHATWG.HTML.View {
@@ -1117,14 +1116,6 @@ extension WHATWG.HTML.View {
 
 extension WHATWG.HTML.View {
 
-    @available(*, deprecated, message: "rewrite: writingsuggestions($0 ? .true : .false)")
-    @discardableResult
-    public func writingsuggestions(
-        _ enabled: Bool
-    ) -> WHATWG.HTML._Attributes<Self> {
-        self.writingsuggestions(enabled ? .true : .false)
-    }
-
     @discardableResult
     public func writingsuggestions(
         _ attribute: WHATWG.HTML.Writingsuggestions.Attribute
@@ -1370,7 +1361,6 @@ extension WHATWG.HTML.View {
     ) -> WHATWG.HTML._Attributes<Self> {
         self.attribute(WHATWG.HTML.Max.Attribute.attribute, value?.description)
     }
-
 }
 
 extension WHATWG.HTML.View {

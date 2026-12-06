@@ -3,8 +3,8 @@ import Buffer_Linear
 import Buffer_Sharing
 public import Byte
 import Dictionary_Ordered
-import Hash_Table_Indexed
 import Hash_Table
+import Hash_Table_Indexed
 import Memory
 import Ownership
 import Renderer
@@ -121,33 +121,5 @@ extension WHATWG.HTML.__DocumentProtocol {
         configuration: WHATWG.HTML.Context.Configuration? = nil
     ) async -> String {
         await String(self, configuration: configuration)
-    }
-
-    @available(*, deprecated, renamed: "bytes(configuration:)")
-    @inlinable
-    public func asyncDocumentBytes(
-        configuration: WHATWG.HTML.Context.Configuration?
-    ) async -> [Byte] {
-        await bytes(configuration: configuration)
-    }
-
-    @available(*, deprecated, message: "rewrite: bytes()")
-    @inlinable
-    public func asyncDocumentBytes() async -> [Byte] {
-        await bytes(configuration: nil)
-    }
-
-    @available(*, deprecated, renamed: "string(configuration:)")
-    @inlinable
-    public func asyncDocumentString(
-        configuration: WHATWG.HTML.Context.Configuration?
-    ) async -> String {
-        await string(configuration: configuration)
-    }
-
-    @available(*, deprecated, message: "rewrite: string()")
-    @inlinable
-    public func asyncDocumentString() async -> String {
-        await string(configuration: nil)
     }
 }
