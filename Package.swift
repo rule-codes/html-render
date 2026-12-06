@@ -62,7 +62,7 @@ let package = Package(
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "ASCII", package: "ascii"),
-                .product(name: "W3C CSS Shared", package: "w3c-css"),
+                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "Dictionary", package: "dictionary"),

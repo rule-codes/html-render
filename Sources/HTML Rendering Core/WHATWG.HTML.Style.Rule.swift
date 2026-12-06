@@ -1,5 +1,5 @@
 import Renderer
-public import W3C_CSS_Shared
+public import W3C_CSS
 public import WHATWG_HTML
 
 extension WHATWG.HTML.Style {
