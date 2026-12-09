@@ -1,6 +1,6 @@
 # html-render
 
-Use this package when you build HTML in Swift as typed views and need the bytes or string to send. Conform your components to `HTML.View`, wrap a page in `HTML.Document`, and render it with `String.init(_:configuration:)` or into a `[Byte]`. If you also want typed CSS, SVG and the rest in one import, use swift-html. For typed CSS properties on these views, use swift-css-html-render. For Markdown content, use swift-markdown-html-render.
+Use this package when you build HTML in Swift as typed views and need the bytes or string to send. Conform your components to `HTML.View`, wrap a page in `HTML.Document`, and render it with `String.init(_:configuration:)` or into a `[Byte]`. If you also want typed CSS, SVG and the rest in one import, use html. For typed CSS properties on these views, use css-html-render. For Markdown content, use markdown-html-render.
 
 ## Laws
 
