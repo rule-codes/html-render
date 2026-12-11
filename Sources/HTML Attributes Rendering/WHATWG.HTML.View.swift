@@ -546,11 +546,6 @@ extension WHATWG.HTML.View {
 }
 
 extension WHATWG.HTML.View {
-    /// Sets the class attribute from class names, so a view and the style sheet that styles it
-    /// read one source. Names given in several calls join.
-    ///
-    /// A site declares its names once as static members of `HTML.Class.Name` and writes
-    /// `.class(.row, .on)`.
     @discardableResult
     public func `class`(
         _ names: WHATWG.HTML.Class.Name...
@@ -558,7 +553,6 @@ extension WHATWG.HTML.View {
         self.class(names)
     }
 
-    /// Sets the class attribute from a list of class names, for a list chosen at run time.
     @discardableResult
     public func `class`(
         _ names: [WHATWG.HTML.Class.Name]
@@ -1011,8 +1005,6 @@ extension WHATWG.HTML.View {
 
 extension WHATWG.HTML.View {
 
-    /// Sets the style attribute to declarations written as text. Typed declarations are
-    /// set with the `style` form that takes the CSS chain.
     @discardableResult
     public func style(
         _ attribute: WHATWG.HTML.Style.Attribute

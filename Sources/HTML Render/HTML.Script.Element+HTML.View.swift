@@ -3,10 +3,6 @@ public import IETF_RFC_8259
 import WHATWG_HTML
 
 extension WHATWG.HTML.Script.Element {
-    /// A script element with its text, written as it is.
-    ///
-    /// The text is the standard's script text, which already meets the restriction on the
-    /// contents of script elements, so nothing is rewritten here.
     public struct Filled: WHATWG.HTML.View {
         @usableFromInline let element: WHATWG.HTML.Script.Element
         @usableFromInline let text: WHATWG.HTML.Script.Text
@@ -24,8 +20,6 @@ extension WHATWG.HTML.Script.Element {
         Filled(element: self, text: script())
     }
 
-    /// The element holding a JSON value: the text of a data block such as
-    /// `application/ld+json`, an import map or speculation rules.
     public func callAsFunction(
         json value: IETF.RFC.`8259`.Value
     ) -> Filled {
@@ -34,11 +28,6 @@ extension WHATWG.HTML.Script.Element {
 }
 
 extension WHATWG.HTML.Script.Text {
-    /// A JSON value as the text of a script element.
-    ///
-    /// Every `<` is written as `\u003C`. In JSON a `<` can only stand inside a string, where
-    /// that escape means the same character, so the text is the same JSON value and holds no
-    /// `<`, which meets the restriction on script contents.
     public init(json value: IETF.RFC.`8259`.Value) {
         var bytes: [UInt8] = []
         for byte in IETF.RFC.`8259`.Encode.encode(value) {

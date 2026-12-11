@@ -309,7 +309,6 @@ extension WHATWG.HTML.Context {
 
 extension WHATWG.HTML.Context {
 
-    /// Appends a string's UTF-8 in one copy.
     mutating func write(utf8 string: String) {
         var string = string
         string.withUTF8 { utf8 in
@@ -317,7 +316,6 @@ extension WHATWG.HTML.Context {
         }
     }
 
-    /// Appends UTF-8 in one copy. `Byte` is a frozen wrapper of a single `UInt8`, so the two share a layout.
     private mutating func write(utf8: UnsafeBufferPointer<UInt8>) {
         guard !utf8.isEmpty else { return }
         unsafe utf8.withMemoryRebound(to: Byte.self) { rebound in
@@ -325,8 +323,6 @@ extension WHATWG.HTML.Context {
         }
     }
 
-    /// Appends a string's UTF-8 with `&`, `<` and `>` replaced by their entities, and `"` and `'` too when
-    /// `quotes` is set. The stretches between two replaced bytes are each appended in one copy.
     private mutating func write(escaping string: String, quotes: Bool) {
         var string = string
         string.withUTF8 { utf8 in
@@ -396,7 +392,6 @@ extension WHATWG.HTML.Context {
 }
 
 extension WHATWG.HTML.Context {
-    /// Sets an attribute. The class attribute is a set of names, so a value for it joins the names already there.
     public mutating func set(attribute name: String, _ value: String?) {
         guard let value else { return }
         if name == "class", let existing = attributes[name], !existing.isEmpty {

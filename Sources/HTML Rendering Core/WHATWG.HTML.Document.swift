@@ -25,8 +25,6 @@ extension WHATWG.HTML.Document: WHATWG.HTML.__DocumentProtocol {
 
 extension WHATWG.HTML.Document {
 
-    /// A document written head first. The head is required here, so a single trailing
-    /// closure is always the body.
     public init(
         @WHATWG.HTML.Builder head: () -> Head,
         @WHATWG.HTML.Builder body: () -> Body

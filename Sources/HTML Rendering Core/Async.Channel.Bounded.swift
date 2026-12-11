@@ -10,7 +10,6 @@ public import WHATWG_HTML
 #if !hasFeature(Embedded)
     extension Async::Async.Channel<ArraySlice<Byte>>.Bounded {
 
-        /// A channel that holds a view's bytes, rendered at once, in chunks of `chunkSize` bytes.
         public init<View: WHATWG.HTML.View & Sendable>(
             chunkSize: Cardinal = 4096,
             configuration: WHATWG.HTML.Context.Configuration? = nil,
@@ -22,7 +21,6 @@ public import WHATWG_HTML
             self.init(bytes: state.value.bytes, chunkSize: chunkSize)
         }
 
-        /// A channel that holds a document's bytes, rendered at once, in chunks of `chunkSize` bytes.
         public init<Document: WHATWG.HTML.Document.`Protocol` & Sendable>(
             chunkSize: Cardinal = 4096,
             configuration: WHATWG.HTML.Context.Configuration? = nil,
@@ -33,7 +31,6 @@ public import WHATWG_HTML
             self.init(bytes: context.bytes, chunkSize: chunkSize)
         }
 
-        /// A closed channel with room for every chunk of `bytes`, each already sent.
         private init(bytes: ContiguousArray<Byte>, chunkSize: Cardinal) {
             let size = Swift.max(Int(clamping: chunkSize), 1)
             let chunks = Swift.max((bytes.count + size - 1) / size, 1)
