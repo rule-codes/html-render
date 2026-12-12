@@ -4,42 +4,61 @@ extension WHATWG.HTML.Context {
 
     public struct Attributes: Sendable {
 
-        var entries: [(name: String, value: String)]
+        var first: (name: String, value: String)?
+
+        var rest: [(name: String, value: String)]
 
         public init() {
-            self.entries = []
+            self.first = nil
+            self.rest = []
         }
     }
 }
 
 extension WHATWG.HTML.Context.Attributes {
 
-    public var isEmpty: Bool { entries.isEmpty }
+    public var isEmpty: Bool { first == nil }
 
-    public var count: Int { entries.count }
+    public var count: Int { first == nil ? 0 : 1 + rest.count }
 
     public subscript(name: String) -> String? {
         get {
-            for entry in entries where entry.name == name {
+            if let first, first.name == name {
+                return first.value
+            }
+            for entry in rest where entry.name == name {
                 return entry.value
             }
             return nil
         }
         set {
+            if let current = first, current.name == name {
+                if let newValue {
+                    first = (name: name, value: newValue)
+                } else if rest.isEmpty {
+                    first = nil
+                } else {
+                    first = rest.removeFirst()
+                }
+                return
+            }
             var index = 0
-            while index < entries.count {
-                if entries[index].name == name {
+            while index < rest.count {
+                if rest[index].name == name {
                     if let newValue {
-                        entries[index].value = newValue
+                        rest[index].value = newValue
                     } else {
-                        entries.remove(at: index)
+                        rest.remove(at: index)
                     }
                     return
                 }
                 index += 1
             }
-            if let newValue {
-                entries.append((name: name, value: newValue))
+            guard let newValue else { return }
+            if first == nil {
+                first = (name: name, value: newValue)
+            } else {
+                rest.append((name: name, value: newValue))
             }
         }
     }
@@ -47,13 +66,16 @@ extension WHATWG.HTML.Context.Attributes {
     // swift-linter:disable:next bool public parameter
     // REASON: the spelling of the standard library's `RangeReplaceableCollection.removeAll(keepingCapacity:)`, which this forwards to
     public mutating func removeAll(keepingCapacity: Bool = false) {
-        entries.removeAll(keepingCapacity: keepingCapacity)
+        first = nil
+        rest.removeAll(keepingCapacity: keepingCapacity)
     }
 
     public func forEach<Failure: Swift.Error>(
         _ body: (_ name: String, _ value: String) throws(Failure) -> Void
     ) throws(Failure) {
-        for entry in entries {
+        guard let first else { return }
+        try body(first.name, first.value)
+        for entry in rest {
             try body(entry.name, entry.value)
         }
     }

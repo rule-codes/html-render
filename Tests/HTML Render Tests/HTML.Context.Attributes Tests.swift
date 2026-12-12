@@ -75,6 +75,20 @@ extension `HTML.Context.Attributes Tests`.Unit {
     }
 
     @Test
+    func `removing the first attribute keeps the others in order`() {
+        var attributes = WHATWG.HTML.Context.Attributes()
+        attributes["href"] = "/a"
+        attributes["class"] = "row"
+        attributes["id"] = "first"
+        attributes["href"] = nil
+        attributes["title"] = "t"
+
+        #expect(pairs(attributes) == ["class=row", "id=first", "title=t"])
+        #expect(attributes.count == 3)
+        #expect(attributes["href"] == nil)
+    }
+
+    @Test
     func `setting nil for a name that is absent changes nothing`() {
         var attributes = WHATWG.HTML.Context.Attributes()
         attributes["href"] = "/a"
