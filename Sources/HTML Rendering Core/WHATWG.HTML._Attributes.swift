@@ -4,12 +4,12 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML {
     public struct _Attributes<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
-        public let content: Renderer.Document.Indirect<Content>
+        public let content: Content
 
         public var attributes: WHATWG.HTML.Context.Attributes
 
         public init(content: Content, attributes: WHATWG.HTML.Context.Attributes) {
-            self.content = Renderer.Document.Indirect(content)
+            self.content = content
             self.attributes = attributes
         }
     }
@@ -33,7 +33,7 @@ extension WHATWG.HTML._Attributes {
         view.attributes.forEach { key, value in
             context.set(attribute: key, value)
         }
-        Content._render(view.content.value, context: &context)
+        Content._render(view.content, context: &context)
     }
 }
 
