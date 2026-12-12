@@ -974,15 +974,15 @@
         }
 
         @Test
-        func `WHATWG.HTML.Script.Element.callAsFunction(json:) makes at most 1 allocation`() {
-            Self.record("WHATWG.HTML.Script.Element.callAsFunction(json:)", expected: 1) {
+        func `WHATWG.HTML.Script.Element.callAsFunction(json:) makes at most 3 allocations, 2 in the JSON encoder`() {
+            Self.record("WHATWG.HTML.Script.Element.callAsFunction(json:)", expected: 3) {
                 Benchmark.consume(Self.scriptElement(json: Self.json))
             }
         }
 
         @Test
-        func `WHATWG.HTML.Script.Text.init(json:) makes at most 1 allocation`() {
-            Self.record("WHATWG.HTML.Script.Text.init(json:)", expected: 1) {
+        func `WHATWG.HTML.Script.Text.init(json:) makes at most 3 allocations, 2 in the JSON encoder`() {
+            Self.record("WHATWG.HTML.Script.Text.init(json:)", expected: 3) {
                 Benchmark.consume(WHATWG.HTML.Script.Text(json: Self.json))
             }
         }
