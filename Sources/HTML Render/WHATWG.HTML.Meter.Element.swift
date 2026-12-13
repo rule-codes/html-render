@@ -7,8 +7,8 @@ extension WHATWG.HTML.Meter.Element {
     ) -> some WHATWG.HTML.View {
         WHATWG.HTML.Tag.Element(for: Self.self) { content() }
             .value(self.value)
-            .min(self.min)
-            .max(self.max)
+            .min(self.minimum)
+            .max(self.maximum)
             .low(self.low)
             .high(self.high)
             .optimum(self.optimum)

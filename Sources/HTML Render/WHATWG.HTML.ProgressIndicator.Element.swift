@@ -6,7 +6,7 @@ extension WHATWG.HTML.ProgressIndicator.Element {
         @WHATWG.HTML.Builder _ content: () -> some WHATWG.HTML.View
     ) -> some WHATWG.HTML.View {
         WHATWG.HTML.Tag.Element(for: Self.self) { content() }
-            .max(self.max)
+            .max(self.maximum)
             .value(self.value)
     }
 }

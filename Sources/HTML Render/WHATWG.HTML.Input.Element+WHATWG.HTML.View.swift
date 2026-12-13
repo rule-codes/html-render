@@ -29,16 +29,16 @@ extension WHATWG.HTML.Input.Element {
         case .date(let date):
             input
                 .value(date.value)
-                .min(date.min)
-                .max(date.max)
+                .min(date.minimum)
+                .max(date.maximum)
                 .step(date.step)
                 .required(date.required)
 
         case .datetimeLocal(let datetimeLocal):
             input
                 .value(datetimeLocal.value)
-                .min(datetimeLocal.min)
-                .max(datetimeLocal.max)
+                .min(datetimeLocal.minimum)
+                .max(datetimeLocal.maximum)
                 .step(datetimeLocal.step)
                 .required(datetimeLocal.required)
 
@@ -81,8 +81,8 @@ extension WHATWG.HTML.Input.Element {
             input
                 .value(month.value)
                 .list(month.list)
-                .min(month.min)
-                .max(month.max)
+                .min(month.minimum)
+                .max(month.maximum)
                 .readonly(month.readonly)
                 .step(month.step)
                 .required(month.required)
@@ -90,8 +90,8 @@ extension WHATWG.HTML.Input.Element {
         case .number(let number):
             input
                 .value(number.value)
-                .min(number.min)
-                .max(number.max)
+                .min(number.minimum)
+                .max(number.maximum)
                 .placeholder(number.placeholder)
                 .readonly(number.readonly)
                 .step(number.step)
@@ -118,8 +118,8 @@ extension WHATWG.HTML.Input.Element {
         case .range(let range):
             input
                 .value(range.value)
-                .min(range.min)
-                .max(range.max)
+                .min(range.minimum)
+                .max(range.maximum)
                 .step(range.step)
                 .list(range.list)
 
@@ -178,8 +178,8 @@ extension WHATWG.HTML.Input.Element {
             input
                 .value(time.value)
                 .list(time.list)
-                .min(time.min)
-                .max(time.max)
+                .min(time.minimum)
+                .max(time.maximum)
                 .readonly(time.readonly)
                 .step(time.step)
                 .required(time.required)
@@ -201,8 +201,8 @@ extension WHATWG.HTML.Input.Element {
             input
                 .value(week.value)
                 .list(week.list)
-                .min(week.min)
-                .max(week.max)
+                .min(week.minimum)
+                .max(week.maximum)
                 .readonly(week.readonly)
                 .step(week.step)
                 .required(week.required)
