@@ -33,13 +33,14 @@ extension WHATWG.HTML.Context.Attributes {
         }
         set {
             if let current = first, current.name == name {
-                if let newValue {
-                    first = (name: name, value: newValue)
-                } else if rest.isEmpty {
-                    first = nil
-                } else {
-                    first = rest.removeFirst()
-                }
+                first =
+                    if let newValue {
+                        (name: name, value: newValue)
+                    } else if rest.isEmpty {
+                        nil
+                    } else {
+                        rest.removeFirst()
+                    }
                 return
             }
             var index = 0
@@ -63,11 +64,9 @@ extension WHATWG.HTML.Context.Attributes {
         }
     }
 
-    // swift-linter:disable:next bool public parameter
-    // REASON: the spelling of the standard library's `RangeReplaceableCollection.removeAll(keepingCapacity:)`, which this forwards to
-    public mutating func removeAll(keepingCapacity: Bool = false) {
+    public mutating func removeAll() {
         first = nil
-        rest.removeAll(keepingCapacity: keepingCapacity)
+        rest.removeAll()
     }
 
     public func forEach<Failure: Swift.Error>(

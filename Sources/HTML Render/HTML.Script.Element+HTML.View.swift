@@ -40,7 +40,7 @@ extension WHATWG.HTML.Script.Text {
         } else {
             let escape: [UInt8] = [0x5C, 0x75, 0x30, 0x30, 0x33, 0x43]
             var bytes: [UInt8] = []
-            bytes.reserveCapacity(encoded.count + lessThan * (escape.count - 1))
+            bytes.reserveCapacity(encoded.count - lessThan + lessThan * escape.count)
             for byte in encoded {
                 if byte == 0x3C {
                     bytes.append(contentsOf: escape)

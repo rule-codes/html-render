@@ -431,7 +431,7 @@ extension WHATWG.HTML.Context {
         self.bytes.append(contentsOf: bytes)
     }
 
-    public static func _pushElement(
+    static func _pushElement(
         _ context: inout Self,
         tagName: String,
         // swift-linter:disable:next bool public parameter
@@ -493,7 +493,7 @@ extension WHATWG.HTML.Context {
 
     // swift-linter:disable:next bool public parameter
     // REASON: the parameters are the arguments of renderer's `Renderer.Document.Push` and `Renderer.Document.Pop` closures, which this hook receives as they are
-    public static func _popElement(_ context: inout Self, isBlock: Bool) {
+    static func _popElement(_ context: inout Self, isBlock: Bool) {
         guard let state = context.stateStack.popLast() else { return }
 
         context.attributes = state.savedAttributes

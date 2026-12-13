@@ -4,6 +4,8 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML {
 
+    // swift-linter:disable:next unchecked sendable without reason
+    // REASON: renderInto is a non-Sendable closure that captures only a WHATWG.HTML.View value and is called only by the render that owns this view
     public struct AnyView: WHATWG.HTML.View, @unchecked Sendable {
         let renderInto: (inout Renderer.Document.Context) -> Void
 
