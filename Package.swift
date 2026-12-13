@@ -82,7 +82,7 @@ let package = Package(
                 .product(name: "Store", package: "store"),
                 .product(name: "Optic", package: "optic"),
                 .product(name: "WHATWG DOM", package: "whatwg-dom"),
-                .product(name: "W3C WAI-ARIA", package: "w3c-wai-aria"),
+                .product(name: "W3C WAI ARIA", package: "w3c-wai-aria"),
             ]
         ),
 
