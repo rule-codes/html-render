@@ -3,6 +3,7 @@ import Ownership
 import Renderer
 import Renderer_Document
 public import WHATWG_HTML
+import Dictionary_Ordered
 
 extension RangeReplaceableCollection<Byte> {
 
@@ -53,5 +54,30 @@ extension RangeReplaceableCollection<Byte> {
         var context = WHATWG.HTML.Context(configuration ?? .current)
         Document._renderHTMLDocument(document, context: &context)
         self.init(context.bytes)
+    }
+}
+
+extension RangeReplaceableCollection<Byte> {
+
+    public init<View: WHATWG.HTML.View>(
+        fragment view: View,
+        scope: String,
+        configuration: WHATWG.HTML.Context.Configuration? = nil
+    ) {
+        var initial = WHATWG.HTML.Context(configuration ?? .current)
+        initial.scope = scope + "-"
+        let state = Ownership.Mutable(initial)
+        var context = Renderer.Document.Context.html(state: state)
+        context.render(view)
+        var bytes = ContiguousArray<Byte>()
+        if !state.value.styles.isEmpty {
+            bytes.append(contentsOf: [Byte].html.tag.open("style"))
+            bytes.append(contentsOf: state.value.stylesheet())
+            bytes.append(contentsOf: state.value.configuration.newline)
+            bytes.append(contentsOf: [Byte].html.tag.close("style"))
+            bytes.append(contentsOf: state.value.configuration.newline)
+        }
+        bytes.append(contentsOf: state.value.bytes)
+        self.init(bytes)
     }
 }

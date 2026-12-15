@@ -48,6 +48,22 @@ extension `RangeReplaceableCollection Tests`.Unit {
     }
 
     @Test
+    func `fragment carries its stylesheet before the view`() {
+        let html = tag("div") { WHATWG.HTML.Text("styled") }
+            .inline(style: "color", "red")
+        let string = String(decoding: [Byte](fragment: html, scope: "results"), as: UTF8.self)
+        #expect(string.hasPrefix("<style>"))
+        #expect(string.contains(".results-color-0{color:red}"))
+        #expect(string.contains("class=\"results-color-0\""))
+    }
+
+    @Test
+    func `fragment without styles is the view alone`() {
+        let html = tag("p") { WHATWG.HTML.Text("plain") }
+        #expect([Byte](fragment: html, scope: "results") == [Byte](html))
+    }
+
+    @Test
     func `async Array Byte renders HTML view`() async {
         let html = tag("article") { WHATWG.HTML.Text("async content") }
         let bytes: [Byte] = await .init(html)

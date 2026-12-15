@@ -29,6 +29,8 @@ extension WHATWG.HTML {
 
         private var styleCounter: Int
 
+        var scope: String
+
         var stateStack: [State]
     }
 }
@@ -42,6 +44,7 @@ extension WHATWG.HTML.Context {
         self.configuration = configuration
         self.currentIndentation = []
         self.styleCounter = 0
+        self.scope = ""
         self.stateStack = []
         self.bytes.reserveCapacity(configuration.reservedCapacity)
     }
@@ -533,7 +536,7 @@ extension WHATWG.HTML.Context {
         if let existing = styles[style] {
             return existing
         }
-        let className = "\(style.propertyName)-\(styleCounter)"
+        let className = "\(scope)\(style.propertyName)-\(styleCounter)"
         styleCounter += 1
         styles[style] = className
         return className
