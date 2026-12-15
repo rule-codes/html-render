@@ -43,11 +43,6 @@ let package = Package(
             url: "https://github.com/rule-codes/ietf-rfc-5646",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/async",
-            branch: "main",
-            traits: ["Deque"]
-        ),
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear", "Ring", "Sharing"]),
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor"]),
         .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
@@ -73,8 +68,6 @@ let package = Package(
                 .product(name: "Hash Table", package: "hash-table"),
                 .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Ownership", package: "ownership"),
-                .product(name: "Async Channel", package: "async"),
-                .product(name: "Async", package: "async"),
                 .product(name: "Buffer", package: "buffer"),
                 .product(name: "Buffer Ring", package: "buffer"),
                 .product(name: "Memory", package: "memory"),
@@ -131,7 +124,6 @@ let package = Package(
                 .product(name: "W3C CSS Media Queries", package: "w3c-css"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "WHATWG DOM", package: "whatwg-dom"),
-                .product(name: "Async Channel", package: "async"),
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "Ownership", package: "ownership"),
