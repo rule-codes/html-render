@@ -5,3 +5,15 @@ extension String {
         self = atRule.rawValue
     }
 }
+
+extension String {
+    public init(_ pseudo: WHATWG.HTML.Pseudo) {
+        self = pseudo.rawValue
+    }
+}
+
+extension String {
+    public init(_ selector: WHATWG.HTML.Selector) {
+        self = selector.rawValue
+    }
+}
